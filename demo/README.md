@@ -5,11 +5,10 @@
 
 | 资产 | 内容 | 体积 |
 |---|---|---|
-| `xysj-gateway-demo-<ver>-windows-x64.zip` | 网关本体 + 组件 + 演示点位/组态 + 示例模型 | 约 250 MB |
-| `xysj-gateway-demo-<ver>-linux-x64.tar.gz` | 同上（Linux 版二进制） | 约 620 MB |
-| `xysj-gateway-deps-windows-x64.zip` | EMQX / InfluxDB / Node-RED / NSSM（可选依赖） | 约 180 MB |
+| `xysj-gateway-demo-0.1.0-windows-x64.zip` | 网关本体 + 组件 + 演示点位/组态 + 示例模型 | 136 MB |
+| `xysj-gateway-demo-0.1.0-linux-x64.tar.gz` | 网关本体（Linux 二进制）+ 依赖包 | 383 MB |
 
-Linux 包已内置依赖目录；Windows 包为减小体积把依赖单独放一个资产，也可以自己去官网下载。
+Windows 包不含 EMQX / InfluxDB / Node-RED，去官网装即可；Linux 包的 `deps/` 里已放好这三个的安装包。
 
 ---
 
@@ -22,15 +21,16 @@ XYSJ_Worker.dll             组件基类
 XYSJ_Task_Component_*.dll   15 个功能组件
 XYSJ_Task_Driver_*.dll      46 种协议驱动
 appsettings.json            配置：端口、组件启停、各组件专属配置节
-gateway.db                  演示数据：驱动、点位、组态画面、报警规则
+gateway.db                  演示数据：驱动、点位、组态画面、报警规则（Windows 包内置）
 license.json                试用授权（30 天 / 50 点 / 1 节点）
-AI_Inference/               示例模型 yolov8n-seg.onnx
+AI_Inference/               示例模型 yolov8n-seg.onnx（Windows 包内置）
 Vision_Inspect/             视觉检测配方目录
 media/                      mediamtx.exe 与默认配置（媒体网关内置）
 x64/ x86/                   Tesseract OCR 运行库
+deps/                       EMQX / InfluxDB / Node-RED 安装包（仅 Linux 包）
 ```
 
-演示数据里预置了 Modbus TCP / Modbus RTU 两个示例驱动与若干点位，组态里有一张演示画面，可直接看效果；不接设备时点位是离线状态，属正常。
+演示数据里预置了 Modbus TCP / Modbus RTU 两个示例驱动与若干点位，组态里有一张演示画面，可直接看效果；不接设备时点位是离线状态，属正常。Linux 包不带数据库，首次启动按 `appsettings.json` 自动建库，点位需自己加。
 
 ## 二、启动
 

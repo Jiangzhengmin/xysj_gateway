@@ -69,7 +69,9 @@ $zip = Join-Path (Resolve-Path $OutDir) "xysj-gateway-demo-$Version-windows-x64.
 if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
 
 Write-Host "压缩到 $zip …"
-Compress-Archive -Path $pkg -DestinationPath $zip -CompressionLevel Optimal
+# 用 bsdtar 生成 zip：比 Compress-Archive 快一个数量级
+& "$env:SystemRoot\System32\tar.exe" -a -c -f $zip -C $stage gateway
+if ($LASTEXITCODE -ne 0) { throw "tar 打包失败" }
 Remove-Item -LiteralPath $stage -Recurse -Force
 
 $mb = [math]::Round((Get-Item -LiteralPath $zip).Length / 1MB, 1)
