@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>网关用户帮助文档</title>
+<style>
+  :root {
+    --primary: #1890ff;
+    --primary-light: rgba(24,144,255,0.10);
+    --success: #0abf6a;
+    --success-light: #e7f8ef;
+    --warning: #e8890c;
+    --warning-light: #fdf3e4;
+    --danger: #e0334b;
+    --danger-light: #fdecef;
+    --info: #0e8fd0;
+    --info-light: #e8f4fb;
+    --bg: #f5f7fb;
+    --card-bg: #ffffff;
+    --text: #1f2d3d;
+    --text-secondary: #4e6172;
+    --text-light: #8496a8;
+    --border: #d9e3ee;
+    --border-light: #e8eef5;
+    --sidebar-bg: #ffffff;
+    --sidebar-active: #1890ff;
+    --radius: 4px;
+    --shadow: 0 2px 10px rgba(31,45,61,0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--border-light); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb { background: var(--text-light); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+  /* ========== 左侧目录 ========== */
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 268px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-light);
+    overflow-y: auto; z-index: 20;
+  }
+  .brand { padding: 18px 18px 14px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .brand h1 { margin: 0; font-size: 16px; letter-spacing: 1px; color: #fff; }
+  .brand p { margin: 4px 0 0; font-size: 12px; color: var(--text-light); }
+  .brand .ver {
+    display: inline-block; margin-top: 8px; padding: 0 8px; line-height: 20px;
+    font-size: 11px; color: var(--sidebar-active);
+    background: rgba(0,184,212,0.12); border: 1px solid rgba(0,184,212,0.28); border-radius: 999px;
+  }
+  .toc { padding: 10px 8px 28px; }
+  .toc a {
+    display: block; padding: 7px 12px; margin: 1px 0; border-radius: 6px;
+    color: rgba(224,230,237,0.66); text-decoration: none; font-size: 13px;
+    transition: all .16s ease; border-left: 3px solid transparent;
+  }
+  .toc a:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  .toc a.active {
+    color: #4dd6e8; background: linear-gradient(90deg, rgba(0,184,212,0.22), rgba(0,184,212,0.04));
+    border-left-color: var(--sidebar-active);
+  }
+  .toc a.sub { padding-left: 26px; font-size: 12.5px; color: rgba(224,230,237,0.5); }
+  .toc a.sub:hover { color: var(--text); }
+  .toc .group { margin-top: 10px; padding: 6px 12px 2px; font-size: 11px; letter-spacing: 1px; color: var(--text-light); }
+
+  /* ========== 正文 ========== */
+  .main { margin-left: 268px; padding: 26px 40px 80px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #0c2637 0%, #0a1a27 55%, #081420 100%);
+    border: 1px solid rgba(0,170,255,0.22);
+    border-radius: 10px; padding: 30px 34px; margin-bottom: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(0,212,255,0.08);
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -80px; top: -120px; width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(0,184,212,0.20), transparent 65%);
+    pointer-events: none;
+  }
+  .hero h2 { margin: 0 0 8px; font-size: 25px; color: #fff; letter-spacing: 1px; }
+  .hero p { margin: 0; color: var(--text-secondary); font-size: 13.5px; }
+  .hero .meta { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero .meta span {
+    font-size: 12px; padding: 2px 12px; border-radius: 999px;
+    color: #9fdcff; background: rgba(24,144,255,0.12);
+    border: 1px solid rgba(24,144,255,0.3);
+  }
+
+  section { margin-bottom: 30px; }
+  section[id], h4[id] { scroll-margin-top: 24px; }
+  h3.sec {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 14px; padding-bottom: 10px; font-size: 19px; font-weight: 600;
+    color: var(--text); border-bottom: 1px solid var(--border-light);
+  }
+  h3.sec::before { content: ""; width: 4px; height: 19px; border-radius: 2px; background: var(--primary); box-shadow: 0 0 10px rgba(24,144,255,0.6); }
+  h4 { margin: 22px 0 8px; font-size: 15px; color: var(--text); }
+  h4::before { content: "▍"; color: var(--sidebar-active); margin-right: 6px; }
+  p { margin: 8px 0; color: var(--text-secondary); }
+  ul, ol { margin: 8px 0; padding-left: 22px; color: var(--text-secondary); }
+  li { margin: 4px 0; }
+  strong { color: var(--text); font-weight: 600; }
+  a.plain { color: var(--info); text-decoration: none; }
+  a.plain:hover { text-decoration: underline; }
+
+  code {
+    padding: 1px 6px; border-radius: 4px; font-family: Consolas, "Courier New", monospace;
+    font-size: 12.5px; color: #4dd6e8; background: rgba(0,184,212,0.10);
+    border: 1px solid rgba(0,184,212,0.18);
+  }
+  pre {
+    margin: 10px 0; padding: 14px 16px; overflow: auto; border-radius: 8px;
+    background: #071019; border: 1px solid var(--border);
+    font-family: Consolas, "Courier New", monospace; font-size: 12.5px; line-height: 1.7;
+    color: #b9d3e6;
+  }
+  pre code { background: none; border: none; padding: 0; color: inherit; }
+
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 18px 20px; margin: 12px 0;
+    box-shadow: var(--shadow);
+  }
+  .note, .warn {
+    margin: 12px 0; padding: 10px 14px; border-radius: 6px; font-size: 13px;
+    border-left: 3px solid var(--info); background: rgba(0,212,255,0.07); color: var(--text-secondary);
+  }
+  .warn { border-left-color: var(--warning); background: var(--warning-light); }
+  .note b, .warn b { color: var(--text); }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+  th { background: #0a1a29; color: var(--text); font-weight: 600; white-space: nowrap; }
+  td { color: var(--text-secondary); }
+  tbody tr:hover { background: rgba(24,144,255,0.05); }
+  td code { white-space: nowrap; }
+  .tbl-compact th, .tbl-compact td { padding: 6px 9px; font-size: 12.5px; }
+
+  .badge { display: inline-block; padding: 0 8px; border-radius: 4px; font-size: 11.5px; line-height: 20px; }
+  .badge.blue { color: #69c0ff; background: var(--primary-light); border: 1px solid rgba(24,144,255,0.3); }
+  .badge.green { color: #57e3a1; background: var(--success-light); border: 1px solid rgba(0,230,118,0.28); }
+  .badge.orange { color: #ffb74d; background: var(--warning-light); border: 1px solid rgba(255,145,0,0.28); }
+  .badge.cyan { color: #4dd6e8; background: rgba(0,184,212,0.12); border: 1px solid rgba(0,184,212,0.28); }
+
+  figure { margin: 14px 0 18px; }
+  figure img {
+    display: block; width: 100%; height: auto; border-radius: 8px;
+    border: 1px solid var(--border); box-shadow: var(--shadow); background: #0a1420;
+  }
+  figcaption { margin-top: 8px; font-size: 12.5px; color: var(--text-light); text-align: center; }
+  figure.diagram {
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 14px 8px; box-shadow: var(--shadow);
+  }
+  figure.diagram svg { display: block; width: 100%; height: auto; }
+
+  /* 步骤 */
+  .steps { counter-reset: step; margin: 14px 0; padding: 0; list-style: none; }
+  .steps > li {
+    position: relative; margin: 0 0 10px; padding: 10px 14px 10px 44px;
+    background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 6px;
+    color: var(--text-secondary); font-size: 13.5px;
+  }
+  .steps > li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 13px; top: 10px; width: 21px; height: 21px; line-height: 21px;
+    text-align: center; border-radius: 50%; font-size: 12px; font-weight: 600;
+    color: #08131c; background: var(--sidebar-active);
+  }
+  .steps > li b { color: var(--text); }
+
+  /* 首次配置流程 */
+  .flow { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .flow .node {
+    flex: 1 1 150px; padding: 12px 14px; border-radius: 8px;
+    background: linear-gradient(180deg, rgba(24,144,255,0.10), rgba(13,30,48,0.6));
+    border: 1px solid var(--border); text-align: center;
+  }
+  .flow .node .no { display: block; font-size: 11px; color: var(--text-light); letter-spacing: 1px; }
+  .flow .node .name { display: block; margin-top: 2px; font-size: 13.5px; color: #cfe8ff; font-weight: 600; }
+
+  /* 驱动折叠卡 */
+  .driver-toolbar { display: flex; gap: 10px; align-items: center; margin: 14px 0 6px; flex-wrap: wrap; }
+  .driver-toolbar input {
+    flex: 1 1 260px; max-width: 340px; padding: 8px 12px; font-size: 13px; outline: none;
+    color: var(--text); background: #0a1826; border: 1px solid var(--border); border-radius: 6px;
+  }
+  .driver-toolbar input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-light); }
+  .driver-toolbar .hint { font-size: 12px; color: var(--text-light); }
+  details.driver {
+    margin: 8px 0; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--card-bg); overflow: hidden;
+  }
+  details.driver > summary {
+    display: flex; align-items: center; gap: 10px; padding: 11px 16px; cursor: pointer;
+    font-size: 14px; color: var(--text); list-style: none; user-select: none;
+    background: rgba(24,144,255,0.05);
+  }
+  details.driver > summary::-webkit-details-marker { display: none; }
+  details.driver > summary::before { content: "▸"; color: var(--sidebar-active); font-size: 12px; }
+  details.driver[open] > summary::before { content: "▾"; }
+  details.driver[open] > summary { border-bottom: 1px solid var(--border-light); }
+  details.driver .body { padding: 6px 16px 14px; }
+  details.driver .body p { margin: 6px 0; font-size: 13px; }
+
+  /* 性能图表 */
+  .meter-list { margin: 12px 0; }
+  .meter-row { display: grid; grid-template-columns: 132px 1fr 96px; gap: 12px; align-items: center; margin: 9px 0; font-size: 13px; }
+  .meter-row .label { color: var(--text-secondary); }
+  .meter-track { height: 14px; border-radius: 7px; background: #071019; border: 1px solid var(--border-light); overflow: hidden; }
+  .meter-fill { height: 100%; border-radius: 7px; background: linear-gradient(90deg, #1890ff, #00d4ff); box-shadow: 0 0 12px rgba(0,212,255,0.35); }
+  .meter-row .val { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0 4px; }
+  .kpi { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: #0a1826; }
+  .kpi .k { font-size: 12px; color: var(--text-light); }
+  .kpi .v { margin-top: 3px; font-size: 18px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .chart { margin: 14px 0 4px; padding: 16px 18px 8px; border: 1px solid var(--border); border-radius: 8px; background: #0a1826; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 20px; height: 220px; padding: 8px 4px 0; border-bottom: 1px solid var(--border); }
+  .chart-col { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 100%; }
+  .chart-col .bar { width: 13px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #1890ff, rgba(24,144,255,0.35)); position: relative; }
+  .chart-col .bar.s2 { background: linear-gradient(180deg, #00d4ff, rgba(0,212,255,0.3)); }
+  .chart-col .bar.s3 { background: linear-gradient(180deg, #00e676, rgba(0,230,118,0.28)); }
+  .chart-col .bar.s4 { background: linear-gradient(180deg, #ff9100, rgba(255,145,0,0.28)); }
+  .chart-axis { display: flex; gap: 20px; padding: 6px 4px 0; }
+  .chart-axis span { flex: 1; text-align: center; font-size: 12px; color: var(--text-light); }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--text-secondary); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+  .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border-light); font-size: 12px; color: var(--text-light); }
+
+  /* ========== 亮色主题覆盖（与监控终端亮色风格一致） ========== */
+  body { background: #f5f7fb; }
+  ::-webkit-scrollbar-track { background: #eef3f9; }
+  ::-webkit-scrollbar-thumb { background: #c3d2e2; }
+  ::-webkit-scrollbar-thumb:hover { background: #a9bccf; }
+  .sidebar { border-right: 1px solid #e8eef5; box-shadow: 2px 0 12px rgba(31,45,61,0.04); }
+  .brand { border-bottom-color: #eef2f7; }
+  .brand h1 { color: #1f2d3d; }
+  .brand p { color: #8496a8; }
+  .brand .ver { color: #0b6bcb; background: #e8f4ff; border-color: #b9dcff; }
+  .toc a { color: #4e6172; }
+  .toc a:hover { color: #1890ff; background: #eef5ff; }
+  .toc a.active { color: #0b6bcb; background: linear-gradient(90deg, #e3f1ff, #f5faff); border-left-color: #1890ff; }
+  .toc a.sub { color: #8496a8; }
+  .toc a.sub:hover { color: #0b6bcb; }
+  .hero {
+    background: linear-gradient(135deg, #eaf4ff 0%, #f7fbff 55%, #eef6ff 100%);
+    border-color: #d6e6f7;
+    box-shadow: 0 6px 20px rgba(24,144,255,0.08), inset 0 1px 0 #fff;
+  }
+  .hero::after { background: radial-gradient(circle, rgba(24,144,255,0.14), transparent 65%); }
+  .hero h2 { color: #0f2740; }
+  .hero p { color: #4e6172; }
+  .hero .meta span { color: #0b6bcb; background: #e8f4ff; border-color: #b9dcff; }
+  h3.sec::before { box-shadow: 0 0 8px rgba(24,144,255,0.35); }
+  code { color: #0b6bcb; background: #eef5ff; border-color: #cfe4ff; }
+  pre { background: #f7fafd; border-color: #e2ebf4; color: #33475b; }
+  .card { box-shadow: none; }
+  .note { background: #eef7ff; border-left-color: #1890ff; }
+  .warn { background: #fdf3e4; border-left-color: #e8890c; }
+  th { background: #eef4fa; }
+  tbody tr:hover { background: #f7fbff; }
+  .badge.blue { color: #0b6bcb; background: #e8f4ff; border-color: #b9dcff; }
+  .badge.green { color: #0a9a58; background: #e7f8ef; border-color: #b7ebd2; }
+  .badge.orange { color: #b96a00; background: #fdf3e4; border-color: #f3d9b0; }
+  .badge.cyan { color: #0b7f93; background: #e6f7f9; border-color: #b3e4ec; }
+  figure img { background: #fff; }
+  .steps > li { background: #fff; border-color: #e8eef5; }
+  .steps > li::before { color: #fff; background: #1890ff; }
+  .flow .node { background: linear-gradient(180deg, #eef6ff, #ffffff); border-color: #dbe8f5; }
+  .flow .node .name { color: #1f2d3d; }
+  .flow .node .no { color: #8496a8; }
+  .driver-toolbar input { background: #fff; }
+  details.driver { background: #fff; }
+  details.driver > summary { background: #f7fbff; }
+  .meter-track { background: #eef3f9; border-color: #e2ebf4; }
+  .meter-fill { background: linear-gradient(90deg, #1890ff, #48b1ff); box-shadow: 0 0 8px rgba(24,144,255,0.25); }
+  .kpi { background: #f8fbff; }
+  .chart { background: #f8fbff; }
+  /* 右上角开发文档入口 */
+  .devdoc-link {
+    position: fixed; top: 14px; right: 18px; z-index: 999;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; font-size: 13px; font-weight: 600;
+    color: #1d6fc4; background: #ffffff;
+    border: 1px solid #cfe4fb; border-radius: 999px;
+    box-shadow: 0 2px 10px rgba(24, 144, 255, 0.10);
+    text-decoration: none; transition: all .18s ease;
+  }
+  .devdoc-link:hover {
+    background: #1890ff; color: #ffffff; border-color: #1890ff;
+    box-shadow: 0 4px 14px rgba(24, 144, 255, 0.28); text-decoration: none;
+  }
+  .devdoc-link .ico { font-size: 11px; opacity: .85; }
+  @media (max-width: 980px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 20px 18px 60px; }
+    .devdoc-link { top: 10px; right: 10px; padding: 6px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="devdoc-link" href="/developer.html" target="_blank" rel="noopener">开发文档<span class="ico">↗</span></a>
+
+<aside class="sidebar">
+  <div class="brand">
+    <h1>网关用户帮助文档</h1>
+    <p>网络 · 平台 · 驱动 · 点位 · 视频 · 大屏</p>
+    <span class="ver">V1.1.0</span>
+  </div>
+  <nav class="toc" id="toc">
+    <div class="group">开始使用</div>
+    <a href="#quickstart">一、快速入门</a>
+    <a href="#ui">二、界面总览与菜单</a>
+    <div class="group">功能配置</div>
+    <a href="#gateway">三、网关信息</a>
+    <a href="#network">四、网络配置</a>
+    <a href="#platform">五、平台配置</a>
+    <a href="#drivers">六、驱动配置</a>
+    <a class="sub" href="#driver-add">6.1 新增驱动步骤</a>
+    <a class="sub" href="#driver-types">6.2 驱动类型速查</a>
+    <a class="sub" href="#driver-address">6.3 地址填写规则</a>
+    <a class="sub" href="#driver-params">6.4 各驱动连接参数详解</a>
+    <a class="sub" href="#driver-tag">6.5 各驱动点位写法与示例</a>
+    <a class="sub" href="#driver-encoding">6.6 字节序与字符串编码</a>
+    <a href="#tags">七、采集点位</a>
+    <a class="sub" href="#tag-add">7.1 新增点位步骤</a>
+    <a class="sub" href="#tag-fields">7.2 字段填写说明</a>
+    <a class="sub" href="#tag-types">7.3 数据类型与字节序</a>
+    <a class="sub" href="#tag-import">7.4 批量导入与导出</a>
+    <a class="sub" href="#tag-write">7.5 写入与曲线</a>
+    <a class="sub" href="#tag-faq">7.6 点位常见问题</a>
+    <a class="sub" href="#tag-examples">7.7 点位配置完整示例</a>
+    <a href="#statistics">八、数据统计</a>
+    <a href="#alarms">九、报警记录</a>
+    <a href="#camera-ledger">十、媒体网关（摄像头台账）</a>
+    <a class="sub" href="#cam-ledger-fields">10.1 台账字段</a>
+    <a class="sub" href="#cam-ledger-url">10.2 播放地址</a>
+    <a class="sub" href="#cam-ledger-ai">10.3 与 AI 推理的关系</a>
+    <a href="#ai-capture">十一、图像采集（数据采集）</a>
+    <a class="sub" href="#cap-sources">11.1 两类采集源</a>
+    <a class="sub" href="#cap-modes">11.2 三种采集模式</a>
+    <a class="sub" href="#cap-disk">11.3 落盘与清理</a>
+    <a class="sub" href="#cap-downstream">11.4 对接下游</a>
+    <a href="#ai">十二、AI 推理（AI 模型）</a>
+    <a class="sub" href="#ai-cards">12.1 模型卡片怎么看</a>
+    <a class="sub" href="#ai-basic">12.2 基本信息与推理后端</a>
+    <a class="sub" href="#ai-input">12.3 输入来源</a>
+    <a class="sub" href="#ai-preprocess">12.4 模型与预处理参数</a>
+    <a class="sub" href="#ai-schedule">12.5 推理调度与文件归档</a>
+    <a class="sub" href="#ai-launch">12.6 上线与验证</a>
+    <a href="#vision">十三、视觉检测（传统视觉）</a>
+    <a class="sub" href="#vi-steps">13.1 配置与运行两条线</a>
+    <a class="sub" href="#vi-categories">13.2 检测分类与标定步骤</a>
+    <a class="sub" href="#vi-judge">13.3 三种判定方式</a>
+    <a class="sub" href="#vi-issues">13.4 常见异常与排查</a>
+    <a href="#assistant">十四、AI 助手（灵犀）</a>
+    <a href="#components">十五、组件管理</a>
+    <a class="sub" href="#comp-info">15.1 页面信息</a>
+    <a class="sub" href="#comp-config">15.2 编辑组件配置</a>
+    <a class="sub" href="#comp-add">15.3 新增组件</a>
+    <a class="sub" href="#comp-builtin">15.4 当前内置组件与端口</a>
+    <a href="#external">十六、外部菜单（组态大屏 / 流程编排）</a>
+    <a href="#zutai">十七、组态大屏使用说明</a>
+    <a class="sub" href="#zutai-manage">17.1 页面管理（首页）</a>
+    <a class="sub" href="#zutai-editor">17.2 编辑器界面</a>
+    <a class="sub" href="#zutai-canvas">17.3 画布设置</a>
+    <a class="sub" href="#zutai-widget">17.4 添加图元与排版</a>
+    <a class="sub" href="#zutai-datasource">17.5 数据源配置</a>
+    <a class="sub" href="#zutai-variable">17.6 变量管理</a>
+    <a class="sub" href="#zutai-bind">17.7 绑定数据（关键步骤）</a>
+    <a class="sub" href="#zutai-event">17.8 事件与数据写入</a>
+    <a class="sub" href="#zutai-save">17.9 保存、发布与运行</a>
+    <a class="sub" href="#zutai-shortcut">17.10 快捷键与常见问题</a>
+    <div class="group">参考</div>
+    <a href="#perf">十八、性能指标</a>
+    <a class="sub" href="#perf-metrics">18.1 指标在哪看</a>
+    <a class="sub" href="#perf-resource">18.2 一台开发机的实测样例</a>
+    <a class="sub" href="#perf-selfcheck">18.3 规模放大后怎么估</a>
+    <a href="#faq">十九、常见问题</a>
+    <a class="sub" href="#faq-open">19.1 打不开监控终端页面</a>
+    <a class="sub" href="#faq-offline">19.2 驱动一直“离线”</a>
+    <a class="sub" href="#faq-value">19.3 有值但数值不对</a>
+    <a class="sub" href="#faq-write">19.4 点位无法写入</a>
+    <a class="sub" href="#faq-menu">19.5 看不到“数据统计”</a>
+    <a class="sub" href="#faq-blank">19.6 页面空白（外部菜单 / 帮助文档）</a>
+    <a class="sub" href="#faq-effect">19.7 修改配置后没有生效</a>
+    <a class="sub" href="#faq-quick">19.8 常见任务速查</a>
+  </nav>
+</aside>
+
+<main class="main">
+<div class="wrap">
+
+  <div class="hero">
+    <h2>网关用户帮助文档</h2>
+    <p>面向现场使用人员：按“网络 → 平台 → 驱动 → 点位 → 大屏”的顺序完成配置，并可随时查阅每个菜单、每个驱动、每个点位的填写规则。</p>
+    <div class="meta">
+      <span>适用版本 V1.0.0</span>
+      <span>监控终端 8090</span>
+      <span>组态大屏 8091</span>
+      <span>帮助文档 8092</span>
+    </div>
+  </div>
+
+  <!-- ================= 一、快速入门 ================= -->
+  <section id="quickstart">
+    <h3 class="sec">一、快速入门</h3>
+    <p>网关是一个“边缘采集 + 本地展示”的一体化程序：它通过驱动连接 PLC / 仪表 / 第三方系统，把采集到的数据存为“点位”，再提供给监控终端与组态大屏使用。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1040 420" role="img" aria-label="网关系统构成示意图">
+        <defs>
+          <marker id="sys-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8496a8"/></marker>
+        </defs>
+
+        <rect x="24" y="120" width="168" height="112" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="108" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2d3d">浏览器</text>
+        <text x="108" y="176" text-anchor="middle" font-size="12.5" fill="#4e6172">现场电脑 · 大屏</text>
+        <text x="108" y="198" text-anchor="middle" font-size="12.5" fill="#4e6172">手机</text>
+        <text x="108" y="219" text-anchor="middle" font-size="11" fill="#8496a8">只要能连到网关即可</text>
+
+        <rect x="250" y="46" width="190" height="58" rx="9" fill="#eef5ff" stroke="#b9dcff"/>
+        <text x="345" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6bcb">监控终端 8090</text>
+        <text x="345" y="92" text-anchor="middle" font-size="11.5" fill="#4e6172">配置中心</text>
+
+        <rect x="250" y="150" width="190" height="58" rx="9" fill="#eef5ff" stroke="#b9dcff"/>
+        <text x="345" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6bcb">组态大屏 8091</text>
+        <text x="345" y="196" text-anchor="middle" font-size="11.5" fill="#4e6172">展示中心</text>
+
+        <rect x="250" y="254" width="190" height="58" rx="9" fill="#eef5ff" stroke="#b9dcff"/>
+        <text x="345" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6bcb">帮助文档 8092</text>
+        <text x="345" y="300" text-anchor="middle" font-size="11.5" fill="#4e6172">说明中心（独立组件）</text>
+
+        <rect x="500" y="28" width="296" height="288" rx="12" fill="#f8fbff" stroke="#d9e3ee" stroke-dasharray="5 4"/>
+        <text x="516" y="52" font-size="12.5" font-weight="700" fill="#4e6172">网关进程（XYSJ_Task_Center）</text>
+
+        <rect x="520" y="66" width="256" height="66" rx="9" fill="#e6f7f9" stroke="#b3e4ec"/>
+        <text x="648" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#0b7f93">事件总线 5560 / 5562</text>
+        <text x="648" y="114" text-anchor="middle" font-size="11.5" fill="#1b8ea3">组件间指令与事件，仅内部使用</text>
+
+        <rect x="520" y="152" width="256" height="146" rx="9" fill="#fff" stroke="#d9e3ee"/>
+        <text x="648" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2d3d">组件</text>
+        <text x="648" y="200" text-anchor="middle" font-size="11.5" fill="#4e6172">驱动 · 采集点位 · 持久化 · 数据上报</text>
+        <text x="648" y="222" text-anchor="middle" font-size="11.5" fill="#4e6172">报警 · 历史 · 网关信息 · 平台通信</text>
+        <text x="648" y="244" text-anchor="middle" font-size="11.5" fill="#4e6172">图像采集 · AI 推理 · 视觉检测 · 媒体网关</text>
+        <text x="648" y="272" text-anchor="middle" font-size="11" fill="#8496a8">组件在「组件管理」里启停，菜单随之显隐</text>
+
+        <rect x="850" y="120" width="168" height="112" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="934" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2d3d">现场设备</text>
+        <text x="934" y="174" text-anchor="middle" font-size="12.5" fill="#4e6172">PLC · 仪表</text>
+        <text x="934" y="196" text-anchor="middle" font-size="12.5" fill="#4e6172">摄像机 · 第三方接口</text>
+        <text x="934" y="219" text-anchor="middle" font-size="11" fill="#8496a8">网口 或 串口</text>
+
+        <rect x="250" y="344" width="190" height="52" rx="9" fill="#f5f7fb" stroke="#d9e3ee"/>
+        <text x="345" y="366" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4e6172">上级平台</text>
+        <text x="345" y="385" text-anchor="middle" font-size="11" fill="#8496a8">MQTT 上报 / 下发</text>
+
+        <line x1="196" y1="176" x2="242" y2="176" stroke="#8496a8" stroke-width="1.4" marker-end="url(#sys-ar)"/>
+        <text x="219" y="166" text-anchor="middle" font-size="10.5" fill="#8496a8">HTTP</text>
+        <line x1="444" y1="74" x2="496" y2="74" stroke="#8496a8" stroke-width="1.4" marker-end="url(#sys-ar)"/>
+        <line x1="444" y1="178" x2="496" y2="178" stroke="#8496a8" stroke-width="1.4" marker-end="url(#sys-ar)"/>
+        <line x1="444" y1="282" x2="496" y2="282" stroke="#8496a8" stroke-width="1.4" marker-end="url(#sys-ar)"/>
+        <line x1="780" y1="176" x2="842" y2="176" stroke="#8496a8" stroke-width="1.4" marker-end="url(#sys-ar)"/>
+        <text x="811" y="166" text-anchor="middle" font-size="10.5" fill="#8496a8">驱动通讯</text>
+        <path d="M600,318 C600,352 520,368 446,368" fill="none" stroke="#0a9a58" stroke-width="1.6" marker-end="url(#sys-ar)"/>
+        <text x="556" y="362" text-anchor="middle" font-size="10.5" fill="#0a9a58">MQTT 上报</text>
+      </svg>
+      <figcaption>图 1-1 系统构成：三个 Web 入口 → 网关进程（组件 + 事件总线）→ 现场设备，采集结果再上报上级平台（示意图，非界面截图）</figcaption>
+    </figure>
+
+    <h4>1.1 访问地址</h4>
+    <table>
+      <thead><tr><th>功能</th><th>地址</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>监控终端</td><td><code>http://网关IP:8090</code></td><td>日常配置与查看的主界面</td></tr>
+        <tr><td>组态大屏</td><td><code>http://网关IP:8091</code></td><td>组态编辑器与运行画面</td></tr>
+        <tr><td>帮助文档</td><td><code>http://网关IP:8092</code></td><td>本页面，独立组件，可单独访问</td></tr>
+        <tr><td>流程编排</td><td><code>http://网关IP:1880</code></td><td>Node-RED 流程编排（如已部署）</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>提示：</b>网关 IP 可在现场路由器的设备列表里查看，或点击监控终端左侧栏顶部的网关序列号（SN）确认当前设备。</div>
+
+    <h4>1.2 首次配置五步走</h4>
+    <div class="flow">
+      <div class="node"><span class="no">STEP 1</span><span class="name">配置网络</span></div>
+      <div class="node"><span class="no">STEP 2</span><span class="name">配置平台上报</span></div>
+      <div class="node"><span class="no">STEP 3</span><span class="name">新增驱动</span></div>
+      <div class="node"><span class="no">STEP 4</span><span class="name">新增点位</span></div>
+      <div class="node"><span class="no">STEP 5</span><span class="name">验证与上屏</span></div>
+    </div>
+    <ol class="steps">
+      <li><b>打开监控终端</b>：浏览器输入 <code>http://网关IP:8090</code>，默认进入「网关信息」页面。</li>
+      <li><b>配置网络</b>：进入「网络配置」，按现场网络选择 DHCP 或静态 IP，保存后确认网关能正常联网。</li>
+      <li><b>配置平台</b>：进入「平台配置」，填写上级平台的 MQTT Broker 地址、端口、账号密码，点击「测试连接」通过后保存。</li>
+      <li><b>新增驱动</b>：进入「驱动配置」，点击「添加新驱动」，选择设备对应的驱动类型，填写 IP / 串口等连接参数并保存，确认状态变为「正常」。</li>
+      <li><b>新增点位</b>：进入「采集点位」，点击「+ 新增点位」，选择所属驱动，填写寄存器地址与数据类型，保存后状态变为绿色「启用」，当前值开始刷新。</li>
+      <li><b>验证</b>：回到「网关信息」确认数据在刷新；进入「组态大屏」把点位绑定到画面；外部菜单可一键跳转。</li>
+    </ol>
+
+    <h4>1.3 三个界面的关系</h4>
+    <ul>
+      <li><strong>监控终端（8090）</strong>：配置中心。驱动、点位、网络、平台、组件都在这里维护。</li>
+      <li><strong>组态大屏（8091）</strong>：展示中心。把点位绑定到图元，做本地画面与看板。</li>
+      <li><strong>帮助文档（8092）</strong>：说明中心。独立组件运行，不依赖组态页面。</li>
+    </ul>
+    <p>三者的位置关系见上文图 1-1：它们都是同一个网关进程对外开的 Web 站点，共享同一套组件与数据；因此监控终端里配好的点位，刷新组态大屏就能直接绑定。</p>
+  </section>
+
+  <!-- ================= 二、界面总览 ================= -->
+  <section id="ui">
+    <h3 class="sec">二、界面总览与菜单</h3>
+    <figure>
+      <img src="images/01-overview-basic.png" alt="监控终端界面总览" loading="lazy" />
+      <figcaption>图 2-1 监控终端界面：左侧菜单、顶部页面标题、右侧内容区</figcaption>
+    </figure>
+    <p>界面分为三部分：左侧为功能菜单（带数量徽标），右上角为页面级操作（如刷新），中间为内容区。侧边栏底部可切换「浅色 / 深色」主题（本帮助中的截图均为浅色主题），帮助文档与监控终端共用同一套主题样式。</p>
+
+    <h4>2.1 内置菜单</h4>
+    <table>
+      <thead><tr><th>菜单</th><th>用途</th><th>什么时候用</th></tr></thead>
+      <tbody>
+        <tr><td>网关信息</td><td>查看网关自身状态、系统资源、网络与平台连接、日志、重启等操作</td><td>巡检、排障、确认设备是否在线</td></tr>
+        <tr><td>网络配置</td><td>有线 / WiFi / 4G 网络参数设置</td><td>首次安装、更换网络环境</td></tr>
+        <tr><td>平台配置</td><td>向上级平台上报数据的 MQTT 参数</td><td>接入云平台或上位系统</td></tr>
+        <tr><td>驱动配置</td><td>新增、编辑、删除设备驱动（PLC / 仪表 / 第三方接口）</td><td>接入一台新设备时</td></tr>
+        <tr><td>采集点位</td><td>维护所有采集点与逻辑点，支持导入导出、写入、曲线</td><td>设备接入后定义要采集的数据</td></tr>
+        <tr><td>数据统计</td><td>按时间粒度查询历史数据并导出</td><td>做日报、追溯历史值</td></tr>
+        <tr><td>报警记录</td><td>查询点位报警与规则报警历史，区分「报警中」与「已恢复」，可按类型 / 状态 / 时间筛选</td><td>排查告警、统计故障次数</td></tr>
+        <tr><td>组件管理<sup>1</sup></td><td>查看/启停/卸载网关内部组件，编辑组件配置、新增组件</td><td>调整端口、采样周期等高级参数</td></tr>
+        <tr><td>媒体网关<sup>2</sup></td><td>摄像头台账：登记视频源，按需拉流并生成 HLS / WebRTC / RTSP 播放地址</td><td>接入网络摄像机、做本地视频预览</td></tr>
+        <tr><td>视觉检测<sup>3</sup></td><td>传统视觉配方：基准 + 模板 + 面积判定，逐张输出 OK / NG</td><td>缺件、装配、外观缺陷的规则判定</td></tr>
+        <tr><td>AI 推理<sup>4</sup></td><td>AI 模型：管理 ONNX 模型（检测 / 分类 / 异常 / 分割），配置推理来源与参数</td><td>接入相机做缺陷检测、异常识别</td></tr>
+        <tr><td>图像采集<sup>5</sup></td><td>采集源台账：本地 / 远程源，视频流、定时抓拍、命令触发三种模式</td><td>把画面抽成帧给 AI 推理 / 视觉检测</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <b>菜单显隐：</b>下面几项不是固定出现，组件停用或卸载后菜单自动隐藏，对应页面也不再可访问。<br />
+      <sup>1</sup> 组件管理始终显示；但「驱动配置」「采集点位」在没有驱动 / 点位时会隐藏。<br />
+      「数据统计」依赖 <code>history-default</code>（历史数据）组件运行。<br />
+      <sup>2</sup>「媒体网关」依赖 <code>media-gateway-default</code> 运行。<sup>3</sup>「视觉检测」依赖 <code>vision-inspect-default</code> 运行。<br />
+      <sup>4</sup>「AI 推理」依赖 <code>ai-inference-default</code> 运行。<sup>5</sup>「图像采集」依赖 <code>camera-capture-local-default</code> 或 <code>camera-capture-network-default</code> 任一运行。
+    </div>
+
+    <h4>2.2 外部菜单</h4>
+    <p>外部菜单由后端接口下发，固定追加在内置菜单之后，当前包括「流程编排」「组态大屏」「帮助文档」三项：</p>
+    <ul>
+      <li><strong>内嵌打开</strong>：点击后在内容区以 iframe 全屏展示，不离开监控终端。</li>
+      <li><strong>新窗口 / 当前窗口</strong>：若菜单配置为 <code>newTab</code> 或 <code>self</code>，则分别在新标签页或当前页打开。</li>
+      <li>外部菜单的地址由组件配置维护，修改后刷新页面即可生效。</li>
+    </ul>
+    <div class="note"><b>说明：</b>本版本帮助文档已独立为单独组件运行在 <b>8092</b> 端口。菜单里配的地址是 <code>http://127.0.0.1:8092</code>，只有<strong>在网关本机</strong>打开监控终端时才成立；从其他电脑访问时，服务端会把这类回环地址改写成你当前访问用的主机名，所以务必用 <code>http://网关IP:8090</code> 打开（详见 <a href="#faq-blank">19.6</a>）。</div>
+  </section>
+  <!-- ================= 三、网关信息 ================= -->
+  <section id="gateway">
+    <h3 class="sec">三、网关信息</h3>
+    <p>「网关信息」用于查看设备运行状态，共 6 个页签：<b>基础信息、网络状态、平台状态、网关日志、网关操作、授权信息</b>。</p>
+    <figure>
+      <img src="images/01-overview-basic.png" alt="网关信息-基础信息" loading="lazy" />
+      <figcaption>图 3-1 基础信息页：上方为宿主机指标，下方为网关程序指标与运行明细</figcaption>
+    </figure>
+
+    <h4>3.1 基础信息</h4>
+    <table>
+      <thead><tr><th>区域</th><th>内容</th><th>怎么看</th></tr></thead>
+      <tbody>
+        <tr><td>设备概况</td><td>网关名称、网关序列号、固件版本、网络状态、平台状态、日志状态</td><td>先确认「网络状态」在线、「平台状态」已连接</td></tr>
+        <tr><td>宿主机指标</td><td>CPU 使用率、内存使用率、网络 IO 百分比、磁盘 IO 百分比</td><td>长期高于 80% 说明设备负载过重</td></tr>
+        <tr><td>网关程序指标</td><td>程序 CPU、内存（MB）、磁盘（MB/秒）、网络（Mbps）</td><td>用于判断采集程序自身占用</td></tr>
+        <tr><td>运行明细</td><td>操作系统版本 / 架构、.NET 版本、CPU 总量、内存已用 / 总量、磁盘已用 / 总量、运行时间、进程 ID、进程名称、句柄数、线程数、程序包大小</td><td>排障时截图给技术支持即可</td></tr>
+      </tbody>
+    </table>
+
+    <h4>3.2 网络状态</h4>
+    <figure>
+      <img src="images/02-overview-network.png" alt="网关信息-网络状态" loading="lazy" />
+      <figcaption>图 3-2 网络状态页：有线 / WiFi / 4G 三张状态表</figcaption>
+    </figure>
+    <ul>
+      <li><strong>有线网络</strong>：启用状态、IP 模式、IP 地址、子网掩码、网关、DNS、网络延迟。</li>
+      <li><strong>无线网络</strong>：启用状态、SSID、IP 地址、信号强度、网络延迟。</li>
+      <li><strong>4G 网络</strong>：启用状态、运营商、APN、IP 地址、网络延迟。</li>
+    </ul>
+    <div class="note"><b>判断方法：</b>对应网络“启用状态”为开启且拿到 IP 地址，即表示链路正常；延迟持续偏大时检查现场网络或信号。</div>
+
+    <h4>3.3 平台状态</h4>
+    <p>显示网关与上级平台的连接情况：连接状态、最后连接时间、发送消息数、成功数、失败数、重连次数、发送字节数、接收字节数。失败数与重连次数持续增长，通常是 Broker 地址、端口或账号密码配置有误。</p>
+
+    <h4>3.4 网关日志</h4>
+    <ul>
+      <li>在「订阅规则」输入关键字后点击「监控」，可只查看关心的日志。</li>
+      <li>可按「事件类型」筛选，点击「暂停接收 / 继续接收」控制实时刷新，「清空列表」清除当前显示。</li>
+      <li>列表展示：事件、事件类型、主题、来源；点击一条记录可在右侧查看<b>报文详情</b>，用于核对原始数据。</li>
+    </ul>
+
+    <h4>3.5 网关操作</h4>
+    <figure>
+      <img src="images/03-overview-ops.png" alt="网关信息-网关操作" loading="lazy" />
+      <figcaption>图 3-3 网关操作页：重启、同步时间、日志控制等操作按钮</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>操作</th><th>作用</th><th>注意事项</th></tr></thead>
+      <tbody>
+        <tr><td>重启网关</td><td>重启网关主程序</td><td>会短暂中断采集与上报，确认后再执行</td></tr>
+        <tr><td>同步时间</td><td>把网关时间同步到标准时间</td><td>影响历史数据时间戳，建议先同步再排查数据</td></tr>
+        <tr><td>日志控制</td><td>开启 / 关闭日志输出</td><td>排障时开启，正常运行时可按需关闭</td></tr>
+        <tr><td>获取状态</td><td>主动刷新网关状态</td><td>状态长时间不更新时使用</td></tr>
+        <tr><td>获取时间</td><td>读取网关当前时间</td><td>用于校时对比</td></tr>
+      </tbody>
+    </table>
+    <p>以上操作都会弹出确认框，确认后执行。</p>
+  </section>
+
+  <!-- ================= 四、网络配置 ================= -->
+  <section id="network">
+    <h3 class="sec">四、网络配置</h3>
+    <p>用于设置网关自身的上网方式，修改后点击「保存配置」生效；点击「重置」恢复为当前已保存的值。</p>
+    <figure>
+      <img src="images/04-network-config.png" alt="网络配置页面" loading="lazy" />
+      <figcaption>图 4-1 网络配置：有线网络、无线网络、4G 网络三块参数</figcaption>
+    </figure>
+    <h4>4.1 有线网络</h4>
+    <table>
+      <thead><tr><th>字段</th><th>说明</th><th>填写建议</th></tr></thead>
+      <tbody>
+        <tr><td>启用</td><td>是否启用有线网卡</td><td>现场用网线接入时必须开启</td></tr>
+        <tr><td>IP 获取方式</td><td>DHCP / 静态 IP</td><td>由网络管理员分配；需要固定访问地址时选静态 IP</td></tr>
+        <tr><td>IP 地址</td><td>网关自身地址</td><td>静态模式下填写，需与现场同网段且不冲突</td></tr>
+        <tr><td>子网掩码</td><td>通常是 255.255.255.0</td><td>与同网段设备保持一致</td></tr>
+        <tr><td>默认网关</td><td>上级路由地址</td><td>需要访问外网 / 云平台时必填</td></tr>
+        <tr><td>DNS</td><td>域名解析服务器</td><td>使用域名连接平台时必填</td></tr>
+      </tbody>
+    </table>
+    <h4>4.2 无线网络</h4>
+    <p>填写是否启用、WiFi 名称（SSID）、WiFi 密码与安全类型。连接工业现场 WiFi 时注意信号强度，信号弱会导致采集上报不稳定。</p>
+    <h4>4.3 4G 网络</h4>
+    <p>填写是否启用、运营商、APN、用户名与密码。APN 由流量卡运营商提供，填错会无法拨号上网。</p>
+    <div class="warn"><b>注意：</b>修改网络参数会立即影响 8090/8091/8092 的访问。若改为静态 IP，请记录新地址，并在浏览器用新地址重新打开监控终端。</div>
+  </section>
+
+  <!-- ================= 五、平台配置 ================= -->
+  <section id="platform">
+    <h3 class="sec">五、平台配置</h3>
+    <p>平台配置决定网关如何把数据上报给上级平台（MQTT 协议）。填写完成后先点「测试连接」，再点「保存配置」。</p>
+    <figure>
+      <img src="images/05-platform-config.png" alt="平台配置页面" loading="lazy" />
+      <figcaption>图 5-1 平台配置：MQTT 上报参数与测试连接</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>字段</th><th>说明</th><th>示例 / 默认值</th></tr></thead>
+      <tbody>
+        <tr><td>Broker 地址</td><td>上级平台 MQTT 服务地址（IP 或域名）</td><td><code>mqtt.example.com</code></td></tr>
+        <tr><td>端口</td><td>MQTT 服务端口</td><td>1883（加密通常为 8883）</td></tr>
+        <tr><td>协议版本</td><td>MQTT 协议版本</td><td>按平台要求选择</td></tr>
+        <tr><td>QoS</td><td>消息质量等级</td><td>0 / 1 / 2，网络差时建议 1</td></tr>
+        <tr><td>用户名</td><td>平台分配的账号</td><td><code>gateway_user</code></td></tr>
+        <tr><td>密码</td><td>平台分配的密码</td><td>区分大小写</td></tr>
+        <tr><td>Client ID</td><td>客户端唯一标识</td><td>可点「生成」自动生成，如 <code>gateway_001</code></td></tr>
+        <tr><td>KeepAlive</td><td>心跳间隔（秒）</td><td>默认 60</td></tr>
+        <tr><td>CleanSession</td><td>是否清理会话</td><td>按平台要求选择</td></tr>
+        <tr><td>SSL / TLS</td><td>加密传输开关</td><td>开启后需上传 CA 证书、客户端证书、客户端密钥</td></tr>
+        <tr><td>心跳间隔</td><td>网关向平台发送心跳的周期</td><td>一般 30~60 秒</td></tr>
+        <tr><td>数据压缩</td><td>上报数据是否压缩</td><td>带宽紧张时开启</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>测试连接：</b>提示成功后务必「保存配置」；若失败，依次检查地址、端口、账号密码，以及网关能否访问外网（见「网络配置」中的默认网关与 DNS）。</div>
+  </section>
+  <!-- ================= 六、驱动配置 ================= -->
+  <section id="drivers">
+    <h3 class="sec">六、驱动配置</h3>
+    <p>驱动负责与现场设备通讯。一个驱动对应一台设备（或一个数据源），驱动下的点位再逐条定义要读取的寄存器。当前版本内置 <b>46 种驱动</b>，下拉框按厂商分类分组，数量分别是：Modbus 协议 6 种（TCP / RTU / RTU Over TCP / ASCII / ASCII Over TCP / UDP）、西门子 1 种、<b>三菱 13 种（MC Binary / MC ASCII / MC UDP ASCII / MC-R Binary / A-1E / A-1E ASCII / MC UDP Binary / A-3C / A-3C Over TCP / FX Serial / FX Serial Over TCP / FX Links / FX Links Over TCP）</b>、<b>欧姆龙 6 种（FINS TCP / FINS UDP / HostLink / HostLink Serial / EtherNet/IP CIP / Connected CIP）</b>、罗克韦尔 1 种（AB DF1 / PCCC）、<b>基恩士 2 种（Keyence / Keyence Nano Over TCP）</b>、松下 1 种、<b>台达 3 种（Delta / Delta TCP / Delta Serial Over TCP）</b>、<b>信捷 3 种（XinJie / XinJie Serial Over TCP / XinJie TCP）</b>、<b>汇川 3 种（Inovance Serial / Inovance Serial Over TCP / Inovance TCP）</b>、<b>通用电气 1 种（GE SRTP）</b>、<b>安川 2 种（Yaskawa Memobus TCP / Yaskawa Memobus UDP）</b>、物联网协议 4 种（OPC UA / MQTT / HTTP 客户端 / WebSocket）。</p>
+    <p>连接方式分两类：<b>网口</b>驱动填 IP + 端口；<b>串口</b>驱动（Modbus RTU / Modbus ASCII / 台达 / 信捷 / 汇川 Inovance Serial / 基恩士 / 松下 / AB 串口方式、欧姆龙 HostLink Serial，以及三菱 A-3C、FX Serial、FX Links）需要网关或工控机具备 RS485/RS232 接口。另有 8 个「Over TCP」驱动（Modbus RTU Over TCP、Modbus ASCII Over TCP、Inovance Serial Over TCP、Delta Serial Over TCP、XinJie Serial Over TCP、A-3C Over TCP、FX Serial Over TCP、FX Links Over TCP）用于「串口服务器把串口帧透传到网口」的现场：参数填串口服务器的 IP + 端口，帧格式与对应串口驱动完全一致；Delta TCP / XinJie TCP / Inovance TCP 则是直接走以太网 Modbus TCP（MBAP）。</p>
+    <p>下拉框里显示的是<b>驱动显示名</b>（带括号说明），例如 <code>MC Binary（3E 二进制）</code>、<code>FX Links（485）</code>；本文表格为便于排版使用短名，二者一一对应。</p>
+
+    <h4 id="driver-add">6.1 新增驱动步骤</h4>
+    <figure>
+      <img src="images/06-drivers.png" alt="驱动配置列表" loading="lazy" />
+      <figcaption>图 6-1 驱动配置：每张卡片是一台设备，卡片上显示状态、驱动编码与驱动类型</figcaption>
+    </figure>
+    <ol class="steps">
+      <li>进入「驱动配置」，点击右侧虚线卡片 <b>「添加新驱动」</b>。</li>
+      <li>在弹窗中填写 <b>驱动名称</b>（建议用“设备位置 + 设备名”，如“1号空压机”）。</li>
+      <li>选择 <b>驱动类型</b>：必须与现场设备协议一致（见 6.2 速查表）。</li>
+      <li>保持 <b>是否启用</b> 为开启；<b>超时时间</b>先沿用默认（通常 3000~5000 ms）。</li>
+      <li>按驱动类型填写连接参数：网口设备填 IP + 端口；串口设备选串口号 + 波特率 + 数据位 + 停止位 + 校验位。</li>
+      <li>点击「保存」。卡片状态会经历“同步中 → 正常”；若显示“异常/未连接”，按 6.4 对应驱动检查参数。</li>
+      <li>需要修改时点卡片上的「编辑」；点「查看」可看当前连接信息；点「删除」需二次确认。</li>
+    </ol>
+    <figure>
+      <img src="images/07-driver-add.png" alt="新增驱动弹窗" loading="lazy" />
+      <figcaption>图 6-2 新增驱动弹窗：通用字段 + 随驱动类型变化的连接参数</figcaption>
+    </figure>
+    <figure>
+      <img src="images/16-driver-edit.png" alt="编辑驱动弹窗" loading="lazy" />
+      <figcaption>图 6-3 编辑驱动：可修改名称、启用状态、超时时间与连接参数</figcaption>
+    </figure>
+
+    <h4>驱动状态说明</h4>
+    <table class="tbl-compact">
+      <thead><tr><th>状态</th><th>含义</th><th>处理建议</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge green">正常</span></td><td>已连接成功，可正常采集</td><td>无需处理</td></tr>
+        <tr><td><span class="badge blue">同步中</span></td><td>正在建立连接或加载配置</td><td>等待数秒后刷新</td></tr>
+        <tr><td><span class="badge orange">未连接</span></td><td>网络/串口已打开但设备无响应</td><td>检查 IP、端口、从站地址、网线/串口线</td></tr>
+        <tr><td><span class="badge orange">异常</span></td><td>连接过程报错</td><td>检查参数是否与设备一致，查看网关日志</td></tr>
+        <tr><td><span class="badge cyan">已停止</span></td><td>驱动被停用</td><td>在编辑中重新启用</td></tr>
+      </tbody>
+    </table>
+
+    <h4 id="driver-types">6.2 驱动类型速查</h4>
+    <table class="tbl-compact">
+      <thead><tr><th>驱动类型</th><th>通讯方式</th><th>默认端口</th><th>地址示例</th><th>典型设备</th></tr></thead>
+      <tbody>
+        <tr><td>Modbus TCP</td><td>网口 TCP</td><td>502</td><td><code>40001</code>、<code>40001.3</code></td><td>支持 Modbus TCP 的仪表、PLC</td></tr>
+        <tr><td>Modbus RTU</td><td>串口 RS485/232</td><td>—</td><td><code>40001</code>、<code>10001</code></td><td>Modbus RTU 仪表、变频器</td></tr>
+        <tr><td>Modbus RTU Over TCP</td><td>网口（RTU 帧）</td><td>502</td><td><code>40001</code></td><td>串口服务器转网口</td></tr>
+        <tr><td>Modbus ASCII</td><td>串口</td><td>—</td><td><code>40001</code></td><td>ASCII 模式 Modbus 设备</td></tr>
+        <tr><td>Modbus ASCII Over TCP</td><td>网口（ASCII 帧）</td><td>502</td><td><code>40001</code></td><td>ASCII 网关设备</td></tr>
+        <tr><td>Modbus UDP</td><td>网口 UDP</td><td>502</td><td><code>40001</code></td><td>UDP 模式 Modbus 设备</td></tr>
+        <tr><td>西门子 S7</td><td>网口 TCP</td><td>102</td><td><code>DB1.DBW0</code>、<code>MW0</code></td><td>S7-1200 / 1500 / 300 / 400</td></tr>
+        <tr><td>MC Binary（3E 二进制）</td><td>网口 TCP</td><td>5000</td><td><code>D100</code>、<code>D100.3</code></td><td>三菱 Q / L / iQ-R（二进制帧）</td></tr>
+        <tr><td>MC ASCII（3E ASCII）</td><td>网口 TCP</td><td>5000</td><td><code>D100</code>、<code>M100</code></td><td>三菱 Q / L / iQ-R（ASCII 帧）</td></tr>
+        <tr><td>MC UDP ASCII（3E ASCII UDP）</td><td>网口 UDP</td><td>5000</td><td><code>D100</code>、<code>M100</code></td><td>仅开放 UDP 的三菱 Q / L / iQ-R</td></tr>
+        <tr><td>MC-R Binary（R 系列 3E/4E）</td><td>网口 TCP</td><td>5000</td><td><code>D100</code>、<code>ZR100</code></td><td>三菱 iQ-R（默认 4E 帧，可切 3E）</td></tr>
+        <tr><td>A-1E（二进制）</td><td>网口 TCP</td><td>5000</td><td><code>D100</code>、<code>W1A</code></td><td>三菱 A / QnA 系列（1E 帧）</td></tr>
+        <tr><td>A-1E ASCII（ASCII 帧）</td><td>网口 TCP</td><td>5000</td><td><code>D100</code>、<code>M100</code></td><td>三菱 A / QnA（1E ASCII 帧）</td></tr>
+        <tr><td>MC UDP Binary（3E 二进制 UDP）</td><td>网口 UDP</td><td>5000</td><td><code>D100</code>、<code>D100.3</code></td><td>仅开放 UDP 的三菱 Q / L / iQ-R</td></tr>
+        <tr><td>A-3C（串口）</td><td>串口 RS422/485</td><td>—</td><td><code>D100</code>、<code>X10</code>、<code>D100.3</code></td><td>三菱 A / QnA（3C 格式一）</td></tr>
+        <tr><td>A-3C Over TCP（串口服务器）</td><td>网口（3C 帧透传）</td><td>9600</td><td><code>D100</code>、<code>X10</code></td><td>串口服务器接 A / QnA</td></tr>
+        <tr><td>FX Serial（编程口）</td><td>串口（编程口 RS422）</td><td>—</td><td><code>D100</code>、<code>X10</code>（八进制）</td><td>FX1S / 1N / 2N / 3U 编程口</td></tr>
+        <tr><td>FX Serial Over TCP（编程口透传）</td><td>网口（编程口帧透传）</td><td>9600</td><td><code>D100</code>、<code>X10</code>（八进制）</td><td>串口服务器接 FX 编程口</td></tr>
+        <tr><td>FX Links（485）</td><td>串口 RS485</td><td>—</td><td><code>D100</code>、<code>M100</code></td><td>FX 系列计算机链接（格式一）</td></tr>
+        <tr><td>FX Links Over TCP（串口服务器）</td><td>网口（链接协议透传）</td><td>9600</td><td><code>D100</code>、<code>M100</code></td><td>串口服务器接 FX 的 485 口</td></tr>
+        <tr><td>FINS TCP</td><td>网口 TCP</td><td>9600</td><td><code>D100</code>、<code>CIO100</code></td><td>欧姆龙 CJ / CS / CP</td></tr>
+        <tr><td>FINS UDP</td><td>网口 UDP</td><td>9600</td><td><code>D100</code>、<code>EM0:100</code></td><td>仅开放 FINS UDP 的欧姆龙 PLC</td></tr>
+        <tr><td>HostLink</td><td>网口 TCP</td><td>9600</td><td><code>D100</code>、<code>DM100</code></td><td>欧姆龙 HostLink 模式</td></tr>
+        <tr><td>HostLink Serial</td><td>串口 RS232/485</td><td>—</td><td><code>D100</code>、<code>CIO100</code>、<code>D100.00</code></td><td>欧姆龙 CP1H / CJ1M 等串口 C-mode</td></tr>
+        <tr><td>EtherNet/IP CIP</td><td>网口 TCP（UCMM）</td><td>44818</td><td><code>Motor01</code>、<code>MyArray[3]</code></td><td>欧姆龙 NJ / NX（Network Publish 标签）</td></tr>
+        <tr><td>Connected CIP</td><td>网口 TCP（Class 3）</td><td>44818</td><td><code>Program:Main.Val[2]</code>、<code>MyStruct.Member</code></td><td>欧姆龙 NJ / NX（连接式显式报文）</td></tr>
+        <tr><td>罗克韦尔 AB DF1（DF1 / PCCC）</td><td>串口 / 网口</td><td>—</td><td><code>N7:0</code>、<code>B3:0/5</code>、<code>T4:0.ACC</code></td><td>AB MicroLogix / SLC / PLC-5</td></tr>
+        <tr><td>基恩士（Keyence）</td><td>串口 / 网口</td><td>—</td><td><code>D100</code>、<code>W100</code></td><td>KV 系列</td></tr>
+        <tr><td>松下（Panasonic）</td><td>串口</td><td>—</td><td><code>D100</code>、<code>DT100</code></td><td>FP 系列（MEWTOCOL）</td></tr>
+        <tr><td>台达（Delta）</td><td>串口 / 网口</td><td>—</td><td><code>D100</code>、<code>M100</code></td><td>台达 PLC / 变频器</td></tr>
+        <tr><td>信捷（XinJie）</td><td>串口 / 网口</td><td>—</td><td><code>D100</code>、<code>M100</code></td><td>信捷 XC / XD 系列</td></tr>
+        <tr><td>Inovance Serial（汇川串口）</td><td>串口</td><td>—</td><td><code>D100</code>、<code>M100</code></td><td>汇川 H3U / H5U 等（Modbus RTU 串口）</td></tr>
+        <tr><td>Inovance Serial Over TCP（汇川串口服务器）</td><td>网口 TCP</td><td>502（常为 4001/8899）</td><td><code>D100</code>、<code>M100</code></td><td>汇川串口服务器透传（RTU 帧带 CRC）</td></tr>
+        <tr><td>Inovance TCP（汇川以太网）</td><td>网口 TCP</td><td>502</td><td><code>D100</code>、<code>M100</code></td><td>汇川 H3U/H5U/AM 以太网口（Modbus TCP MBAP）</td></tr>
+        <tr><td>Delta TCP（台达以太网）</td><td>网口 TCP</td><td>502</td><td><code>D100</code>、<code>M100</code></td><td>台达 DVP 以太网口（Modbus TCP）</td></tr>
+        <tr><td>Delta Serial Over TCP（台达串口服务器）</td><td>网口 TCP</td><td>502（常为 4001/8899）</td><td><code>D100</code>、<code>M100</code></td><td>台达串口服务器透传（RTU 帧带 CRC）</td></tr>
+        <tr><td>XinJie Serial Over TCP（信捷串口服务器）</td><td>网口 TCP</td><td>502（常为 4001/8899）</td><td><code>D100</code>、<code>M100</code></td><td>信捷串口服务器透传（RTU 帧带 CRC）</td></tr>
+        <tr><td>XinJie TCP（信捷以太网）</td><td>网口 TCP</td><td>502</td><td><code>D100</code>、<code>M100</code></td><td>信捷 XD/XL 以太网口（Modbus TCP）</td></tr>
+        <tr><td>Keyence Nano Over TCP（基恩士 KV 上位链路）</td><td>网口 TCP</td><td>8501</td><td><code>D100</code>、<code>W100</code></td><td>基恩士 KV-8000 等以太网上位链路</td></tr>
+        <tr><td>GE SRTP（通用电气）</td><td>网口 TCP</td><td>18245</td><td><code>R1</code>、<code>AI1</code>、<code>M1</code></td><td>GE Series 90-30/70、Rx3i</td></tr>
+        <tr><td>Yaskawa Memobus TCP（安川以太网）</td><td>网口 TCP</td><td>502</td><td><code>R0</code>、<code>C0</code></td><td>安川 MP 系列（218IF 等）</td></tr>
+        <tr><td>Yaskawa Memobus UDP（安川 UDP）</td><td>网口 UDP</td><td>502</td><td><code>R0</code>、<code>C0</code></td><td>安川 MP 系列 UDP 模式</td></tr>
+        <tr><td>OPC UA</td><td>网口 TCP</td><td>4840</td><td>NodeId，如 <code>ns=2;s=Tag1</code></td><td>支持 OPC UA 的服务器</td></tr>
+        <tr><td>MQTT</td><td>网口 TCP</td><td>1883</td><td>订阅主题，如 <code>dev/1/data</code></td><td>MQTT 数据源</td></tr>
+        <tr><td>HTTP 客户端</td><td>网口 HTTP</td><td>80 / 443</td><td>相对路径，如 <code>/api/value</code></td><td>HTTP 接口数据源</td></tr>
+        <tr><td>WebSocket</td><td>网口 WS</td><td>80 / 443</td><td>JSON 字段名，如 <code>temperature</code></td><td>WebSocket 推送数据源</td></tr>
+      </tbody>
+    </table>
+
+    <h4 id="driver-address">6.3 地址填写规则</h4>
+    <p>点位中的「寄存器地址」必须按对应驱动的规则填写。下表中的地址直接照抄即可，大小写不敏感。</p>
+
+    <div class="card">
+      <h4 style="margin-top:0">Modbus 系列（TCP / RTU / RTU Over TCP / ASCII / UDP）</h4>
+      <table class="tbl-compact">
+        <thead><tr><th>写法</th><th>含义</th><th>示例</th></tr></thead>
+        <tbody>
+          <tr><td>00001 ~ 09999</td><td>线圈（Coil，可读写，位）</td><td><code>00001</code> = 第 1 个线圈</td></tr>
+          <tr><td>10001 ~ 19999</td><td>离散输入（只读，位）</td><td><code>10001</code></td></tr>
+          <tr><td>30001 ~ 39999</td><td>输入寄存器（只读，字）</td><td><code>30001</code></td></tr>
+          <tr><td>40001 ~ 49999</td><td>保持寄存器（可读写，字）</td><td><code>40001</code></td></tr>
+          <tr><td>6 位扩展</td><td>000001~065536 / 100001~165536 / 300001~365536 / 400001~465536</td><td><code>400001</code></td></tr>
+          <tr><td>寄存器.位</td><td>取寄存器中的某一位（0~15）</td><td><code>40001.3</code> = 40001 的第 3 位</td></tr>
+          <tr><td>纯数字</td><td>按 0 基偏移直接访问</td><td><code>0</code>、<code>10</code></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>注意：</b>不支持 <code>4:0001</code> 这种带冒号的写法；字符串占用的寄存器数由“字符串长度”决定（默认 20 字节 = 10 个寄存器，最多 250 字节），占 <code>ceil(长度 / 2)</code> 个寄存器，按默认长度连续放置时地址间隔至少为 10。</div>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0">三菱 MC 家族（MC Binary / MC ASCII / MC UDP Binary / MC UDP ASCII / MC-R Binary）</h4>
+      <p>设备代号 + 编号，位访问在字设备后加 <code>.位号</code>（0~15，读改写）。编号默认十进制，但下表标注为十六进制 / 按系列决定的设备除外；地址编号范围 <code>0~65535</code>。</p>
+      <table class="tbl-compact">
+        <thead><tr><th>软元件</th><th>示例</th><th>类型</th><th>编号进制</th><th>权限</th></tr></thead>
+        <tbody>
+          <tr><td><code>D</code> 数据寄存器</td><td><code>D100</code>、<code>D100.3</code></td><td>字</td><td>十进制</td><td>读写</td></tr>
+          <tr><td><code>W</code> / <code>SW</code> 链接寄存器</td><td><code>W1A</code>、<code>SW10</code>、<code>W10.5</code></td><td>字</td><td><b>十六进制</b></td><td>读写</td></tr>
+          <tr><td><code>R</code> / <code>ZR</code> 文件寄存器</td><td><code>R100</code>、<code>ZR100</code></td><td>字</td><td>十进制</td><td>读写</td></tr>
+          <tr><td><code>SD</code> 特殊寄存器</td><td><code>SD100</code>、<code>SD100.2</code></td><td>字</td><td>十进制</td><td><b>只读</b></td></tr>
+          <tr><td><code>M</code> / <code>L</code> / <code>F</code> / <code>V</code> / <code>S</code> 内部继电器类</td><td><code>M100</code>、<code>L10</code>、<code>F5</code>、<code>S20</code></td><td>位</td><td>十进制</td><td>读写</td></tr>
+          <tr><td><code>B</code> / <code>SB</code> 链接继电器</td><td><code>B1A</code>、<code>SB10</code></td><td>位</td><td><b>十六进制</b></td><td>读写</td></tr>
+          <tr><td><code>X</code> / <code>DX</code> 输入</td><td><code>X0</code>、<code>X1A</code>、<code>DX10</code></td><td>位</td><td><b>按 PLC 系列</b>：Q/L → 十六进制，FX → 八进制</td><td><b>只读</b></td></tr>
+          <tr><td><code>Y</code> / <code>DY</code> 输出</td><td><code>Y0</code>、<code>Y1A</code>、<code>DY10</code></td><td>位</td><td>同上（按系列）</td><td>读写</td></tr>
+          <tr><td><code>SM</code> 特殊继电器</td><td><code>SM400</code></td><td>位</td><td>十进制</td><td><b>只读</b></td></tr>
+          <tr><td><code>TS</code> / <code>CS</code> 触点，<code>TC</code> / <code>CC</code> 线圈</td><td><code>TS100</code>、<code>TC100</code></td><td>位</td><td>十进制</td><td>触点只读、线圈读写</td></tr>
+          <tr><td><code>TN</code>（别名 <code>T</code>）/ <code>CN</code>（别名 <code>C</code>）当前值</td><td><code>TN100</code>、<code>C100</code></td><td>字</td><td>十进制</td><td><b>只读</b></td></tr>
+          <tr><td><code>STS</code> / <code>STC</code> / <code>STN</code> 累计型</td><td><code>STN10</code></td><td>位 / 字</td><td>十进制</td><td>触点只读、线圈读写</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>注意：</b>位设备不能再加 <code>.位号</code>（<code>M100.3</code> 非法）；<code>X</code>/<code>Y</code>/<code>DX</code>/<code>DY</code> 的进制由驱动参数「PLC 系列」决定，接 FX 系列时要把该项改成 <code>FX</code>，否则 <code>X10</code> 会被当作十六进制解析。</div>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0">三菱 A-1E / A-1E ASCII（A / QnA 系列，1E 帧）</h4>
+      <p>地址语法与 MC 家族一致，但软元件是 A 系列子集，编号范围 <code>0~65535</code>。与 MC 家族的差别：<b>没有 SM / SD / ZR / B / SB / SW / DX / DY / L / F / V / ST*</b>；<code>X</code>/<code>Y</code> <b>固定八进制</b>（不随系列变化）。</p>
+      <table class="tbl-compact">
+        <thead><tr><th>软元件</th><th>示例</th><th>类型</th><th>编号进制</th><th>权限</th></tr></thead>
+        <tbody>
+          <tr><td><code>D</code> / <code>R</code></td><td><code>D100</code>、<code>D100.3</code>、<code>R100</code></td><td>字</td><td>十进制</td><td>读写</td></tr>
+          <tr><td><code>W</code></td><td><code>W1A</code>、<code>W10.5</code></td><td>字</td><td><b>十六进制</b></td><td>读写</td></tr>
+          <tr><td><code>M</code> / <code>S</code></td><td><code>M100</code>、<code>S20</code></td><td>位</td><td>十进制</td><td>读写</td></tr>
+          <tr><td><code>X</code> / <code>Y</code></td><td><code>X10</code>（八进制 = 十进制 8）、<code>Y17</code></td><td>位</td><td><b>八进制</b></td><td>X 只读、Y 读写</td></tr>
+          <tr><td><code>TS</code> / <code>TC</code> / <code>CS</code> / <code>CC</code></td><td><code>TS100</code>、<code>TC100</code></td><td>位</td><td>十进制</td><td>触点只读、线圈读写</td></tr>
+          <tr><td><code>TN</code>（<code>T</code>）/ <code>CN</code>（<code>C</code>）</td><td><code>T100</code>、<code>CN10</code></td><td>字</td><td>十进制</td><td><b>只读</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0">三菱 A-3C / A-3C Over TCP（QnA 兼容 3C 帧，格式一）</h4>
+      <p>串口侧按 3C 格式一通讯，地址语法同 MC 家族，编号范围 <code>0~65535</code>；<code>X</code>/<code>Y</code> 默认十六进制，驱动参数「PLC 系列」选 <code>FX</code> 时改按八进制解析。</p>
+      <table class="tbl-compact">
+        <thead><tr><th>软元件</th><th>示例</th><th>类型</th><th>编号进制</th><th>权限</th></tr></thead>
+        <tbody>
+          <tr><td><code>D</code> / <code>R</code> / <code>ZR</code></td><td><code>D100</code>、<code>R100</code>、<code>ZR100</code></td><td>字</td><td>十进制</td><td>读写</td></tr>
+          <tr><td><code>W</code></td><td><code>W1A</code></td><td>字</td><td><b>十六进制</b></td><td>读写</td></tr>
+          <tr><td><code>SM</code> / <code>SD</code></td><td><code>SM400</code>、<code>SD100</code></td><td>位 / 字</td><td>十进制</td><td><b>只读</b></td></tr>
+          <tr><td><code>M</code> / <code>S</code> / <code>B</code> / <code>F</code></td><td><code>M100</code>、<code>B1A</code></td><td>位</td><td>M/S/F 十进制，B <b>十六进制</b></td><td>读写</td></tr>
+          <tr><td><code>X</code> / <code>Y</code></td><td><code>X10</code>、<code>Y10</code></td><td>位</td><td>默认十六进制（系列改 FX 则八进制）</td><td>X 只读、Y 读写</td></tr>
+          <tr><td><code>TS</code> / <code>TC</code> / <code>CS</code> / <code>CC</code>、<code>TN</code> / <code>CN</code></td><td><code>TS100</code>、<code>TN100</code></td><td>位 / 字</td><td>十进制</td><td>触点/当前值只读、线圈读写</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>注意：</b>3C 帧仅实现「格式一」（<code>format=1</code>），驱动参数里填其它格式会直接被拦下并提示 <code>E_UNSUPPORTED</code>。</div>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0">三菱 FX 家族（FX Serial / FX Serial Over TCP / FX Links / FX Links Over TCP）</h4>
+      <p>FX 编程口与 FX 计算机链接的软元件较少，<code>X</code>/<code>Y</code> <b>固定八进制</b>（<code>X10</code> = 十进制 8，与 FX 编程软件显示一致），其余十进制。字设备后加 <code>.位号</code> 可取位（0~15）。</p>
+      <table class="tbl-compact">
+        <thead><tr><th>软元件</th><th>示例</th><th>类型</th><th>权限</th><th>适用范围</th></tr></thead>
+        <tbody>
+          <tr><td><code>D</code> 数据寄存器</td><td><code>D100</code>、<code>D100.3</code></td><td>字</td><td>读写</td><td>四个 FX 驱动都支持</td></tr>
+          <tr><td><code>R</code> 扩展/文件寄存器</td><td><code>R100</code></td><td>字</td><td>读写</td><td>仅 FX Links / FX Links Over TCP</td></tr>
+          <tr><td><code>M</code> / <code>S</code></td><td><code>M100</code>、<code>S20</code></td><td>位</td><td>读写</td><td>四个 FX 驱动都支持</td></tr>
+          <tr><td><code>X</code> / <code>Y</code></td><td><code>X10</code>（= 十进制 8）、<code>Y17</code></td><td>位</td><td>X 只读、Y 读写</td><td>四个 FX 驱动都支持</td></tr>
+          <tr><td><code>TS</code> / <code>TC</code> / <code>CS</code> / <code>CC</code></td><td><code>TS100</code>、<code>TC100</code></td><td>位</td><td>触点只读、线圈读写</td><td>四个 FX 驱动都支持</td></tr>
+          <tr><td><code>TN</code>（<code>T</code>）/ <code>CN</code>（<code>C</code>）当前值</td><td><code>T100</code>、<code>C100</code></td><td>字</td><td><b>只读</b></td><td>四个 FX 驱动都支持</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>注意：</b><b>FX Links / FX Links Over TCP 的设备编号上限是 9999</b>（链接协议地址字段只有 4 位），超过会报 <code>E_ADDR_RANGE</code>；FX Serial / FX Serial Over TCP 上限为 <code>65535</code>。四个 FX 驱动都不支持 <code>SM</code>/<code>SD</code>/<code>ZR</code>/<code>B</code>/<code>W</code>，需要这些软元件请用 MC 家族或 A-3C。</div>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0">西门子 S7</h4>
+      <table class="tbl-compact">
+        <thead><tr><th>写法</th><th>含义</th><th>配套数据类型</th></tr></thead>
+        <tbody>
+          <tr><td><code>DB1.DBX0.0</code>、<code>M0.0</code>、<code>I0.0</code>、<code>Q0.0</code></td><td>位地址（字节内 bit0~7）</td><td>Bool</td></tr>
+          <tr><td><code>DB1.DBB0</code>、<code>MB0</code>、<code>IB0</code>、<code>QB0</code></td><td>字节（宽度 <code>B</code> = 1 字节）</td><td>Byte（String 仅 <code>DBx.DBBn</code>）</td></tr>
+          <tr><td><code>DB1.DBW0</code>、<code>MW0</code></td><td>字（宽度 <code>W</code> = 2 字节）</td><td>Int16 / UInt16</td></tr>
+          <tr><td><code>DB1.DBD0</code>、<code>MD0</code></td><td>双字起始地址（宽度 <code>D</code>）</td><td>Int32 / UInt32 / Float / Int64 / UInt64 / Double</td></tr>
+        </tbody>
+      </table>
+      <p><b>宽度必须严格匹配：</b><code>B</code> 只配 <code>Byte</code>、<code>W</code> 只配 2 字节类型、<code>D</code> 配 4 字节或 8 字节类型（西门子用同一个 <code>DBD</code>/<code>MD</code> 作 <code>DINT</code>/<code>REAL</code> 或 <code>LINT</code>/<code>LREAL</code> 的起始地址）；字/双字必须显式写 <code>W</code>/<code>D</code>，<code>M20</code> 配 <code>Int16</code> 会报地址非法。不支持 <code>MW20.x</code> 这种字内取位。不带 <code>.bit</code> 的位区地址（如 <code>M100</code>）配 <code>Byte</code> 取整字节、配 <code>Bool</code> 取 bit0。</p>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0">欧姆龙 FINS TCP / FINS UDP / HostLink / HostLink Serial / EtherNet/IP CIP / Connected CIP</h4>
+      <ul>
+        <li>FINS TCP / FINS UDP（地址规则相同）：<code>D100</code>、<code>CIO100</code>、<code>W100</code>、<code>H100</code>、<code>A100</code>、<code>E100</code>（= EM0）、<code>EM100</code>（其他存储体写 <code>EM1:100</code>~<code>EM7:100</code>）、<code>T100</code>、<code>C100</code>，位访问用 <code>D100.00</code>（00~15，读改写）；<code>T</code> / <code>C</code> 只读，字区域单次最多 999 字合并读取。<code>EM</code> 只认冒号（<code>EM0:100</code>），写 <code>EM0_100</code> 会报地址非法。</li>
+        <li>HostLink / HostLink Serial（地址规则相同）：<b>支持 5 个区</b> —— <code>D</code>/<code>DM</code>（RD/WD）、<code>CIO</code>（RR/RW）、<code>LR</code>（RL/WL）、<code>HR</code>/<code>H</code>（RH/WH）、<code>AR</code>（RJ/WJ），编号十进制 0~65535，位访问用 <code>D100.00</code>（读改写）。<b>不支持</b> <code>W</code> / <code>EM</code> / <code>T</code> / <code>C</code> / <code>A</code>（会直接报地址非法），需要这些区请用 FINS TCP / FINS UDP；注意 <code>A100</code> 必须写 <code>AR100</code>，<code>CJ100</code> 不被接受。</li>
+        <li>EtherNet/IP CIP / Connected CIP：地址填<b>标签名</b>（区分大小写），需在 Sysmac Studio 中勾选 <b>Network Publish</b> 后发布。支持数组下标 <code>MyArray[3]</code>（索引 0~65535）、结构成员 <code>MyStruct.Member</code>、程序变量 <code>Program:Main.Val[2]</code>、中文标签（如 <code>温度_1</code>）；允许字符 <code>[A-Za-z0-9_.\-]</code>、方括号、冒号及中文，长度 ≤255。空地址、含 <code>/*</code>、未闭合 <code>[</code> 报地址非法。不支持 <code>%D100</code> 这类地址，按地址读请用 FINS TCP / UDP。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0">罗克韦尔 AB / 台达 / 信捷 / 汇川 / 基恩士 / 松下</h4>
+      <ul>
+        <li><b>AB</b>：<code>N7:0</code>（整数文件）、<code>F8:3</code>（浮点文件）、<code>B3:0/5</code> 或 <code>B3:0.5</code>（位）。支持文件类型 O/I/S/B/T/C/R/N/F。T/C 文件按字元素排列：<code>PRE</code> = 元素 +1 字、<code>ACC</code> = 元素 +2 字（如 <code>T4:0.PRE</code>、<code>T4:0.ACC</code>），R 文件的 <code>LEN</code>/<code>POS</code> 同为 +1/+2；F（浮点）文件不支持位寻址。配置里填目的节点 DST（默认 1）与源节点 SRC（默认 0），要和 PLC 的 DF1 节点号一致；<b>I（输入）区只读</b>；本期不支持 <code>String</code> 与 <code>.RAW</code>。</li>
+        <li><b>台达</b>（Delta / Delta TCP / Delta Serial Over TCP）：<code>D100</code>、<code>DM100</code>（字），<code>M100</code>、<code>Y100</code>（线圈），<code>X100</code>（离散输入），<code>S</code>（线圈），<code>T</code>/<code>C</code> 寄存器（Bool 走线圈、数值走保持寄存器）。<b>地址必须带软元件前缀，裸数字（如 <code>40001</code>）一律报地址非法</b>；<code>X</code>/<code>Y</code> 按八进制解析；字设备可加 <code>.位号</code>，位设备不能再加位号；<code>R</code>/<code>V</code>/<code>Z</code> 本期不支持。<code>T</code>/<code>C</code> 当前值本期按 1 字访问，只接受 <code>Bool</code>/<code>Byte</code>/<code>Int16</code>/<code>UInt16</code>。</li>
+        <li><b>信捷</b>（XinJie / XinJie Serial Over TCP / XinJie TCP）：<code>D</code>/<code>DM</code>、<code>M</code>、<code>X</code>/<code>Y</code>（八进制）、<code>S</code>、<code>T</code>/<code>C</code>、<code>TD</code>/<code>CD</code>；<code>SM</code>/<code>SD</code>/<code>HM</code> 本期不支持；地址必须带软元件前缀，裸数字报地址非法；信捷 XD 计数器当前值用 <code>CD</code>/<code>TD</code>。</li>
+        <li><b>汇川</b>（Inovance Serial / Inovance Serial Over TCP / Inovance TCP）：三种接入仅传输层不同——串口 RTU、串口服务器透传（TCP 承载 RTU 帧 + CRC16，支持 <code>frameDelayMs</code>）、以太网 Modbus TCP（MBAP 头）；地址规则完全一致。支持 <code>D</code>/<code>DM</code>、<code>M</code>、<code>SM</code>、<code>X</code>（八进制）、<code>Y</code>（八进制）、<code>R</code>、<code>T</code>、<code>C</code>；<code>S</code>/<code>SD</code>/<code>TD</code>/<code>CD</code> 本期不支持。<b>X/Y 按八进制解析</b>（<code>X10</code> 表示偏移 8，显式 <code>0x</code>/<code>H</code> 按十六进制）；<b>地址必须带软元件前缀，裸数字（如 <code>40001</code>）报地址非法</b>；位设备（M/SM/X/Y）不能再加 <code>.bit</code>，字设备位访问 <code>D100.0</code>（0~15）；站号 1~247 在驱动配置设置，点位弹窗不再显示站号。</li>
+        <li><b>基恩士</b>（Keyence / Keyence Nano Over TCP）：字设备 <code>D</code>/<code>DM</code>、<code>EM</code>、<code>W</code>、<code>TM</code>（定时器当前值）、<code>CR</code>（计数器当前值），字设备用 <code>.0~.15</code> 取位；位设备 <code>R</code>/<code>B</code>/<code>M</code>/<code>MR</code>/<code>LR</code>/<code>T</code>/<code>C</code> 只配 <code>Bool</code>，不能再加位号；站号 0~99（多分支 KV-L21V 必填，默认 0）；Nano Over TCP 默认端口 8501。</li>
+        <li><b>通用电气 GE SRTP</b>：<code>R1</code>~<code>R65536</code>（%R 寄存器，读写）、<code>AI1</code>~<code>AI65536</code>（%AI 只读，仅字）、<code>AQ1</code>~<code>AQ65536</code>（%AQ 只写，仅字）、<code>I1</code>（%I 只读位）、<code>Q1</code>/<code>M1</code>/<code>T1</code>/<code>S1</code>/<code>G1</code> 位设备；GE 侧 1 基（1~65536），网关转 0 基偏移；端口默认 18245。</li>
+        <li><b>安川 Yaskawa Memobus</b>（TCP / UDP）：<code>C0</code>~（线圈）、<code>I0</code>~（输入继电器，只读）、<code>R0</code>~（保持寄存器）、<code>IR0</code>~（输入寄存器，只读），十进制 0 基；功能码 01/02/03/04/05/06/0F/10；首版仅开放 C/I/R/IR 四区。</li>
+        <li><b>松下</b>：<code>D</code>/<code>DT</code>、<code>W</code>/<code>WL</code>、<code>H</code>，位用 <code>.n</code>；站号 01~99 可配（默认 01，也可在点位里覆盖）。<code>EV</code>（经过值）本期按单个 16 位值处理，FP 系列 32 位计数器的经过值占 2 字，本期不支持，改用 <code>D</code>/<code>DT</code>/<code>LD</code>/<code>W</code>/<code>H</code>。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0">非 PLC 数据源</h4>
+      <ul>
+        <li><b>OPC UA</b>：地址填 NodeId，如 <code>ns=2;s=Tag1</code>；也可在数据格式里单独填写 nodeId（优先使用）。</li>
+        <li><b>MQTT</b>：地址填订阅主题，如 <code>dev/1/data</code>；报文值按点位数据类型解析。</li>
+        <li><b>HTTP</b>：地址填相对路径，如 <code>/api/value</code>，与驱动中的 Base URL 拼接；写入时以 JSON 发送。</li>
+        <li><b>WebSocket</b>：地址填推送报文中的 JSON 字段名，如 <code>temperature</code>。</li>
+      </ul>
+    </div>
+
+    <h4 id="driver-params">6.4 各驱动连接参数详解</h4>
+    <div class="driver-toolbar">
+      <input id="driverFilter" type="search" placeholder="输入驱动名称筛选，例如：西门子 / Modbus / MQTT" />
+      <span class="hint">点击标题展开参数说明</span>
+    </div>
+
+    <details class="driver" open>
+      <summary>Modbus TCP <span class="badge blue">网口 · 502</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>驱动名称</th><td>自定义，建议“位置 + 设备名”</td></tr>
+            <tr><th>驱动类型</th><td>Modbus TCP</td></tr>
+            <tr><th>是否启用</th><td>开启</td></tr>
+            <tr><th>主机地址</th><td>设备 IP，默认 <code>127.0.0.1</code></td></tr>
+            <tr><th>端口号</th><td>默认 <code>502</code></td></tr>
+            <tr><th>超时时间</th><td>默认 <code>5000</code> ms</td></tr>
+            <tr><th>从站地址</th><td>不在驱动里填，在<b>点位</b>的“从站地址”中填写（1~247）</td></tr>
+          </tbody>
+        </table>
+        <p>地址写法见 6.3 Modbus 规则：<code>40001</code>（保持寄存器）、<code>30001</code>（输入寄存器）、<code>00001</code>（线圈）、<code>40001.3</code>（取位）。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Modbus RTU <span class="badge blue">串口</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口号</th><td>如 <code>COM1</code></td></tr>
+            <tr><th>波特率</th><td>默认 <code>9600</code>，必须与设备一致</td></tr>
+            <tr><th>数据位 / 停止位 / 校验位</th><td>默认 8 / 1 / None</td></tr>
+            <tr><th>超时时间</th><td>默认 <code>5000</code> ms</td></tr>
+            <tr><th>从站地址</th><td>在点位的“从站地址”中填写</td></tr>
+          </tbody>
+        </table>
+        <p>485 接线注意 A/B 极性；同一串口下挂多台设备时，从站地址不能重复。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Modbus RTU Over TCP <span class="badge blue">网口 · 502</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>主机地址</th><td>串口服务器 / 网关 IP</td></tr>
+            <tr><th>端口号</th><td>默认 <code>502</code></td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms</td></tr>
+            <tr><th>从站地址</th><td>在点位中填写</td></tr>
+          </tbody>
+        </table>
+        <p>用于“串口服务器把 RTU 帧透传到网口”的场景，帧格式与 Modbus RTU 相同。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Modbus ASCII <span class="badge blue">串口</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口号</th><td><code>COM1</code></td></tr>
+            <tr><th>波特率 / 数据位 / 停止位 / 校验位</th><td>默认 9600 / 8 / 1 / None</td></tr>
+            <tr><th>从站地址</th><td>在点位中填写</td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms</td></tr>
+          </tbody>
+        </table>
+        <p>使用 ASCII 帧与 LRC 校验，地址规则与标准 Modbus 相同。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Modbus ASCII Over TCP <span class="badge blue">网口 · 502</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>主机地址</th><td>设备 / 串口服务器 IP</td></tr>
+            <tr><th>端口号</th><td>默认 <code>502</code></td></tr>
+            <tr><th>从站地址</th><td>在点位中填写</td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Modbus UDP <span class="badge blue">网口 · 502</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>主机地址</th><td>设备 IP</td></tr>
+            <tr><th>端口号</th><td>默认 <code>502</code></td></tr>
+            <tr><th>从站地址</th><td>在点位中填写</td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms</td></tr>
+          </tbody>
+        </table>
+        <p>UDP 无连接，丢包时会出现偶发“质量 Bad”，建议缩短采集周期或改用 TCP。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>西门子 S7 <span class="badge blue">网口 · 102</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址</th><td>默认 <code>192.168.0.1</code></td></tr>
+            <tr><th>端口号</th><td>默认 <code>102</code></td></tr>
+            <tr><th>CPU 类型</th><td>默认 <code>S7-1200</code>，按实际选择（1200 / 1500 / 300 / 400）</td></tr>
+            <tr><th>机架号</th><td>默认 <code>0</code></td></tr>
+            <tr><th>插槽号</th><td>默认 <code>1</code>（S7-300 常见为 2）</td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms</td></tr>
+          </tbody>
+        </table>
+        <p>地址：<code>DB1.DBW0</code> / <code>DB1.DBD0</code> / <code>MW0</code> / <code>M0.0</code> / <code>I0.0</code> / <code>Q0.0</code>。S7-1200/1500 需在 TIA 中允许“PUT/GET 通讯访问”。</p>
+        <p>字符串：地址写 <code>DB1.DBBn</code>，数据类型选 <code>String</code>，编码可选 <code>ASCII</code> / <code>UTF-8</code> / <code>GB2312</code>。中文建议用 <code>GB2312</code>（汉字 2 字节，PLC 项目字符集为中文时 HMI 显示正常；长度按字节记）；<code>UTF-8</code> 汉字 3 字节，HMI 按 936 解释会乱码，仅在设备侧只需原样字节块时使用。UTF-16 属 WSTRING 类型，本期不支持。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>MC Binary（三菱 MC 二进制） <span class="badge blue">网口 · 5000</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址</th><td>默认 <code>192.168.1.30</code>（必填）</td></tr>
+            <tr><th>端口号</th><td>默认 <code>5000</code>（必填，1~65535）</td></tr>
+            <tr><th>网络号</th><td>默认 <code>0</code>（0~255）</td></tr>
+            <tr><th>PC 号</th><td>默认 <code>255</code>（0~255）</td></tr>
+            <tr><th>站号（unitNumber）</th><td>默认 <code>0</code>（0~255），PLC 的模块站号</td></tr>
+            <tr><th>PLC 系列</th><td><code>Q/L 系列</code>（默认）/ <code>FX 系列</code>，只影响 <code>X</code>/<code>Y</code> 的编号进制</td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms（200~10000）</td></tr>
+          </tbody>
+        </table>
+        <p>地址：<code>D100</code>、<code>M100</code>、<code>X0</code>、<code>W1A</code>，位用 <code>D100.3</code>；完整软元件表见 6.3。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>MC ASCII（三菱 MC ASCII） <span class="badge blue">网口 · 5000</span></summary>
+      <div class="body">
+        <p>连接参数与 MC Binary 完全一致，仅帧格式为 ASCII。地址写法也相同：<code>D100</code>、<code>M100</code>、<code>ZR100</code> 等，支持 <code>0x</code>/<code>H</code> 十六进制。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>A-1E（三菱 A / QnA，1E 二进制帧） <span class="badge blue">网口 · 5000</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址</th><td>默认 <code>192.168.1.30</code>（必填）</td></tr>
+            <tr><th>端口号</th><td>默认 <code>5000</code>（必填，1~65535）</td></tr>
+            <tr><th>PLC 号</th><td>默认 <code>255</code>（0~255），对应 1E 帧里的网络号字段</td></tr>
+            <tr><th>监视定时器</th><td>默认 <code>10</code>（1E 帧的监视定时器，单位 250 ms，按 PLC 侧设置填）</td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms（200~10000）</td></tr>
+          </tbody>
+        </table>
+        <p>地址：<code>D100</code>、<code>X10</code>（八进制）、<code>M100</code>、<code>W1A</code>；软元件清单见 6.3「A-1E / A-1E ASCII」。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>A-1E ASCII（ASCII 帧） <span class="badge blue">网口 · 5000</span></summary>
+      <div class="body">
+        <p>连接参数与 A-1E 完全相同（PLC 地址、端口 5000、PLC 号 255、监视定时器 10、超时 3000 ms），仅链路帧为 ASCII 形式。地址写法也相同：<code>D100</code>、<code>X10</code>（八进制）、<code>M100</code>、<code>W1A</code>。</p>
+        <p>现场判断：PLC 侧以太网参数里如果只开放了 ASCII 帧、或 A 系列老机型只支持 1E ASCII，就选这一项。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>MC UDP Binary / MC UDP ASCII（3E 帧走 UDP） <span class="badge blue">网口 UDP · 5000</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址</th><td>默认 <code>192.168.1.30</code>（必填）</td></tr>
+            <tr><th>端口号</th><td>默认 <code>5000</code>（必填，即 PLC 侧 UDP 端口）</td></tr>
+            <tr><th>本地端口</th><td>默认 <code>0</code>，0 表示由系统随机分配；现场需要固定源端口时再填</td></tr>
+            <tr><th>网络号 / PC 号</th><td>默认 <code>0</code> / <code>255</code></td></tr>
+            <tr><th>站号（unitNumber）</th><td>默认 <code>0</code>（0~255）</td></tr>
+            <tr><th>PLC 系列</th><td><code>Q/L 系列</code>（默认）/ <code>FX 系列</code></td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms</td></tr>
+            <tr><th>重试次数</th><td>默认 <code>0</code>（0~3）</td></tr>
+          </tbody>
+        </table>
+        <p>UDP 无连接：链路丢包时会出现偶发「质量 Bad」，建议缩短采集周期或改用 MC Binary（TCP）。地址规则与 MC Binary 相同（见 6.3 MC 家族表）。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>MC-R Binary（R 系列 3E/4E） <span class="badge blue">网口 · 5000</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址</th><td>默认 <code>192.168.1.30</code>（必填）</td></tr>
+            <tr><th>端口号</th><td>默认 <code>5000</code>（必填）</td></tr>
+            <tr><th>帧类型</th><td><code>4E（带序列号）</code> 默认 / <code>3E（兼容）</code>；iQ-R 一般用 4E</td></tr>
+            <tr><th>网络号 / 站号 / PLC 号 / 模块 IO 号</th><td>默认 <code>0</code> / <code>0</code> / <code>255</code> / <code>1023</code></td></tr>
+            <tr><th>PLC 系列</th><td><code>Q/L 系列</code>（默认）/ <code>FX 系列</code></td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms</td></tr>
+          </tbody>
+        </table>
+        <p>地址：<code>D100</code>、<code>ZR100</code>、<code>M100</code>、<code>X0</code>，位用 <code>D100.3</code>；软元件表见 6.3 MC 家族。老的 Q/L 系列若 4E 帧不通，把帧类型切到 3E 再试。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>A-3C（串口） <span class="badge blue">串口 · 3C 格式一</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口号</th><td>默认 <code>COM1</code>（如 COM1、/dev/ttyS1）</td></tr>
+            <tr><th>波特率 / 数据位 / 停止位 / 校验位</th><td>默认 <code>9600 / 7 / 1 / Even</code>（与 A 系列 3C 口默认一致，按 PLC 侧实际设置改）</td></tr>
+            <tr><th>站号</th><td>默认 <code>0</code>（0~31）</td></tr>
+            <tr><th>帧格式</th><td>仅支持 <code>1</code>（格式一），填其它值报 <code>E_UNSUPPORTED</code></td></tr>
+            <tr><th>PLC 系列</th><td><code>Q 系列</code>（默认）/ <code>FX 系列</code>，只影响 <code>X</code>/<code>Y</code> 编号进制</td></tr>
+            <tr><th>超时时间 / 重试次数</th><td>默认 <code>3000</code> ms / <code>0</code>（0~3）</td></tr>
+          </tbody>
+        </table>
+        <p>地址：<code>D100</code>、<code>X10</code>、<code>SM400</code>、<code>D100.3</code>；软元件表见 6.3「A-3C」。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>A-3C Over TCP（串口服务器） <span class="badge blue">网口 · 9600</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口服务器地址</th><td>默认 <code>192.168.1.20</code>（必填）</td></tr>
+            <tr><th>端口</th><td>默认 <code>9600</code>（必填，串口服务器的 TCP 端口）</td></tr>
+            <tr><th>站号 / 帧格式 / PLC 系列</th><td>默认 <code>0</code> / <code>1</code> / <code>Q 系列</code></td></tr>
+            <tr><th>超时时间 / 重试次数</th><td>默认 <code>3000</code> ms / <code>0</code></td></tr>
+          </tbody>
+        </table>
+        <p>串口侧参数（波特率、7E1 等）在串口服务器上配置，驱动只管 TCP 透传；帧格式与 A-3C 相同。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>FX Serial（编程口） <span class="badge blue">串口 · 编程口</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口号</th><td>默认 <code>COM1</code>（编程口转 USB/232 后的串口）</td></tr>
+            <tr><th>波特率 / 数据位 / 停止位 / 校验位</th><td>默认 <code>9600 / 7 / 1 / Even</code></td></tr>
+            <tr><th>超时时间 / 重试次数</th><td>默认 <code>3000</code> ms / <code>0</code>（0~3）</td></tr>
+          </tbody>
+        </table>
+        <p>地址：<code>D100</code>、<code>M100</code>、<code>X10</code>（八进制）、<code>D100.3</code>；软元件见 6.3「FX 家族」。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>FX Serial Over TCP（编程口透传） <span class="badge blue">网口 · 9600</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口服务器地址</th><td>默认 <code>192.168.1.30</code>（必填）</td></tr>
+            <tr><th>端口号</th><td>默认 <code>9600</code>（必填）</td></tr>
+            <tr><th>超时时间 / 重试次数</th><td>默认 <code>3000</code> ms / <code>0</code></td></tr>
+          </tbody>
+        </table>
+        <p>串口服务器按「透明传输」模式配置，7E1、波特率与 PLC 编程口一致；地址写法与 FX Serial 完全相同。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>FX Links（485 计算机链接） <span class="badge blue">串口 · 485</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口号</th><td>默认 <code>COM1</code>（接 FX 的 485 口）</td></tr>
+            <tr><th>波特率 / 数据位 / 停止位 / 校验位</th><td>默认 <code>9600 / 7 / 1 / Even</code></td></tr>
+            <tr><th>站号</th><td>默认 <code>0</code>（0~15），必须与 PLC 的 485 站号一致</td></tr>
+            <tr><th>帧格式</th><td>仅支持 <code>1</code>（格式一）</td></tr>
+            <tr><th>和校验（sumCheck）</th><td>默认 <code>true</code>；PLC 侧为「不校验」时改为 false</td></tr>
+            <tr><th>等待时间</th><td>默认 <code>0</code>（0~15，单位 10 ms），对应协议里的等待时间字段</td></tr>
+            <tr><th>超时时间 / 重试次数</th><td>默认 <code>3000</code> ms / <code>0</code></td></tr>
+          </tbody>
+        </table>
+        <p>地址：<code>D100</code>、<code>R100</code>、<code>M100</code>、<code>X10</code>（八进制），位用 <code>D100.3</code>。<b>编号上限 9999</b>。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>FX Links Over TCP（串口服务器） <span class="badge blue">网口 · 9600</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口服务器地址</th><td>默认 <code>192.168.1.20</code>（必填）</td></tr>
+            <tr><th>端口</th><td>默认 <code>9600</code>（必填）</td></tr>
+            <tr><th>站号 / 帧格式 / 和校验 / 等待时间</th><td>默认 <code>0</code> / <code>1</code> / <code>true</code> / <code>0</code></td></tr>
+            <tr><th>超时时间 / 重试次数</th><td>默认 <code>3000</code> ms / <code>0</code></td></tr>
+          </tbody>
+        </table>
+        <p>与 FX Links 协议相同，只是 485 由串口服务器转成网口；地址规则、9999 上限都一样。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>FINS TCP（欧姆龙） <span class="badge blue">网口 · 9600</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址</th><td>默认 <code>192.168.1.30</code></td></tr>
+            <tr><th>端口号</th><td>默认 <code>9600</code></td></tr>
+            <tr><th>本地网络号 / 本地节点号</th><td>默认 <code>0</code> / <code>0</code></td></tr>
+            <tr><th>远程网络号 / 远程节点号</th><td>默认 <code>0</code> / <code>1</code></td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms</td></tr>
+          </tbody>
+        </table>
+        <p>地址：<code>D100</code>、<code>CIO100</code>、<code>W100</code>、<code>H100</code>、<code>A100</code>、<code>EM100</code>（其他存储体写 <code>EM1:100</code>~<code>EM7:100</code>）、<code>T100</code> / <code>C100</code>（只读），位用 <code>D100.00</code>；全部为十进制，字区域单次最多合并读 999 字。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>FINS UDP（欧姆龙） <span class="badge blue">网口 UDP · 9600</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址</th><td>默认 <code>192.168.1.20</code>（必填）</td></tr>
+            <tr><th>端口号</th><td>默认 <code>9600</code>（UDP 端口，必填 1~65535）</td></tr>
+            <tr><th>本地端口</th><td>默认 <code>0</code>（0 表示由系统分配；范围 0~65535）</td></tr>
+            <tr><th>本地网络号 / 本地节点号</th><td>默认 <code>0</code> / <code>1</code>（网络号 0~127，节点号 1~254）</td></tr>
+            <tr><th>远程网络号 / PLC 节点号</th><td>默认 <code>0</code> / <code>1</code>（网络号 0~127，节点号 1~254，即 FINS 目的节点 DA1）</td></tr>
+            <tr><th>超时时间 / 重试次数</th><td>默认 <code>3000</code> ms / <code>1</code>（重试 0~3）</td></tr>
+          </tbody>
+        </table>
+        <p>FINS UDP 不走 TCP 的节点地址协商，目的节点 DA1 直接取「PLC 节点号」，必须与 PLC 实际 FINS 节点号一致；地址规则与 FINS TCP 完全相同（见 6.3）。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>HostLink（欧姆龙 C-mode） <span class="badge blue">网口 TCP · 9600</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址 / 端口号</th><td>默认 <code>192.168.1.30</code> / <code>9600</code>（TCP）</td></tr>
+            <tr><th>站号（帧头单元号）</th><td>默认 <code>0</code>（范围 0~31）</td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms</td></tr>
+          </tbody>
+        </table>
+        <p><b>支持 5 个区</b>：<code>D100</code> / <code>DM100</code>（RD/WD）、<code>CIO100</code>（RR/RW）、<code>LR100</code>（RL/WL）、<code>HR100</code> / <code>H100</code>（RH/WH）、<code>AR100</code>（RJ/WJ）；位用 <code>D100.00</code>（00~15，读改写）。<b>不支持</b> <code>W</code> / <code>EM</code> / <code>T</code> / <code>C</code> / <code>A</code>，需要这些区请用 FINS TCP / FINS UDP。本驱动仅走网口 TCP，串口请使用 HostLink Serial。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>HostLink Serial（欧姆龙串口 C-mode） <span class="badge blue">串口 · 9600-7E2</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口</th><td>默认 <code>COM1</code>（可选 COM1~COM8）</td></tr>
+            <tr><th>波特率 / 数据位 / 停止位 / 校验位</th><td>默认 <code>9600</code> / <code>7</code> / <code>Two</code> / <code>Even</code>（以 PLC 设置区为准）</td></tr>
+            <tr><th>站号（帧头单元号）</th><td>默认 <code>0</code>（0~31），点位可单独覆盖站号</td></tr>
+            <tr><th>帧间延时 / 超时 / 重试</th><td>默认 <code>10</code> ms（0~100，半双工 485 必需）/ <code>3000</code> ms / <code>1</code>（0~3）</td></tr>
+          </tbody>
+        </table>
+        <p>地址规则与 HostLink 完全相同（5 个区 + 位访问 <code>D100.00</code>）。同一串口在网关进程内只能被一个驱动实例占用；<code>frameDelayMs</code> 用于 RS485 半双工场景避免收发冲突。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>EtherNet/IP CIP（欧姆龙） <span class="badge blue">网口 TCP · 44818</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址 / 端口号</th><td>默认 <code>192.168.1.20</code> / <code>44818</code>（TCP，必填）</td></tr>
+            <tr><th>连接类型</th><td>固定 <code>ucmm</code>（UCMM 显式报文，不提供切换）</td></tr>
+            <tr><th>超时时间 / 重试次数</th><td>默认 <code>3000</code> ms / <code>1</code>（重试 0~3）</td></tr>
+          </tbody>
+        </table>
+        <p>读取 NJ/NX 标签（需勾选 Network Publish 并发布）：<code>Motor01</code>、<code>MyArray[3]</code>、<code>MyStruct.Member</code>、<code>Program:Main.Val[2]</code>、<code>温度_1</code>；标签名区分大小写，长度 ≤255。不支持 <code>%D100</code> 这类地址。字符串按 CIP STRING 原样处理，不做定长填充；字节序固定为协议小端，界面不显示字节序与站号。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Connected CIP（欧姆龙） <span class="badge blue">网口 TCP · 44818</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址 / 端口号</th><td>默认 <code>192.168.1.20</code> / <code>44818</code>（TCP，必填）</td></tr>
+            <tr><th>连接类型</th><td>固定 <code>class3</code>（Class 3 连接式报文，仅作日志标注）</td></tr>
+            <tr><th>请求间隔 RPI</th><td>默认 <code>10</code> ms（范围 1~1000）</td></tr>
+            <tr><th>超时倍数</th><td>默认 <code>4</code>（范围 1~255）</td></tr>
+            <tr><th>超时时间 / 重试次数</th><td>默认 <code>3000</code> ms / <code>1</code>（重试 0~3）</td></tr>
+          </tbody>
+        </table>
+        <p>连接时先执行 Forward Open 建立 Class 3 连接，读写走 SendUnitData（序列号自增并校验回显），断开时执行 Forward Close。标签地址规则与 EtherNet/IP CIP 完全相同；若某型号只支持 UCMM 或 Forward Open 失败，请改用 EtherNet/IP CIP。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>罗克韦尔 AB DF1（DF1 / PCCC） <span class="badge blue">串口 / 网口</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口号</th><td>默认 <code>COM1</code>（串口方式）</td></tr>
+            <tr><th>波特率</th><td>默认 <code>9600</code></td></tr>
+            <tr><th>主机地址 / 端口</th><td>网口方式填写 IP 与端口（由转换器决定）</td></tr>
+            <tr><th>目的节点 DST</th><td>默认 <code>1</code>，范围 0~255；填 PLC 的 DF1 节点号</td></tr>
+            <tr><th>源节点 SRC</th><td>默认 <code>0</code>，范围 0~255；网关用这个节点号发帧</td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms</td></tr>
+            <tr><th>重试次数</th><td>默认 <code>1</code>，范围 0~3；收到 NAK、坏帧或超时后自动重发</td></tr>
+          </tbody>
+        </table>
+        <p>帧格式（全双工）：<code>DLE STX + DST + SRC + CMD + STS + TNS(2) + FNC + 数据 + DLE ETX + BCC</code>。BCC 是 STX 与 ETX 之间未转义字节的累加和取补码；数据区出现 <code>0x10</code> 时按 DLE 转义（<code>10 10</code>）。写命令收到 <code>ACK(0x06)</code> 才算成功，收到 <code>NAK(0x15)</code> 按重试次数重发。</p>
+        <p>地址：<code>N7:0</code>（整数）、<code>F8:3</code>（浮点）、<code>B3:0/5</code> 或 <code>B3:0.5</code>（位）。支持文件类型 O / I / S / B / T / C / R / N / F；<b>T/C/R 每个元素 3 字</b>，<code>.PRE</code>/<code>.LEN</code> 为元素内 +1 字、<code>.ACC</code>/<code>.POS</code> 为 +2 字；<b>I（输入）区只读</b>；F（浮点）文件不支持位寻址；本期不支持 <code>String</code> 与 <code>.RAW</code>。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>基恩士（Keyence） <span class="badge blue">串口 / 网口</span></summary>
+      <div class="body">
+        <p>串口方式填写串口号与波特率（默认 9600）；网口方式填写 PLC 地址与端口。超时默认 3000 ms。</p>
+        <p>地址仅支持 <code>D</code>/<code>DM</code>、<code>EM</code>、<code>W</code>，位用 <code>.n</code>，例如 <code>D100.3</code>。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>松下（Panasonic） <span class="badge blue">串口</span></summary>
+      <div class="body">
+        <p>填写串口号（如 <code>COM1</code>）与波特率（默认 9600），超时默认 3000 ms。站号 <b>01~99 可配</b>（默认 01），也可在点位里按点位覆盖。</p>
+        <p>地址：<code>D100</code> / <code>DT100</code>、<code>W100</code> / <code>WL100</code>、<code>H100</code>，位用 <code>.n</code>。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>台达（Delta） <span class="badge blue">串口 / 网口</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口号 / 波特率</th><td>默认 <code>COM1</code> / <code>9600</code></td></tr>
+            <tr><th>主机地址 / 端口</th><td>网口方式填写</td></tr>
+            <tr><th>从站地址</th><td>在点位中填写，<b>从 1 开始</b></td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3000</code> ms</td></tr>
+          </tbody>
+        </table>
+        <p>地址：<code>D100</code>、<code>DM100</code>、<code>M100</code>、<code>Y100</code>、<code>X100</code>、<code>R100</code>/<code>T100</code>/<code>C100</code>/<code>S100</code>，字设备可加 <code>.位号</code>。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>信捷（XinJie） <span class="badge blue">串口 / 网口</span></summary>
+      <div class="body">
+        <p>连接参数与台达一致（串口号 / 波特率或 IP / 端口，从站地址在点位中填写，超时 3000 ms）。地址规则完全相同：<code>D100</code>、<code>M100</code>、<code>X100</code>、<code>Y100</code>、<code>R100</code> 等。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Inovance Serial（汇川串口） <span class="badge blue">串口</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>串口 / 波特率 / 数据位 / 停止位 / 校验</th><td>默认 <code>COM1</code> / <code>9600</code> / <code>8</code> / <code>One</code> / <code>None</code></td></tr>
+            <tr><th>站号</th><td>默认 <code>1</code>（范围 1~247，驱动级配置；点位弹窗不显示站号）</td></tr>
+            <tr><th>超时</th><td>默认 <code>3000</code> ms（范围 200~10000）</td></tr>
+          </tbody>
+        </table>
+        <p>本驱动只走本地串口（Modbus RTU 帧带 CRC16），不再接受 host/port；串口服务器透传请用 Inovance Serial Over TCP，以太网口请用 Inovance TCP。地址必须带软元件前缀，裸数字（如 <code>40001</code>）报地址非法；支持 <code>D100</code>、<code>DM100</code>、<code>M100</code>、<code>SM100</code>、<code>Y100</code>、<code>X100</code>、<code>R100</code>/<code>T100</code>/<code>C100</code>，<code>S</code>/<code>SD</code>/<code>TD</code>/<code>CD</code> 本期不支持；<code>X10</code> 为八进制偏移 8。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Inovance Serial Over TCP（汇川串口服务器） <span class="badge blue">网口 TCP · 串口服务器</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址 / 端口号</th><td>串口服务器 IP/域名 + 端口（默认 <code>502</code>，现场常为 4001 / 502 / 8899，以设备手册为准）</td></tr>
+            <tr><th>站号</th><td>默认 <code>1</code>（范围 1~247，驱动级配置）</td></tr>
+            <tr><th>超时 / 重试次数</th><td>默认 <code>3000</code> ms / <code>1</code>（重试 0~3；超时/CRC/断链整帧重发，从站异常不重试）</td></tr>
+            <tr><th>帧间延时 frameDelayMs</th><td>默认 <code>0</code> ms（范围 0~100；适配廉价串口服务器粘包/半双工）</td></tr>
+          </tbody>
+        </table>
+        <p>TCP 上承载的是完整 Modbus RTU 帧（从站号 + 功能码 + 数据 + CRC16），与 Inovance Serial 的地址规则、功能码、数据类型完全一致；不要与 Modbus TCP（MBAP）混用。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Inovance TCP（汇川以太网） <span class="badge blue">网口 TCP · 502</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>PLC 地址 / 端口号</th><td>PLC 以太网口 IP/域名 + 端口（默认 <code>502</code>）</td></tr>
+            <tr><th>站号</th><td>默认 <code>1</code>（范围 1~247，驱动级配置）</td></tr>
+            <tr><th>超时 / 重试次数</th><td>默认 <code>3000</code> ms / <code>1</code>（重试 0~3）</td></tr>
+          </tbody>
+        </table>
+        <p>标准 Modbus TCP：MBAP 7 字节头 + PDU，事务号自增（1~65535 回绕）并校验回显，从站异常响应（功能码 | 0x80）直接上报告警不重试。地址规则与 Inovance Serial 完全一致；本驱动不支持 <code>frameDelayMs</code>。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Delta TCP（台达以太网） <span class="badge blue">网口 TCP · 502</span></summary>
+      <div class="body">
+        <table class="tbl-compact"><tbody>
+          <tr><th>PLC 地址 / 端口号</th><td>PLC IP/域名 + 端口（默认 <code>502</code>）</td></tr>
+          <tr><th>站号 / 超时 / 重试</th><td>站号 1~247（默认 1，驱动级）；Timeout 200~10000ms；RetryCount 0~3</td></tr>
+        </tbody></table>
+        <p>以太网 Modbus TCP（MBAP 头 + PDU，事务号自增校验）。地址规则与 Delta 串口一致：支持 <code>D</code>/<code>DM</code>、<code>M</code>、<code>X</code>/<code>Y</code>（八进制）、<code>S</code>、<code>T</code>/<code>C</code>；<code>R</code>/<code>V</code>/<code>Z</code> 不支持；裸数字报地址非法；点位站号隐藏。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Delta Serial Over TCP（台达串口服务器） <span class="badge blue">网口 TCP · 串口服务器</span></summary>
+      <div class="body">
+        <table class="tbl-compact"><tbody>
+          <tr><th>串口服务器地址 / 端口</th><td>IP/域名 + 端口（默认 <code>502</code>，现场常为 4001/502/8899）</td></tr>
+          <tr><th>站号 / 超时 / 重试 / 帧间延时</th><td>站号 1~247；Timeout 200~10000ms；RetryCount 0~3；frameDelayMs 0~100</td></tr>
+        </tbody></table>
+        <p>TCP 承载完整 Modbus RTU 帧（CRC16 低字节在前），重试为整帧重发（先重连再重发，从站异常不重试）；地址规则与 Delta 一致。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>XinJie Serial Over TCP（信捷串口服务器） <span class="badge blue">网口 TCP · 串口服务器</span></summary>
+      <div class="body">
+        <table class="tbl-compact"><tbody>
+          <tr><th>串口服务器地址 / 端口</th><td>IP/域名 + 端口（默认 <code>502</code>，现场常为 4001/502/8899）</td></tr>
+          <tr><th>站号 / 超时 / 重试 / 帧间延时</th><td>站号 1~247；Timeout 200~10000ms；RetryCount 0~3；frameDelayMs 0~100</td></tr>
+        </tbody></table>
+        <p>TCP 承载完整 Modbus RTU 帧（CRC16）；地址规则与 XinJie 一致：支持 <code>D</code>/<code>DM</code>、<code>M</code>、<code>X</code>/<code>Y</code>（八进制）、<code>S</code>、<code>T</code>/<code>C</code>、<code>TD</code>/<code>CD</code>；<code>SM</code>/<code>SD</code>/<code>HM</code> 不支持。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>XinJie TCP（信捷以太网） <span class="badge blue">网口 TCP · 502</span></summary>
+      <div class="body">
+        <table class="tbl-compact"><tbody>
+          <tr><th>PLC 地址 / 端口号</th><td>PLC IP/域名 + 端口（默认 <code>502</code>）</td></tr>
+          <tr><th>站号 / 超时 / 重试</th><td>站号 1~247；Timeout 200~10000ms；RetryCount 0~3</td></tr>
+        </tbody></table>
+        <p>标准 Modbus TCP（MBAP + PDU）；地址规则与 XinJie 一致；不支持 frameDelayMs 与串口字段。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Keyence Nano Over TCP（基恩士 KV 上位链路） <span class="badge blue">网口 TCP · 8501</span></summary>
+      <div class="body">
+        <table class="tbl-compact"><tbody>
+          <tr><th>PLC 地址 / 端口号</th><td>KV 以太网口 IP/域名 + 端口（默认 <code>8501</code>，按 PLC 设定）</td></tr>
+          <tr><th>站号 / 超时 / 重试</th><td>站号 0~99（默认 0，多分支 KV-L21V 必填）；Timeout 200~10000ms；RetryCount 0~3</td></tr>
+        </tbody></table>
+        <p>与基恩士串口驱动同一套 KV 上位链路帧（RDS/WRS + OK/E0/E1），仅把串口换成 TCP 流；地址规则与 Keyence 一致。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>GE SRTP（通用电气） <span class="badge blue">网口 TCP · 18245</span></summary>
+      <div class="body">
+        <table class="tbl-compact"><tbody>
+          <tr><th>PLC 地址 / 端口号</th><td>PLC IP/域名 + 端口（默认 <code>18245</code>）</td></tr>
+          <tr><th>站号 / 超时 / 重试</th><td>GE 站号 0~255（默认 0）；Timeout 200~10000ms；RetryCount 0~3</td></tr>
+        </tbody></table>
+        <p>56 字节 SRTP 头：请求 type=0x02、响应 type=0x03；字节 42 服务码（0x04 读 / 0x07 写），字节 43 段选择子，字节 44-45 偏移（小端，0 基），字节 46-47 长度（小端）。支持 <code>R</code>/<code>AI</code>/<code>AQ</code>（1~65536，字）与 <code>I</code>/<code>Q</code>/<code>M</code>/<code>T</code>/<code>S</code>/<code>G</code>（位）；AI/AQ 仅字，AQ 只写。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Yaskawa Memobus TCP（安川以太网） <span class="badge blue">网口 TCP · 502</span></summary>
+      <div class="body">
+        <table class="tbl-compact"><tbody>
+          <tr><th>PLC 地址 / 端口号</th><td>MP 系列 IP/域名 + 端口（默认 <code>502</code>，218IF 可改）</td></tr>
+          <tr><th>站号 / 超时 / 重试</th><td>站号 1~247；Timeout 200~10000ms；RetryCount 0~3</td></tr>
+        </tbody></table>
+        <p>MBAP + PDU 承载 Memobus 功能码 01/02/03/04/05/06/0F/10；地址 <code>C0</code>、<code>I0</code>、<code>R0</code>、<code>IR0</code>（十进制 0 基，IR 用 FC4 只读）；首版仅开放 C/I/R/IR 四区。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>Yaskawa Memobus UDP（安川 UDP） <span class="badge blue">网口 UDP · 502</span></summary>
+      <div class="body">
+        <table class="tbl-compact"><tbody>
+          <tr><th>PLC 地址 / 端口号</th><td>MP 系列 IP/域名 + 端口（默认 <code>502</code>）</td></tr>
+          <tr><th>站号 / 超时 / 重试</th><td>站号 1~247；Timeout 200~10000ms；RetryCount 0~3</td></tr>
+        </tbody></table>
+        <p>与 Memobus TCP 共用同一帧构造，承载换 UdpClient；1 帧 1 事务、事务号自增校验、超时整帧重发；地址规则与 TCP 版一致。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>OPC UA <span class="badge blue">网口 · 4840</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>Endpoint URL</th><td>默认 <code>opc.tcp://localhost:4840</code>，按服务器实际地址填写</td></tr>
+            <tr><th>安全策略 / 安全模式</th><td>按服务器配置选择；无安全要求时关闭安全</td></tr>
+            <tr><th>用户名 / 密码</th><td>支持匿名或账号登录</td></tr>
+            <tr><th>会话超时</th><td>默认 <code>60000</code> ms</td></tr>
+          </tbody>
+        </table>
+        <p>点位地址填 NodeId（如 <code>ns=2;s=Tag1</code>），数据类型以服务器返回为准。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>MQTT <span class="badge blue">网口 · 1883</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>Broker 地址 / 端口</th><td>默认端口 <code>1883</code></td></tr>
+            <tr><th>Client ID</th><td>同一 Broker 下不能重复</td></tr>
+            <tr><th>用户名 / 密码</th><td>按 Broker 要求填写</td></tr>
+            <tr><th>KeepAlive</th><td>默认 <code>60</code> 秒</td></tr>
+            <tr><th>QoS</th><td>默认 <code>0</code></td></tr>
+          </tbody>
+        </table>
+        <p>点位地址填<b>订阅主题</b>，报文按点位数据类型解析；长时间无消息时质量为 Bad。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>HTTP 客户端 <span class="badge blue">网口 · 80 / 443</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>Base URL / 端口</th><td>接口根地址，如 <code>http://192.168.1.50</code></td></tr>
+            <tr><th>请求方法 / Content-Type</th><td>默认 GET / <code>application/json</code></td></tr>
+            <tr><th>认证方式 / Token</th><td>无认证 / Bearer Token / 自定义请求头</td></tr>
+            <tr><th>重试次数</th><td>默认 <code>3</code></td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3200</code> ms</td></tr>
+          </tbody>
+        </table>
+        <p>点位地址填相对路径（如 <code>/api/value</code>），返回内容按数据类型转换；写入操作以 JSON 发送。</p>
+      </div>
+    </details>
+
+    <details class="driver">
+      <summary>WebSocket <span class="badge blue">网口 · WS</span></summary>
+      <div class="body">
+        <table class="tbl-compact">
+          <tbody>
+            <tr><th>WS 地址 / 端口</th><td>如 <code>ws://192.168.1.60:8080/ws</code></td></tr>
+            <tr><th>协议</th><td><code>ws</code> 或 <code>wss</code></td></tr>
+            <tr><th>重连间隔</th><td>默认 <code>5000</code> ms</td></tr>
+            <tr><th>心跳间隔</th><td>默认 <code>30000</code> ms</td></tr>
+            <tr><th>超时时间</th><td>默认 <code>3200</code> ms</td></tr>
+          </tbody>
+        </table>
+        <p>点位地址填推送报文里的 JSON 字段名，如 <code>temperature</code>。</p>
+      </div>
+    </details>
+
+    <h4 id="driver-tag">6.5 各驱动点位写法与示例</h4>
+    <p>驱动只负责“连上设备”，真正读哪个位置由<b>采集点位</b>决定。新增点位时选好「所属驱动」，再按下表填写「从站地址 / 寄存器地址 / 数据类型」即可。下表“示例”列给出可直接照填的一组值。</p>
+    <table class="tbl-compact">
+      <thead><tr><th>驱动</th><th>点位地址写法</th><th>示例（地址 / 类型 / 从站或单元）</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>Modbus TCP</td><td><code>40001</code> 保持寄存器、<code>30001</code> 输入寄存器、<code>00001</code> 线圈、<code>40001.3</code> 取位</td><td><code>40001</code> / Float / 从站 <code>1</code></td><td>Float 占 40001~40002，下一个点位从 40003 开始</td></tr>
+        <tr><td>Modbus RTU</td><td>同 Modbus TCP</td><td><code>40001</code> / UInt16 / 从站 <code>1</code></td><td>从站地址与设备拨码一致，波特率必须一致</td></tr>
+        <tr><td>Modbus RTU Over TCP</td><td>同 Modbus TCP</td><td><code>40001</code> / Float / 从站 <code>2</code></td><td>从站地址对应串口服务器下挂的设备</td></tr>
+        <tr><td>Modbus ASCII</td><td>同 Modbus TCP</td><td><code>40001</code> / UInt16 / 从站 <code>1</code></td><td>ASCII 帧 + LRC 校验，地址规则不变</td></tr>
+        <tr><td>Modbus ASCII Over TCP</td><td>同 Modbus TCP</td><td><code>40001</code> / Float / 从站 <code>1</code></td><td>串口服务器透传 ASCII 帧</td></tr>
+        <tr><td>Modbus UDP</td><td>同 Modbus TCP</td><td><code>40001</code> / UInt16 / 从站 <code>1</code></td><td>UDP 无连接，丢包时质量偶发 Bad</td></tr>
+        <tr><td>西门子 S7</td><td><code>DB1.DBW0</code>（16 位）、<code>DB1.DBD0</code>（32 位）、<code>MW0</code>、<code>M0.0</code>、<code>I0.0</code>、<code>Q0.0</code></td><td><code>DB1.DBD0</code> / Float / 无需从站</td><td>DB 块需取消“优化的块访问”，1200/1500 要允许 PUT/GET</td></tr>
+        <tr><td>MC Binary</td><td><code>D100</code>、<code>M100</code>、<code>X0</code>（Q/L 十六进制）、<code>W1A</code>，位用 <code>D100.3</code></td><td><code>D100</code> / Int16 / 无需从站</td><td>32 位类型占 D100~D101；iQ-R 也可用 <code>ZR100</code></td></tr>
+        <tr><td>MC ASCII</td><td>同 MC Binary</td><td><code>ZR100</code> / UInt16 / 无需从站</td><td>十六进制写法可写 <code>0x1A</code> 或 <code>H1A</code></td></tr>
+        <tr><td>MC UDP Binary</td><td>同 MC Binary</td><td><code>D100</code> / Int16 / 无需从站</td><td>UDP 无连接，丢包时质量偶发 Bad</td></tr>
+        <tr><td>MC UDP ASCII</td><td>同 MC Binary</td><td><code>M100</code> / Bool / 无需从站</td><td>帧格式 ASCII，地址规则不变</td></tr>
+        <tr><td>MC-R Binary</td><td>同 MC Binary，支持 <code>ZR100</code></td><td><code>ZR100</code> / Float / 无需从站</td><td>iQ-R 用 4E 帧；32 位占 ZR100~ZR101</td></tr>
+        <tr><td>A-1E</td><td><code>D100</code>、<code>X10</code>（八进制）、<code>M100</code>、<code>W1A</code></td><td><code>D100</code> / Int16 / 无需从站</td><td>用于三菱 A / QnA 系列；无 SM / SD / ZR</td></tr>
+        <tr><td>A-1E ASCII</td><td>同 A-1E</td><td><code>D100</code> / Float / 无需从站</td><td>1E ASCII 帧，地址规则不变</td></tr>
+        <tr><td>A-3C</td><td><code>D100</code>、<code>X10</code>、<code>SM400</code>、<code>R100</code>，位用 <code>D100.3</code></td><td><code>D100</code> / Int16 / 站号 <code>0</code></td><td>串口 3C 格式一，站号 0~31</td></tr>
+        <tr><td>A-3C Over TCP</td><td>同 A-3C</td><td><code>D100</code> / Float / 站号 <code>0</code></td><td>串口服务器透传，串口参数在服务器上配</td></tr>
+        <tr><td>FX Serial</td><td><code>D100</code>、<code>M100</code>、<code>X10</code>（八进制）、<code>T100</code></td><td><code>D100</code> / Int16 / 无需从站</td><td>编程口协议；不支持 R / SM / SD / ZR / B / W</td></tr>
+        <tr><td>FX Serial Over TCP</td><td>同 FX Serial</td><td><code>D100</code> / Float / 无需从站</td><td>串口服务器透明传输编程口帧</td></tr>
+        <tr><td>FX Links</td><td><code>D100</code>、<code>R100</code>、<code>M100</code>、<code>X10</code>（八进制）</td><td><code>D100</code> / Int16 / 站号 <code>0</code></td><td>485 计算机链接；站号 0~15；<b>编号上限 9999</b></td></tr>
+        <tr><td>FX Links Over TCP</td><td>同 FX Links</td><td><code>D100</code> / UInt16 / 站号 <code>0</code></td><td>串口服务器接 485 口；编号上限同样 9999</td></tr>
+        <tr><td>FINS TCP</td><td><code>D100</code>、<code>CIO100</code>、<code>W100</code>、<code>H100</code>、<code>EM100</code>（其他存储体 <code>EM1:100</code>），位用 <code>D100.3</code></td><td><code>D100</code> / Int16 / 无需从站</td><td>地址全部十进制，节点号与 PLC 设置一致；<code>EM</code> 只认冒号</td></tr>
+        <tr><td>FINS UDP</td><td>同 FINS TCP</td><td><code>D100</code> / Int16 / 无需从站</td><td>UDP 无连接；目的节点取配置「PLC 节点号」</td></tr>
+        <tr><td>HostLink</td><td><code>D100</code>/<code>DM100</code>、<code>CIO100</code>、<code>LR100</code>、<code>HR100</code>、<code>AR100</code>，位用 <code>D100.00</code></td><td><code>D100</code> / Int16 / 无需从站</td><td>5 个区；不支持 W / EM / T / C / A；站号在驱动配置</td></tr>
+        <tr><td>HostLink Serial</td><td>同 HostLink</td><td><code>D100</code> / Int16 / 站号 0（点位可覆盖 0~31）</td><td>串口 C-mode；<code>frameDelayMs</code> 适配 485 半双工</td></tr>
+        <tr><td>EtherNet/IP CIP</td><td>标签名：<code>Motor01</code>、<code>MyArray[3]</code>、<code>MyStruct.Member</code>、<code>Program:Main.Val[2]</code>、<code>温度_1</code></td><td><code>Motor01</code> / Int16 / 无需从站</td><td>标签需勾选 Network Publish；区分大小写，长度 ≤255</td></tr>
+        <tr><td>Connected CIP</td><td>同 EtherNet/IP CIP</td><td><code>MyArray[3]</code> / Float / 无需从站</td><td>Class 3 连接式报文；RPI 默认 10ms</td></tr>
+        <tr><td>罗克韦尔 AB DF1</td><td><code>N7:0</code>、<code>F8:3</code>、<code>B3:0/5</code>、<code>T4:0.ACC</code></td><td><code>F8:3</code> / Float / 无需从站</td><td>文件类型支持 O / I / S / B / T / C / R / N / F；T/C/R 每元素 3 字</td></tr>
+        <tr><td>基恩士 Keyence</td><td><code>D</code>/<code>DM</code>、<code>EM</code>、<code>W</code>，位用 <code>.n</code></td><td><code>D100</code> / Int16 / 无需从站</td><td>位点位写 <code>D100.3</code> / Bool</td></tr>
+        <tr><td>松下 Panasonic</td><td><code>D100</code>/<code>DT100</code>、<code>W100</code>/<code>WL100</code>、<code>H100</code></td><td><code>DT100</code> / Int16 / 站号 1</td><td>站号 01~99 可配，默认 01</td></tr>
+        <tr><td>台达 Delta</td><td><code>D100</code>、<code>DM100</code>、<code>M100</code>、<code>Y100</code>、<code>X100</code>、<code>R</code>/<code>T</code>/<code>C</code>/<code>S100</code></td><td><code>D100</code> / Int16 / 从站 <code>1</code></td><td>从站从 1 开始，不是 0</td></tr>
+        <tr><td>信捷 XinJie</td><td>同台达</td><td><code>D100</code> / Int16 / 从站 <code>1</code></td><td>地址规则与台达一致</td></tr>
+        <tr><td>Inovance Serial</td><td><code>D100</code>、<code>M100</code>、<code>X10</code>（八进制）、<code>T100</code>/<code>C100</code>，<code>S</code> 不支持</td><td><code>D100</code> / Float / 站号 <code>1</code></td><td>串口 RTU；32 位类型占 D100~D101；裸数字非法</td></tr>
+        <tr><td>Inovance Serial Over TCP</td><td>同 Inovance Serial</td><td><code>D100</code> / Int16 / 站号 <code>1</code></td><td>串口服务器透传，RTU 帧带 CRC16；可配 frameDelayMs</td></tr>
+        <tr><td>Inovance TCP</td><td>同 Inovance Serial</td><td><code>M8000</code> / Bool / 站号 <code>1</code></td><td>以太网 Modbus TCP（MBAP），事务号自增校验</td></tr>
+        <tr><td>Delta TCP</td><td><code>D100</code>、<code>M100</code>、<code>X10</code>（八进制）</td><td><code>D100</code> / Int16 / 站号 <code>1</code></td><td>以太网 Modbus TCP；R/V/Z 不支持</td></tr>
+        <tr><td>Delta Serial Over TCP</td><td>同 Delta TCP</td><td><code>D100</code> / Int16 / 站号 <code>1</code></td><td>串口服务器透传，RTU 帧带 CRC16</td></tr>
+        <tr><td>XinJie Serial Over TCP</td><td><code>D100</code>、<code>TD10</code>/<code>CD10</code>、<code>X10</code></td><td><code>D100</code> / Int16 / 站号 <code>1</code></td><td>串口服务器透传；SM/SD/HM 不支持</td></tr>
+        <tr><td>XinJie TCP</td><td>同 XinJie Serial Over TCP</td><td><code>D100</code> / Int16 / 站号 <code>1</code></td><td>以太网 Modbus TCP</td></tr>
+        <tr><td>Keyence Nano Over TCP</td><td><code>D100</code>、<code>W10</code>、<code>R10.0</code></td><td><code>D100</code> / Int16 / 站号 <code>0</code></td><td>KV 上位链路以太网，端口 8501</td></tr>
+        <tr><td>GE SRTP</td><td><code>R1</code>、<code>AI1</code>、<code>AQ1</code>、<code>I1</code>、<code>M1</code></td><td><code>R1</code> / Int16 / 站号 <code>0</code></td><td>1 基转 0 基；AI 只读、AQ 只写、I 只读</td></tr>
+        <tr><td>Yaskawa Memobus TCP</td><td><code>C0</code>、<code>I0</code>、<code>R0</code>、<code>IR0</code></td><td><code>R0</code> / Int16 / 站号 <code>1</code></td><td>IR 走 FC4 只读；I 为离散输入只读</td></tr>
+        <tr><td>Yaskawa Memobus UDP</td><td>同 Yaskawa Memobus TCP</td><td><code>R0</code> / Int16 / 站号 <code>1</code></td><td>UDP 承载，1 帧 1 事务</td></tr>
+        <tr><td>OPC UA</td><td>NodeId</td><td><code>ns=2;s=Tag1</code> / Float / 无需从站</td><td>数据类型以服务器返回为准</td></tr>
+        <tr><td>MQTT</td><td>订阅主题</td><td><code>factory/line1/temp</code> / Float / 无需从站</td><td>主题区分大小写，报文按数据类型解析</td></tr>
+        <tr><td>HTTP 客户端</td><td>相对路径</td><td><code>/api/value</code> / Float / 无需从站</td><td>写入时以 JSON 发送</td></tr>
+        <tr><td>WebSocket</td><td>推送报文中的 JSON 字段名</td><td><code>temperature</code> / Float / 无需从站</td><td>字段名区分大小写</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>三点必查：</b>① 从站地址是否与设备拨码 / 串口服务器配置一致；② 地址是否被前一个点位占用的寄存器覆盖；③ 数据类型与字节序是否与设备手册一致。地址写法最终以设备手册为准。</div>
+
+    <h4 id="driver-encoding">6.6 字节序与字符串编码</h4>
+    <p>「字节序 / 字符串长度 / 字符串编码」三项是<b>随数据类型自动显隐的</b>：位访问（位设备、<code>D100.3</code> 这种字内取位）与 <code>Bool</code>/<code>Byte</code> 不显示，多字节数值只显示字节序，<code>String</code> 三项都显示。</p>
+    <table class="tbl-compact">
+      <thead><tr><th>数据类型</th><th>字节序</th><th>字符串长度</th><th>字符串编码</th></tr></thead>
+      <tbody>
+        <tr><td>位访问（位设备 / 字设备 <code>.位号</code>）</td><td>隐藏</td><td>隐藏</td><td>隐藏</td></tr>
+        <tr><td><code>Bool</code> / <code>Byte</code>（整字）</td><td>隐藏</td><td>隐藏</td><td>隐藏</td></tr>
+        <tr><td><code>Int16</code>/<code>UInt16</code>/<code>Int32</code>/<code>UInt32</code>/<code>Float32</code>/<code>Int64</code>/<code>UInt64</code>/<code>Float64</code></td><td>显示</td><td>隐藏</td><td>隐藏</td></tr>
+        <tr><td><code>String</code></td><td>显示（仅 <code>ABCD</code>/<code>CDAB</code>）</td><td>显示</td><td>显示</td></tr>
+      </tbody>
+    </table>
+    <p><b>字节序取值：</b>16/32 位只有 4 个标签 —— <code>ABCD</code>（默认，高字节在前）、<code>DCBA</code>（整段反转）、<code>BADC</code>（字节内反转）、<code>CDAB</code>（字序交换，PLC 双字常用）；64 位（<code>Int64</code>/<code>UInt64</code>/<code>Float64</code>）用 8 字节标签，默认 <code>ABCDEFGH</code>（另有 <code>BADCFEHG</code>、<code>GHEFCDAB</code>、<code>HGFEDCBA</code>、<code>CDABGHEF</code>、<code>DCBAHGFE</code>、<code>EFGHABCD</code>、<code>FEHGBADC</code>）。<b>标签与数据类型宽度必须匹配</b>：给 <code>Float32</code> 配 8 字节标签、或给 64 位类型配 4 字节标签都会报 <code>E_CONFIG_INVALID</code>；<code>String</code> 只接受 <code>ABCD</code>/<code>CDAB</code>（按字取整，不做字节内反转）。</p>
+    <p><b>字符串长度</b>：单位是<b>字节</b>，范围 1~250，默认 20；实际占用的寄存器数 = <code>ceil(长度 / 2)</code> 个 16 位字（默认 20 字节 = 10 个字，与 Modbus 一致）。读出的字符串会去掉尾部 <code>\0</code> 填充。</p>
+    <p><b>字符串编码</b>：<b>支持字符串的驱动都可以在 <code>ASCII</code> / <code>UTF-8</code> / <code>GB2312</code> / <code>UTF-16LE</code> 四种里选</b>；例外是<b>西门子 S7</b>（只有 <code>ASCII</code> / <code>UTF-8</code> / <code>GB2312</code>，<code>UTF-16</code> 属 WSTRING 类型，本期不支持）和<b>罗克韦尔 AB DF1</b>（本期不支持 <code>String</code>，A2/AA 读写字类型即可）。不填时按 <code>ASCII</code> 处理。<code>GB2312</code> 走代码页 936，GBK 的扩展汉字也能正常存取；中文点位优先选 <code>GB2312</code>：汉字 2 字节、占用可预测，HMI 按 936 解释也不会乱码。</p>
+    <div class="note"><b>长度要按字节算：</b>同一段中文换编码后字节数不同，而「长度」是字节数 —— 4 个汉字在 <code>GB2312</code>/<code>UTF-16LE</code> 下是 8 字节（长度填 8，占 4 个字），在 <code>UTF-8</code> 下是 12 字节（长度填 12，占 6 个字）。<b>按字符数填长度是常见坑</b>：UTF-8 存中文时只填 4 会只够 1 个汉字，写入被截断、读出只剩第一个字。PLC 侧字符串区长度固定时，请按 PLC 项目里分配的字数反算：长度 = 字数 × 2。</div>
+  </section>
+  <!-- ================= 七、采集点位 ================= -->
+  <section id="tags">
+    <h3 class="sec">七、采集点位</h3>
+    <p>点位是网关对外提供数据的最小单位。一个点位 = 一台设备上的一个地址 + 一种数据类型 + 一套采集/上报规则。只有保存为点位的地址，才能被监控终端、组态大屏和上级平台使用。</p>
+    <figure>
+      <img src="images/09-tags.png" alt="点位管理列表" loading="lazy" />
+      <figcaption>图 7-1 点位管理：顶部筛选与批量操作，表格中可直接看到当前值、状态与采集/上报配置</figcaption>
+    </figure>
+    <p>页面上方四个统计分别是 <b>点位总数、质量 Good、质量 Bad、报警</b>；工具条从左到右为「搜索 / 重置 / + 新增点位 / 批量删除 / 批量写入 / 下载模板 / 导入 / 导出 / 刷新」。</p>
+    <p>表格一行一个点位：「当前值 / 上报时间」能判断是否在刷新，「报警状态」列显示该点位此刻是否处于报警中；表头带 <b>↕</b> 的列（序号、点位名称、标识、当前值、创建时间等）支持点击排序，每页可选 10 / 20 / 50 / 100 条。</p>
+
+    <h4 id="tag-add">7.1 新增点位步骤</h4>
+    <ol class="steps">
+      <li>进入「采集点位」，点击 <b>«+ 新增点位»</b>。</li>
+      <li><b>点位类型</b>：采集真实设备数据选“采集点位”；需要脚本计算的选“逻辑点位”。</li>
+      <li>填写 <b>点位名称</b>（中文，给现场人员看）与 <b>点位标识</b>（英文/数字，给平台和组态用，建议全局唯一）。</li>
+      <li>选择 <b>所属驱动</b>，填写 <b>从站地址</b> 与 <b>寄存器地址</b>（地址规则见第六章）。</li>
+      <li>选择 <b>数据类型</b>；字符串需要填写长度；选择 <b>读写类型</b>。</li>
+      <li>按需填写 <b>数据格式</b>（字节序、单位、小数位）、<b>采集周期</b>、<b>上报策略</b> 与 <b>数据处理</b>。</li>
+      <li>点击「保存」。保存后点位“状态”为启用，等待一个采集周期即可看到“当前值”和“上报时间”刷新。</li>
+    </ol>
+    <figure>
+      <img src="images/10-tag-add-1.png" alt="新增点位-基本信息" loading="lazy" />
+      <figcaption>图 7-2 新增点位：基本信息（点位类型、名称、标识、所属驱动、从站地址、寄存器地址、数据类型、读写类型）</figcaption>
+    </figure>
+    <figure>
+      <img src="images/11-tag-add-2.png" alt="新增点位-上报与数据处理" loading="lazy" />
+      <figcaption>图 7-3 新增点位（下部分）：上报策略与数据处理（原始值/工程值换算、自定义脚本）</figcaption>
+    </figure>
+
+    <h4 id="tag-fields">7.2 字段填写说明</h4>
+    <h5 style="margin:16px 0 4px;font-size:13.5px;color:#9fdcff">基本信息</h5>
+    <table class="tbl-compact">
+      <thead><tr><th>字段</th><th>是否必填</th><th>说明</th><th>示例</th></tr></thead>
+      <tbody>
+        <tr><td>点位类型</td><td>是</td><td>采集点位：由驱动读取设备；逻辑点位：由脚本计算</td><td>采集点位</td></tr>
+        <tr><td>点位名称</td><td>是</td><td>界面显示名称，支持中文</td><td>1号空压机出口压力</td></tr>
+        <tr><td>点位标识</td><td>是</td><td>唯一编码，建议“设备_测点”，可用“生成”按钮自动生成</td><td><code>air1_out_pressure</code></td></tr>
+        <tr><td>所属驱动</td><td>是</td><td>该点位从哪个驱动读取</td><td>ModbusTCP502</td></tr>
+        <tr><td>从站地址</td><td>视驱动</td><td>Modbus / 台达 / 汇川 / 信捷等串口设备需要；不填默认 1</td><td><code>1</code></td></tr>
+        <tr><td>寄存器地址</td><td>是</td><td>按驱动规则填写，见 6.3</td><td><code>40001</code>、<code>DB1.DBW0</code>、<code>D100</code></td></tr>
+        <tr><td>数据类型</td><td>是</td><td>决定用几个字节、如何解释数据，见 7.3</td><td>Float</td></tr>
+        <tr><td>字符串长度</td><td>仅 String</td><td>字符串占用的<b>字节数</b>，1~250（汉字按编码占 2~3 字节，见 6.6）</td><td><code>20</code></td></tr>
+        <tr><td>读写类型</td><td>是</td><td>只读 / 只写 / 读写；只读点位不能下发写入</td><td>只读</td></tr>
+        <tr><td>状态</td><td>是</td><td>启用 / 停用；停用后不再采集</td><td>启用</td></tr>
+        <tr><td>备注</td><td>否</td><td>补充说明</td><td>量程 0~1.6MPa</td></tr>
+      </tbody>
+    </table>
+
+    <h5 style="margin:16px 0 4px;font-size:13.5px;color:#9fdcff">数据格式与采集/上报</h5>
+    <table class="tbl-compact">
+      <thead><tr><th>字段</th><th>默认值</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>字节序</td><td>ABCD</td><td>多字节数据的排列顺序，见 7.3；读出的值明显异常时优先调整此项</td></tr>
+        <tr><td>单位</td><td>空</td><td>仅用于显示，如 MPa、℃、kWh</td></tr>
+        <tr><td>保留小数位</td><td>0</td><td>0~6 位，只影响显示与上报格式</td></tr>
+        <tr><td>采集周期</td><td>1000 ms</td><td>多久读一次设备；不要小于设备响应能力</td></tr>
+        <tr><td>上报模式</td><td>周期上报</td><td>周期上报按固定间隔发送；变化上报仅在数值变化超过死区时发送</td></tr>
+        <tr><td>上报周期</td><td>5000 ms</td><td>周期上报的发送间隔</td></tr>
+        <tr><td>上报死区</td><td>0</td><td>变化量小于死区时不产生变化上报，用于抑制抖动</td></tr>
+        <tr><td>原始值范围</td><td>0 ~ 4095</td><td>设备原始量的上下限</td></tr>
+        <tr><td>工程值范围</td><td>0 ~ 100</td><td>换算后的工程量上下限，按线性比例换算</td></tr>
+        <tr><td>自定义脚本</td><td>空</td><td>可选，入参 <code>value</code> 为当前值，返回处理后的值</td></tr>
+        <tr><td>高高限 / 高限 / 低限 / 低低限</td><td>未设置</td><td>报警阈值，填数值即启用；当前值越过阈值时产生点位报警（如“出口压力 8.02 &gt; 8”），四条都可留空</td></tr>
+        <tr><td>报警脚本</td><td>空</td><td>可选，入参 <code>value</code> 为当前值；返回报警级别字符串（如 <code>high</code>/<code>low</code>）或 <code>{ level, message }</code> 触发报警，返回空或 <code>false</code> 表示不报警</td></tr>
+        <tr><td>读功能码</td><td>按地址区自动</td><td>Modbus 专用，可选 FC01 读线圈 / FC02 读离散输入 / FC03 读保持寄存器 / FC04 读输入寄存器；留空时按寄存器地址区自动判断</td></tr>
+        <tr><td>写功能码</td><td>按地址区自动</td><td>Modbus 专用，可选 FC05 / FC15 写线圈、FC06 / FC16 写寄存器；只有「只写 / 读写」点位才会显示这一行</td></tr>
+        <tr><td>JSON 路径</td><td>空</td><td>仅 HTTP / JSON 类驱动显示，用于从返回报文里取字段，如 <code>data.temp</code>、<code>list[0].value</code></td></tr>
+        <tr><td>字符串编码</td><td>UTF-8</td><td>仅 String 类型显示；下拉按驱动支持列表给出（UTF-8、GB2312 等），中文乱码时优先核对编码</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>线性换算示例：</b>原始值 0~4095 对应工程值 0~1.6 MPa，则把工程值范围填 0~1.6、小数位填 2。此时表格“当前值”显示的就是换算后的工程值。</div>
+
+    <h4 id="tag-types">7.3 数据类型与字节序</h4>
+    <table class="tbl-compact">
+      <thead><tr><th>数据类型</th><th>占用</th><th>取值范围</th><th>常用场景</th></tr></thead>
+      <tbody>
+        <tr><td>Bool</td><td>1 位</td><td>0 / 1</td><td>开关、运行/停止、报警位</td></tr>
+        <tr><td>Byte</td><td>1 字节</td><td>0 ~ 255</td><td>状态字、小整数</td></tr>
+        <tr><td>Int16</td><td>2 字节</td><td>-32768 ~ 32767</td><td>一般整数量（可正可负）</td></tr>
+        <tr><td>UInt16</td><td>2 字节</td><td>0 ~ 65535</td><td>无符号计数、频率</td></tr>
+        <tr><td>Int32</td><td>4 字节</td><td>-2.1e9 ~ 2.1e9</td><td>累计量、较大整数</td></tr>
+        <tr><td>UInt32</td><td>4 字节</td><td>0 ~ 4.29e9</td><td>无符号累计量</td></tr>
+        <tr><td>Int64 / UInt64</td><td>8 字节</td><td>超大整数</td><td>电表读数、时间戳</td></tr>
+        <tr><td>Float</td><td>4 字节</td><td>约 ±3.4e38</td><td>温度、压力、流量（最常见）</td></tr>
+        <tr><td>Double</td><td>8 字节</td><td>约 ±1.7e308</td><td>高精度测量值</td></tr>
+        <tr><td>String</td><td>动态</td><td>最长 250 字节</td><td>设备型号、批次号</td></tr>
+      </tbody>
+    </table>
+    <p><b>字节序（仅多字节类型有效）：</b>同一个 4 字节浮点数，不同厂家排列方式可能不同。若读出的值是乱码或明显不合理，依次尝试下面四种：</p>
+    <table class="tbl-compact">
+      <thead><tr><th>字节序（4 字节 / 32 位）</th><th>高字节位置</th><th>常见设备</th></tr></thead>
+      <tbody>
+        <tr><td>ABCD</td><td>大端，高字在前</td><td>多数 Modbus 设备（默认）</td></tr>
+        <tr><td>DCBA</td><td>小端，整体反转</td><td>部分仪表</td></tr>
+        <tr><td>BADC</td><td>字内交换</td><td>部分 PLC</td></tr>
+        <tr><td>CDAB</td><td>字交换</td><td>部分电力仪表</td></tr>
+      </tbody>
+    </table>
+    <p><b>8 字节类型（Int64 / UInt64 / Double）：</b>字节序标签必须是 8 个字母，共 8 种可选：<code>ABCDEFGH</code>（默认）、<code>BADCFEHG</code>、<code>GHEFCDAB</code>、<code>HGFEDCBA</code>、<code>CDABGHEF</code>、<code>DCBAHGFE</code>、<code>EFGHABCD</code>、<code>FEHGBADC</code>。<b>标签位数必须与类型宽度严格一致</b>：64 位类型写 4 字母标签、32 位类型写 8 字母标签都会被拒绝；不填时按类型取默认（64 位 <code>ABCDEFGH</code>，其余 <code>ABCD</code>）。</p>
+    <div class="warn"><b>提醒：</b>Bool 类型用于 Modbus 时，建议直接用线圈地址（00001）或用“寄存器.位”；用 40001 读 Bool 会得到整个寄存器的最低位。</div>
+
+    <h5 style="margin:16px 0 4px;font-size:13.5px;color:#0b6bcb">数据类型占用的寄存器数量（Modbus）</h5>
+    <table class="tbl-compact">
+      <thead><tr><th>数据类型</th><th>占用寄存器</th><th>起始地址示例</th><th>下一个点位建议地址</th></tr></thead>
+      <tbody>
+        <tr><td>Bool（线圈）</td><td>1 位</td><td><code>00001</code></td><td><code>00002</code></td></tr>
+        <tr><td>Bool（取寄存器位）</td><td>复用 1 个寄存器</td><td><code>40001.0</code></td><td>同一寄存器的 <code>40001.1</code></td></tr>
+        <tr><td>Byte / Int16 / UInt16</td><td>1 个寄存器</td><td><code>40001</code></td><td><code>40002</code></td></tr>
+        <tr><td>Int32 / UInt32 / Float</td><td>2 个寄存器</td><td><code>40001</code></td><td><code>40003</code></td></tr>
+        <tr><td>Int64 / UInt64 / Double</td><td>4 个寄存器</td><td><code>40001</code></td><td><code>40005</code></td></tr>
+        <tr><td>String（长度 n）</td><td><code>ceil(n / 2)</code> 个寄存器</td><td><code>40001</code>，长度 20</td><td><code>40011</code></td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>说明：</b>上表只适用于 Modbus 这类“按寄存器编号”的设备；西门子、三菱、欧姆龙、AB 等 PLC 按软元件地址寻址（如 <code>DB1.DBD0</code>、<code>D100</code>、<code>N7:0</code>），32 位类型会自动占用后续地址，不需要手工换算。<br><b>地址偏移：</b>部分仪表手册的寄存器从 0 开始编号，而网关按 4xxxx / 3xxxx 习惯填写；若按手册填写读不到，可尝试将编号 ±1 再试。</div>
+
+    <h4 id="tag-import">7.4 批量导入与导出</h4>
+    <ol class="steps">
+      <li>先点 <b>「下载模板」</b>，得到标准 CSV 模板，不要自行改动表头。</li>
+      <li>在 Excel 中按列填写，保存为 CSV（UTF-8）。</li>
+      <li>点 <b>「导入」</b> 选择文件。表头缺少“点位编码”会直接提示失败。</li>
+      <li>导入结束后会提示成功 / 失败条数；已存在的点位按“编辑”处理，不会重复创建。</li>
+      <li>需要备份或迁移时点 <b>「导出」</b>，文件名形如 <code>点位表_export.csv</code>。</li>
+    </ol>
+    <p>CSV 表头（共 34 列，顺序不可调整）：</p>
+    <pre><code>点位编码,点位名称,点位类型,所属驱动ID,数据类型,功能码,地址,从站ID,读写类型,
+采集周期(ms),上报模式,上报周期(ms),上报死区,单位,描述,原始下限,原始上限,
+工程下限,工程上限,小数位开关,小数位数,高高限,高限,低限,低低限,逻辑脚本,
+处理脚本,状态,字节序,字符串长度,报警脚本,字符串编码,JSON路径,写功能码</code></pre>
+    <div class="note"><b>填写要点：</b>“所属驱动ID”填驱动编码（可在驱动卡片上看到，如 <code>modbus-tcp-default</code>），不是驱动名称；地址、数据类型、字节序的写法与界面一致。<br />
+    最后 4 列（报警脚本、字符串编码、JSON路径、写功能码）是为「导出 → 编辑 → 导入」往返不丢配置而追加的；旧模板缺这几列时按默认值处理，不会报错。</div>
+
+    <h4 id="tag-write">7.5 写入与曲线</h4>
+    <p><b>写入：</b>在点位行点击「写入」，弹窗会显示点位名称、标识、当前值与写入值。勾选“模拟写入”时只在曲线中显示，不真正下发到设备，适合演示与验证。批量写入可一次给多个点位赋值，确认后统一下发。</p>
+    <figure>
+      <img src="images/13-tag-write.png" alt="写入点位值弹窗" loading="lazy" />
+      <figcaption>图 7-4 写入点位值：读写类型为“只读”的点位不能写入</figcaption>
+    </figure>
+    <p><b>曲线：</b>点击点位行的「曲线」可查看历史趋势，支持 1 分钟 / 5 分钟 / 15 分钟 / 30 分钟 / 1 小时 / 6 小时 / 24 小时 / 全部，支持缩放（− / 100% / +）、重置，底部显示最小 / 最大 / 平均值。</p>
+    <figure>
+      <img src="images/12-tag-curve.png" alt="点位曲线弹窗" loading="lazy" />
+      <figcaption>图 7-5 点位数据曲线与点位详情</figcaption>
+    </figure>
+
+    <h4 id="tag-faq">7.6 点位常见问题</h4>
+    <table class="tbl-compact">
+      <thead><tr><th>现象</th><th>可能原因</th><th>处理办法</th></tr></thead>
+      <tbody>
+        <tr><td>当前值一直为空</td><td>驱动未连接 / 采集周期未到 / 地址错误</td><td>先看驱动状态是否“正常”，再核对地址与从站地址</td></tr>
+        <tr><td>质量 Bad</td><td>设备无响应、超时、MQTT 长时间无消息</td><td>检查链路与端口；串口检查波特率与校验位</td></tr>
+        <tr><td>数值明显不对</td><td>数据类型或字节序不匹配、地址偏移错位</td><td>先用 Int16 读原始值，确认后再改 Float 与字节序</td></tr>
+        <tr><td>写入失败</td><td>点位为只读、设备不允许写、地址为输入寄存器</td><td>确认读写类型与寄存器区（3xxxx 只读）</td></tr>
+        <tr><td>导入失败</td><td>表头被改、驱动ID 填成名称、编码重复</td><td>重新下载模板，按原表头填写</td></tr>
+        <tr><td>逻辑点位无值</td><td>脚本报错或依赖的采集点位无值</td><td>检查脚本返回是否为数字，依赖点位是否正常</td></tr>
+      </tbody>
+    </table>
+
+    <h4 id="tag-examples">7.7 点位配置完整示例</h4>
+    <p>下面 6 个例子覆盖最常见的设备类型，可以直接照着填写。每个例子都对应“新增点位”弹窗里的字段。</p>
+    <table class="tbl-compact">
+      <thead><tr><th>场景</th><th>所属驱动</th><th>从站 / 单元</th><th>寄存器地址</th><th>数据类型</th><th>其它关键项</th></tr></thead>
+      <tbody>
+        <tr><td>电表 A 相电压</td><td>Modbus TCP</td><td><code>1</code></td><td><code>40001</code></td><td>Float</td><td>字节序 ABCD，占 40001~40002</td></tr>
+        <tr><td>水泵运行状态</td><td>Modbus TCP</td><td><code>1</code></td><td><code>00001</code></td><td>Bool</td><td>线圈只读，1 = 运行</td></tr>
+        <tr><td>变频器频率</td><td>Modbus RTU</td><td><code>3</code></td><td><code>40001</code></td><td>UInt16</td><td>按手册决定是否除以 100，可用“原始值/工程值”换算</td></tr>
+        <tr><td>西门子温度</td><td>西门子 S7</td><td>无需填写</td><td><code>DB1.DBD0</code></td><td>Float</td><td>DB 块取消“优化的块访问”，机架 0 / 插槽 1</td></tr>
+        <tr><td>三菱累计产量</td><td>MC Binary</td><td>无需填写</td><td><code>D200</code></td><td>UInt32</td><td>占 D200~D201，下一个点位从 D202 开始</td></tr>
+        <tr><td>MQTT 温度</td><td>MQTT</td><td>无需填写</td><td><code>factory/line1/temp</code></td><td>Float</td><td>报文需为可解析的数值或 JSON 字段</td></tr>
+      </tbody>
+    </table>
+    <ol class="steps">
+      <li>先保存驱动，确认驱动状态为“正常”，再新增点位。</li>
+      <li>填写点位名称、点位标识，选择「所属驱动」。</li>
+      <li>按上表填从站地址、寄存器地址、数据类型；多字节类型再选字节序。</li>
+      <li>需要工程量换算时填“原始值范围 / 工程值范围”，只改显示格式时填单位与小数位。</li>
+      <li>保存后等待一个采集周期（采集周期默认 1000 ms），回到列表查看“当前值 / 质量 / 上报时间”。</li>
+      <li>当前值正常后，再到组态大屏绑定点位或到平台配置里选择上报点位。</li>
+    </ol>
+    <div class="note"><b>检查顺序：</b>驱动在线 → 从站地址正确 → 地址存在 → 数据类型正确 → 字节序正确 → 换算正确。九成“数值不对”都出在后四项，按这个顺序逐项排除即可。</div>
+  </section>
+
+  <!-- ================= 八、数据统计 ================= -->
+  <section id="statistics">
+    <h3 class="sec">八、数据统计</h3>
+    <p>用于按任意时间范围查询点位历史数据，并导出为表格。数据来自历史存储组件，若该组件未启用，本页菜单不会显示。</p>
+    <figure>
+      <img src="images/14-statistics.png" alt="数据统计页面" loading="lazy" />
+      <figcaption>图 8-1 数据统计：选择点位、时间粒度与统计方式后查询</figcaption>
+    </figure>
+    <ol class="steps">
+      <li>选择 <b>点位</b>（可一次选多个）。</li>
+      <li>选择 <b>时间粒度</b>：无（原始数据）/ 按秒 / 按分钟 / 按小时 / 按天 / 按月；再填粒度数值（如“按分钟 + 5”即 5 分钟一点）。</li>
+      <li>选择 <b>统计方式</b>：首条 / 末条 / 最小值 / 最大值 / 平均值。</li>
+      <li>设置 <b>开始时间</b> 与 <b>结束时间</b>，点击「查询」。</li>
+      <li>结果表按“时间 + 各点位值”展示；点「导出」保存为 CSV；点「重置」清空条件。</li>
+    </ol>
+    <div class="note"><b>提示：</b>查询范围越大、粒度越细，返回越慢。日常报表建议按小时或按天聚合。</div>
+  </section>
+
+  <!-- ================= 九、报警记录 ================= -->
+  <section id="alarms">
+    <h3 class="sec">九、报警记录</h3>
+    <p>集中查询网关产生的全部报警，来源分两类：<b>点位报警</b>（由点位配置里的报警条件触发）和 <b>规则报警</b>（由报警规则 / 表达式触发）。报警由报警组件产生并落库，本页面只做查询与统计。</p>
+    <figure>
+      <img src="images/20-alarm-records.png" alt="报警记录页面" />
+      <figcaption>图 9-1 报警记录：顶部统计、筛选条件与报警明细列表（示例为暂无报警的空列表状态）</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>区域</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>顶部 KPI</td><td>报警总数、报警中、已恢复，随筛选条件变化</td></tr>
+        <tr><td>筛选条件</td><td>标题关键字、报警类型（全部 / 点位报警 / 规则报警）、状态（全部 / 报警中 / 已恢复）、开始时间、结束时间；右侧为「搜索 / 重置」</td></tr>
+        <tr><td>记录列表</td><td>序号、报警标题、报警类型、报警条件、触发时间、恢复时间、状态；按触发时间倒序排列，支持每页 10 / 20 / 50 / 100 条分页与刷新</td></tr>
+      </tbody>
+    </table>
+    <ol class="steps">
+      <li>先限定 <b>开始时间 / 结束时间</b>，范围越大查询越慢。</li>
+      <li>按需填 <b>标题关键字</b>，选择 <b>报警类型</b> 与 <b>状态</b>，点击「搜索」。</li>
+      <li>「报警中」表示条件仍成立，没有恢复时间；「已恢复」表示条件已解除、显示恢复时间。列表状态列与顶部 KPI 用的是同一套词。</li>
+      <li><b>报警条件</b>列把报警配置还原成可读文本，如 <code>tag-7042（当前值 92.5） &gt; 80</code>，多条条件之间用「且 / 或」连接；由脚本判定的报警会带 [脚本] 标记。</li>
+    </ol>
+    <div class="note"><b>提示：</b>「已恢复」只说明报警条件解除，不代表当时的过程值恢复正常；排查时建议配合「数据统计」查看报警前后的曲线。点位列表里的告警图标也可直接查看单个点位的报警记录。</div>
+  </section>
+
+  <!-- ================= 十、媒体网关（摄像头台账） ================= -->
+  <section id="camera-ledger">
+    <h3 class="sec">十、媒体网关（摄像头台账）</h3>
+    <p>「摄像头台账」用于登记视频源，并生成可直接播放的地址。它由 <b>媒体网关（MediaGateway）</b> 组件提供：网关在内部接管 RTSP 取流，再转成浏览器能播放的 HLS / WebRTC，同时对外提供 RTSP 供 NVR 或播放器使用。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1040 390" role="img" aria-label="摄像头台账取流与播放地址示意图">
+        <defs>
+          <marker id="cam-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8496a8"/></marker>
+        </defs>
+
+        <rect x="24" y="110" width="180" height="112" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="114" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2d3d">摄像机 / NVR</text>
+        <text x="114" y="166" text-anchor="middle" font-size="12.5" fill="#4e6172">RTSP 取流地址</text>
+        <text x="114" y="190" text-anchor="middle" font-size="11" fill="#8496a8">写进台账的「源地址」</text>
+        <text x="114" y="210" text-anchor="middle" font-size="11" fill="#8496a8">海康 / 大华 / 通用 RTSP</text>
+
+        <rect x="270" y="44" width="250" height="240" rx="10" fill="#f8fbff" stroke="#d9e3ee" stroke-dasharray="5 4"/>
+        <text x="286" y="68" font-size="12.5" font-weight="700" fill="#4e6172">媒体网关 media-gateway-default</text>
+        <text x="286" y="98" font-size="12.5" fill="#1f2d3d">媒体路径 live/{路径名称}</text>
+        <text x="286" y="124" font-size="12.5" fill="#4e6172">原样直通，或转码输出 H.264</text>
+        <text x="286" y="150" font-size="12.5" fill="#4e6172">按需拉流：无人观看 N 秒后断开</text>
+        <text x="286" y="176" font-size="12.5" fill="#4e6172">同一路流可同时给多个观看者</text>
+        <text x="286" y="212" font-size="11" fill="#8496a8">组件未运行时本菜单不显示；</text>
+        <text x="286" y="232" font-size="11" fill="#8496a8">直接访问端口也会取不到页面。</text>
+
+        <rect x="576" y="46" width="230" height="58" rx="9" fill="#eef5ff" stroke="#b9dcff"/>
+        <text x="691" y="71" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6bcb">HLS（m3u8）</text>
+        <text x="691" y="91" text-anchor="middle" font-size="11" fill="#4e6172">兼容性最好，延迟稍高</text>
+
+        <rect x="576" y="118" width="230" height="58" rx="9" fill="#e6f7f9" stroke="#b3e4ec"/>
+        <text x="691" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#0b7f93">WebRTC（WHEP）</text>
+        <text x="691" y="163" text-anchor="middle" font-size="11" fill="#1b8ea3">延迟最低，适合实时预览</text>
+
+        <rect x="576" y="190" width="230" height="58" rx="9" fill="#e7f8ef" stroke="#bfe9d4"/>
+        <text x="691" y="215" text-anchor="middle" font-size="13" font-weight="700" fill="#0a9a58">RTSP（本机 / 局域网）</text>
+        <text x="691" y="235" text-anchor="middle" font-size="11" fill="#12865f">NVR、VLC 直接拉流</text>
+
+        <rect x="866" y="110" width="152" height="112" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="942" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2d3d">谁在用</text>
+        <text x="942" y="164" text-anchor="middle" font-size="12" fill="#4e6172">浏览器 / 大屏</text>
+        <text x="942" y="186" text-anchor="middle" font-size="12" fill="#4e6172">NVR / 播放器</text>
+        <text x="942" y="210" text-anchor="middle" font-size="11" fill="#8496a8">按场景挑一种</text>
+
+        <line x1="208" y1="166" x2="262" y2="166" stroke="#8496a8" stroke-width="1.4" marker-end="url(#cam-ar)"/>
+        <line x1="520" y1="75" x2="570" y2="75" stroke="#8496a8" stroke-width="1.4" marker-end="url(#cam-ar)"/>
+        <line x1="520" y1="147" x2="570" y2="147" stroke="#8496a8" stroke-width="1.4" marker-end="url(#cam-ar)"/>
+        <line x1="520" y1="219" x2="570" y2="219" stroke="#8496a8" stroke-width="1.4" marker-end="url(#cam-ar)"/>
+        <path d="M806,75 C834,75 838,140 862,150" fill="none" stroke="#8496a8" stroke-width="1.3" marker-end="url(#cam-ar)"/>
+        <path d="M806,147 C834,147 838,160 862,164" fill="none" stroke="#8496a8" stroke-width="1.3" marker-end="url(#cam-ar)"/>
+        <path d="M806,219 C834,219 838,182 862,178" fill="none" stroke="#8496a8" stroke-width="1.3" marker-end="url(#cam-ar)"/>
+
+        <text x="24" y="318" font-size="11.5" fill="#8496a8">台账面向「人看」：登记源地址、生成可播放地址；图像采集面向「机器看」：按间隔抽帧、把帧落盘给模型。</text>
+        <text x="24" y="342" font-size="11.5" fill="#8496a8">两者可以指向同一台摄像机。</text>
+        <text x="24" y="368" font-size="11.5" fill="#0b6bcb">转码与否的取舍：原样直通不占 CPU（要求摄像头本身是 H.264）；转码输出兼容 H.265，但会吃 CPU。</text>
+      </svg>
+      <figcaption>图 10-1 摄像头台账：登记 RTSP 源 → 媒体网关接管取流 → 四类播放地址（HLS / WebRTC / RTSP 本机 / RTSP 局域网）→ 浏览器 / NVR（示意图，非界面截图）</figcaption>
+    </figure>
+    <div class="note"><b>前提：</b>「摄像头台账」菜单仅在 <code>media-gateway-default</code> 组件运行时显示。若菜单不存在，请到「组件管理」确认该组件状态。</div>
+
+    <h4 id="cam-ledger-fields">10.1 台账字段</h4>
+    <p>页面顶部给出 <b>摄像头总数 / 已启用 / 已停用 / 转码输出</b> 四个统计；点「<b>添加摄像头</b>」卡片录入新台账，保存后组件会自动把它下发成一条媒体路径。字段如下：</p>
+    <table>
+      <thead><tr><th>字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>摄像头名称</td><td>界面展示名，如「一号线入口」</td></tr>
+        <tr><td>路径名称</td><td>媒体路径名，访问地址为 <code>live/{路径名称}</code>。仅支持字母、数字、短横线与下划线，<b>需全局唯一</b></td></tr>
+        <tr><td>源地址</td><td>摄像头取流地址，如 <code>rtsp://admin:密码@192.168.1.64:554/Streaming/Channels/101</code></td></tr>
+        <tr><td>分组</td><td>自定义分组，便于分类筛选</td></tr>
+        <tr><td>是否启用</td><td>关闭后不再向该摄像头取流</td></tr>
+        <tr><td>按需拉流</td><td>开启后仅在有人观看时取流，无人观看自动断开，节省带宽与设备连接数</td></tr>
+        <tr><td>无观看自动关闭(秒)</td><td>按需拉流时，最后一个观看者离开后延迟多少秒断开，默认 10 秒</td></tr>
+        <tr><td>是否转码</td><td><b>原样直通</b>不占 CPU，要求摄像头已是 H.264；<b>转码输出</b>会转成 H.264，兼容 H.265 等浏览器不支持的编码，但消耗 CPU</td></tr>
+        <tr><td>转码码率 / 帧率</td><td>仅转码时生效，单位 kbps 与 fps，按实际带宽与清晰度需求设置</td></tr>
+        <tr><td>备注</td><td>说明性文字，参与搜索</td></tr>
+      </tbody>
+    </table>
+
+    <h4 id="cam-ledger-url">10.2 播放地址</h4>
+    <p>每个已启用的摄像头会生成四种地址，可按播放环境选择：</p>
+    <table>
+      <thead><tr><th>类型</th><th>适用场景</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>HLS（m3u8）</td><td>浏览器通用</td><td>兼容性最好，延迟相对较高，适合本地大屏与手机浏览</td></tr>
+        <tr><td>WebRTC（WHEP）</td><td>浏览器低延迟</td><td>延迟最低，适合实时预览与操作画面</td></tr>
+        <tr><td>RTSP（本机）</td><td>网关本机程序</td><td>指向媒体网关自身的 RTSP 服务</td></tr>
+        <tr><td>RTSP（局域网）</td><td>NVR / 播放器</td><td>用局域网 IP 拼接，可直接被 NVR、VLC 等拉流</td></tr>
+      </tbody>
+    </table>
+
+    <h4 id="cam-ledger-ai">10.3 与 AI 推理的关系</h4>
+    <p>摄像头只是视频来源，不会被自动推理。若要做视觉检测，需要在「AI 推理」中把输入来源设为视频流，并填写 <code>{组件ID}/{采集源ID}</code>（如 <code>camera-capture-local-default/cam-01</code>）。</p>
+    <p>注意区分两类组件：<b>摄像头台账</b>面向「人看」，输出可播放地址；<b>图像采集组件</b>（本地 / 网络）面向「机器看」，负责按间隔抽帧并落盘给模型。二者可以指向同一台摄像头，但用途不同。</p>
+  </section>
+
+  <!-- ================= 十一、数据采集 ================= -->
+  <section id="ai-capture">
+    <h3 class="sec">十一、图像采集（数据采集）</h3>
+    <p>「图像采集」负责把现场画面变成可推理的帧，是 AI 推理与传统视觉检测共同的输入端。它与「摄像头台账」做的是两件不同的事：台账面向<b>人看</b>，产出可播放的地址；图像采集面向<b>机器看</b>，产出帧或帧目录。</p>
+    <p>页面顶部四个统计为 <b>采集源总数 / 本地采集 / 远程采集 / 已启用</b>，可用「全部 / 本地 / 远程」切换列表；点「<b>添加采集源</b>」卡片录入，<b>分类</b>选本地还是远程，决定了它由哪个采集组件消费。</p>
+    <div class="note"><b>前提：</b>本地源由 <code>camera-capture-local-default</code> 组件消费，远程源由 <code>camera-capture-network-default</code> 组件消费。组件未运行、或组件没有加载该采集源时，采集源卡片的状态显示「运行异常」。</div>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1040 380" role="img" aria-label="图像采集链路示意图">
+        <defs>
+          <marker id="cap-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8496a8"/></marker>
+        </defs>
+        <rect x="30" y="60" width="200" height="120" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="130" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2d3d">现场设备</text>
+        <text x="130" y="118" text-anchor="middle" font-size="12.5" fill="#4e6172">USB 相机 / 采集卡</text>
+        <text x="130" y="140" text-anchor="middle" font-size="12.5" fill="#4e6172">网络摄像机 RTSP 流</text>
+        <text x="130" y="162" text-anchor="middle" font-size="12.5" fill="#8496a8">（本地源 / 远程源）</text>
+
+        <rect x="300" y="46" width="230" height="150" rx="10" fill="#eef5ff" stroke="#bfdcff"/>
+        <text x="415" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#0b6bcb">图像采集组件</text>
+        <text x="415" y="98" text-anchor="middle" font-size="12.5" fill="#2b7fd4">本地采集 · 设备索引</text>
+        <text x="415" y="120" text-anchor="middle" font-size="12.5" fill="#2b7fd4">网络采集 · 流地址 / 重连</text>
+        <line x1="322" y1="136" x2="508" y2="136" stroke="#d6e8fb"/>
+        <text x="415" y="158" text-anchor="middle" font-size="12.5" fill="#1c6fb8">三种采集模式</text>
+        <text x="415" y="180" text-anchor="middle" font-size="12" fill="#1c6fb8">视频流 · 定时抓拍 · 命令触发</text>
+
+        <rect x="600" y="40" width="230" height="78" rx="10" fill="#e6f7f9" stroke="#b3e4ec"/>
+        <text x="715" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0b7f93">内部总线（视频帧）</text>
+        <text x="715" y="92" text-anchor="middle" font-size="12.5" fill="#1b8ea3">不落盘 · 按订阅消费</text>
+
+        <rect x="600" y="132" width="230" height="90" rx="10" fill="#e7f8ef" stroke="#bfe9d4"/>
+        <text x="715" y="160" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0a9a58">帧图片目录</text>
+        <text x="715" y="184" text-anchor="middle" font-size="12.5" fill="#12865f">jpg · 质量控制 · 保留策略</text>
+        <text x="715" y="206" text-anchor="middle" font-size="12.5" fill="#8496a8">落盘目录指向推理 / 检测的 inbox</text>
+
+        <rect x="880" y="86" width="130" height="100" rx="10" fill="#f8fbff" stroke="#d9e3ee"/>
+        <text x="945" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2d3d">视觉检测</text>
+        <text x="945" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2d3d">AI 推理</text>
+        <text x="945" y="170" text-anchor="middle" font-size="11.5" fill="#8496a8">订阅帧 / 扫描目录</text>
+
+        <line x1="230" y1="120" x2="296" y2="120" stroke="#8496a8" stroke-width="1.4" marker-end="url(#cap-ar)"/>
+        <path d="M530,92 C560,92 570,80 596,80" fill="none" stroke="#1b8ea3" stroke-width="1.6" marker-end="url(#cap-ar)"/>
+        <path d="M530,150 C560,150 570,172 596,172" fill="none" stroke="#0a9a58" stroke-width="1.6" marker-end="url(#cap-ar)"/>
+        <path d="M830,79 C860,79 866,120 876,120" fill="none" stroke="#8496a8" stroke-width="1.4" marker-end="url(#cap-ar)"/>
+        <path d="M830,177 C860,177 866,150 876,150" fill="none" stroke="#8496a8" stroke-width="1.4" marker-end="url(#cap-ar)"/>
+
+        <rect x="300" y="240" width="630" height="96" rx="10" fill="#f8fbff" stroke="#d9e3ee" stroke-dasharray="5 4"/>
+        <text x="322" y="266" font-size="12.5" font-weight="700" fill="#4e6172">采集源状态（列表卡片上的状态点）</text>
+        <circle cx="330" cy="292" r="4" fill="#0abf6a"/><text x="342" y="296" font-size="12.5" fill="#4e6172">运行正常</text>
+        <circle cx="440" cy="292" r="4" fill="#8496a8"/><text x="452" y="296" font-size="12.5" fill="#4e6172">已停用</text>
+        <circle cx="540" cy="292" r="4" fill="#e0334b"/><text x="552" y="296" font-size="12.5" fill="#4e6172">运行异常：组件未运行 / 未加载该采集源 / 暂停中 / 采集失败</text>
+        <text x="322" y="322" font-size="12.5" fill="#8496a8">改完配置需要组件重新加载才生效；采集源与组件的对应关系由「分类」决定。</text>
+      </svg>
+      <figcaption>图 11-1 图像采集链路：现场画面 → 采集组件 → 视频流或帧目录 → 视觉检测 / AI 推理（示意图，非界面截图）</figcaption>
+    </figure>
+
+    <h4 id="cap-sources">11.1 两类采集源</h4>
+    <table>
+      <thead><tr><th>类型</th><th>由谁消费</th><th>关键配置</th><th>适用</th></tr></thead>
+      <tbody>
+        <tr><td>本地源</td><td>本地采集组件</td><td>设备索引、像素格式、抓帧超时</td><td>USB 相机、采集卡、本机视频设备</td></tr>
+        <tr><td>远程源</td><td>网络采集组件</td><td>流地址、协议、RTSP 传输（TCP / UDP）、宽度 / 高度、抓帧间隔、重连间隔</td><td>海康 / 大华等网络摄像机、NVR 通道</td></tr>
+      </tbody>
+    </table>
+
+    <h4 id="cap-modes">11.2 三种采集模式</h4>
+    <table>
+      <thead><tr><th>模式</th><th>行为</th><th>落盘</th><th>典型用途</th></tr></thead>
+      <tbody>
+        <tr><td>视频流</td><td>取流后按帧率发布到内部总线，供视觉检测 / AI 推理订阅</td><td>不落盘</td><td>实时在线检测，延迟最低</td></tr>
+        <tr><td>定时抓拍</td><td>按固定间隔抓单帧写入目录</td><td>落盘（JPG + 质量）</td><td>节拍式产线，一工件一张图</td></tr>
+        <tr><td>命令触发</td><td>收到指令才抓一帧</td><td>落盘</td><td>由 PLC / 流程编排按需取图</td></tr>
+      </tbody>
+    </table>
+    <p>落盘目录通常直接指向推理组件的输入目录或视觉检测的 inbox；留空则使用组件默认目录，由组件在运行目录下自行创建。</p>
+
+    <h4 id="cap-disk">11.3 落盘与清理</h4>
+    <ul>
+      <li><b>输出格式与质量</b>：JPG 质量越高越清晰、体积越大；被判读的图建议不低于 90。</li>
+      <li><b>保留天数</b>：超过天数的图片自动清理，0 表示不按时间清理。</li>
+      <li><b>容量上限</b>：目录占用超过上限时按时间从旧到新清理，0 表示不限制。</li>
+      <li>两项同时生效，谁先触发就按谁清理；需要留证的产线，建议把结果图归档到视觉检测 / AI 推理的成功目录，而不是只依赖采集目录。</li>
+      <li>视频流模式不落盘，因此也不受保留策略约束 —— 想留图就选定时抓拍或命令触发。</li>
+    </ul>
+    <div class="warn"><b>注意：</b>采集目录与下游输入目录必须是同一路径（或处在同一挂载点）。写在 C 盘、推理读 D 盘这类跨盘配置不会报错，但永远等不到图。</div>
+
+    <h4 id="cap-downstream">11.4 对接下游</h4>
+    <ul>
+      <li><b>给 AI 推理</b>：输入来源选「视频流」时填 <code>{组件ID}/{采集源ID}</code>（如 <code>camera-capture-local-default/cam-01</code>）；选「图片目录」时把输入目录指向本页的落盘目录。</li>
+      <li><b>给视觉检测</b>：由配方的取帧方式决定订阅视频流还是扫描目录，规则同上。</li>
+      <li><b>给组态 / 流程编排</b>：采集源状态与最近一帧可通过总线被读取，用于在大屏上显示画面状态。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 十二、AI 模型 ================= -->
+  <section id="ai">
+    <h3 class="sec">十二、AI 推理（AI 模型）</h3>
+    <p>AI 模型页管理 <b>ONNX 视觉模型</b>：把相机采集的图片或视频流送进模型推理，用于缺陷检测、目标识别、异常判定等场景。模型保存后由 AI 推理组件热加载生效，无需重启网关。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1040 420" role="img" aria-label="AI 推理链路示意图">
+        <defs>
+          <marker id="ai-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8496a8"/></marker>
+        </defs>
+        <rect x="24" y="150" width="132" height="86" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="90" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2d3d">输入源</text>
+        <text x="90" y="202" text-anchor="middle" font-size="12" fill="#4e6172">视频流（订阅帧）</text>
+        <text x="90" y="220" text-anchor="middle" font-size="12" fill="#4e6172">图片目录（扫描）</text>
+
+        <rect x="196" y="150" width="150" height="86" rx="10" fill="#eef5ff" stroke="#bfdcff"/>
+        <text x="271" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6bcb">预处理</text>
+        <text x="271" y="200" text-anchor="middle" font-size="11.8" fill="#2b7fd4">stretch / letterbox</text>
+        <text x="271" y="218" text-anchor="middle" font-size="11.8" fill="#2b7fd4">NCHW·NHWC / RGB·BGR</text>
+
+        <rect x="386" y="150" width="164" height="86" rx="10" fill="#e8f4fb" stroke="#cfe4ff"/>
+        <text x="468" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6bcb">ONNX Runtime</text>
+        <text x="468" y="200" text-anchor="middle" font-size="11.8" fill="#2b7fd4">CPU / CUDA / DirectML</text>
+        <text x="468" y="218" text-anchor="middle" font-size="11.8" fill="#2b7fd4">不可用自动回退 CPU</text>
+
+        <rect x="590" y="150" width="150" height="86" rx="10" fill="#e7f8ef" stroke="#bfe9d4"/>
+        <text x="665" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#0a9a58">解码</text>
+        <text x="665" y="200" text-anchor="middle" font-size="11.8" fill="#12865f">分类 / 检测</text>
+        <text x="665" y="218" text-anchor="middle" font-size="11.8" fill="#12865f">分割 / 异常</text>
+
+        <rect x="780" y="150" width="150" height="86" rx="10" fill="#f8fbff" stroke="#d9e3ee"/>
+        <text x="855" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2d3d">结果</text>
+        <text x="855" y="200" text-anchor="middle" font-size="11.8" fill="#4e6172">目标框 · 掩码</text>
+        <text x="855" y="218" text-anchor="middle" font-size="11.8" fill="#4e6172">类别 · 分数</text>
+
+        <line x1="156" y1="193" x2="192" y2="193" stroke="#8496a8" stroke-width="1.4" marker-end="url(#ai-ar)"/>
+        <line x1="346" y1="193" x2="382" y2="193" stroke="#8496a8" stroke-width="1.4" marker-end="url(#ai-ar)"/>
+        <line x1="550" y1="193" x2="586" y2="193" stroke="#8496a8" stroke-width="1.4" marker-end="url(#ai-ar)"/>
+        <line x1="740" y1="193" x2="776" y2="193" stroke="#8496a8" stroke-width="1.4" marker-end="url(#ai-ar)"/>
+
+        <rect x="700" y="290" width="230" height="80" rx="10" fill="#fdf3e4" stroke="#f3d9b0"/>
+        <text x="815" y="318" text-anchor="middle" font-size="13" font-weight="700" fill="#b96a00">写回与联动</text>
+        <text x="815" y="342" text-anchor="middle" font-size="12" fill="#a86410">点位值 / 报警状态 / 流程编排</text>
+        <path d="M855,236 C855,262 830,266 820,286" fill="none" stroke="#e8890c" stroke-width="1.6" marker-end="url(#ai-ar)"/>
+
+        <rect x="360" y="290" width="280" height="80" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="500" y="318" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2d3d">结果图归档</text>
+        <text x="500" y="342" text-anchor="middle" font-size="12" fill="#4e6172">成功 / 失败目录 · 保留天数与数量</text>
+        <path d="M840,236 C760,282 600,268 560,286" fill="none" stroke="#8496a8" stroke-width="1.4" marker-end="url(#ai-ar)"/>
+
+        <rect x="24" y="30" width="520" height="92" rx="10" fill="#f8fbff" stroke="#bfdcff" stroke-dasharray="5 4"/>
+        <text x="46" y="56" font-size="12.8" font-weight="700" fill="#0b6bcb">模型来源</text>
+        <text x="46" y="82" font-size="12.2" fill="#2b7fd4">上传 .onnx / .engine（≤500MB）→ 读元数据（task / names）→ 校对标签</text>
+        <text x="46" y="104" font-size="12.2" fill="#2b7fd4">→ 保存并热加载 → 卡片状态变为运行正常</text>
+        <path d="M300,122 C360,140 380,146 404,148" fill="none" stroke="#1890ff" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ai-ar)"/>
+
+        <rect x="44" y="290" width="260" height="80" rx="10" fill="#fdecef" stroke="#f6c9d1"/>
+        <text x="174" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="#b3273d">识别不到模型信息</text>
+        <text x="174" y="340" text-anchor="middle" font-size="12" fill="#a02a3c">报错并把图片归档到失败目录，不静默放行</text>
+        <path d="M568,236 C470,262 300,266 240,286" fill="none" stroke="#e0334b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ai-ar)"/>
+      </svg>
+      <figcaption>图 12-1 AI 推理链路：输入 → 预处理 → 推理 → 解码 → 结果分发，以及模型从上传到热加载（示意图，非界面截图）</figcaption>
+    </figure>
+
+    <h4 id="ai-cards">12.1 模型卡片怎么看</h4>
+    <table>
+      <thead><tr><th>卡片元素</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td>任务类型徽标</td><td>检测 / 分割 / 分类 / 异常，由模型类型推断得出，不是手填</td></tr>
+        <tr><td>模型编码</td><td>形如 <code>MODEL-001</code> 的唯一编号，流程编排与外部调用按它引用</td></tr>
+        <tr><td>模型类型（解码）</td><td>如 <code>YOLOv8（detect.yolov8）</code>、<code>segment.yolov8</code>，决定输出如何解码</td></tr>
+        <tr><td>模型文件</td><td>模型目录下的文件名；超出卡片宽度会省略，点「查看」可看全名</td></tr>
+        <tr><td>状态</td><td>运行正常 / 未加载 / 运行失败。未加载常见于刚建配置还没上传模型，或推理组件未运行</td></tr>
+        <tr><td>更新时间</td><td>配置最后一次保存的时间，含热加载触发</td></tr>
+      </tbody>
+    </table>
+
+    <h4 id="ai-basic">12.2 基本信息与推理后端</h4>
+    <table>
+      <thead><tr><th>字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>模型名称</td><td>仅用于界面展示，建议按用途命名，如「表面缺陷检测」</td></tr>
+        <tr><td>状态</td><td>启用 / 停用。停用后模型不再加载、不参与推理，保存后热重载生效；卡片上的状态会把它和运行状态合并显示（启用但组件没加载时显示「未加载」）</td></tr>
+        <tr><td>执行 Provider</td><td>CPU 兼容性最好；CUDA 需 NVIDIA 显卡与对应 onnxruntime GPU 运行库；DirectML 走 DX12 显卡，首次加载需编译着色器（约 40~80 秒）。不可用时自动回退 CPU</td></tr>
+        <tr><td>备注</td><td>说明性文字，不参与推理</td></tr>
+      </tbody>
+    </table>
+
+    <h4 id="ai-input">12.3 输入来源</h4>
+    <p>先选<b>输入来源</b>：视频流或图片目录。选完之后，下面哪些字段出现、哪些隐藏会跟着变（视频流模式不扫描目录，所以目录相关项不显示）。</p>
+    <ul>
+      <li><b>视频流</b>：填视频源标识（全限定名 <code>{组件ID}/{采集源ID}</code>，如 <code>camera-capture-local-default/cam-01</code>），再设置 <b>抽帧间隔(ms)</b>，0 表示每帧都推理。</li>
+      <li><b>图片目录</b>：以网关运行目录为基准设置根目录（默认 <code>AI_Inference</code>），再分别指定输入、输出、失败、模型四个子目录。采图组件的输出目录要与这里的输入目录一致，图片落盘后自动触发推理。</li>
+    </ul>
+
+    <h4 id="ai-preprocess">12.4 模型与预处理参数</h4>
+    <ul>
+      <li><b>模型文件</b>：支持 <code>.onnx</code> / <code>.engine</code>，单文件不超过 500MB，上传后自动复制到模型目录。</li>
+      <li><b>标签</b>：按类别索引顺序填写（第 1 个对应类别 0），用逗号 / 分号 / 换行分隔，数量必须与模型类别数一致，否则标签会整体错位。</li>
+      <li><b>模型类型 / 类别数</b>：模型类型先读 ONNX 元数据（task / names），再按输出形状推断，识别失败直接报错并把图片归档到失败目录；类别数填 0 表示自动推断。</li>
+      <li><b>输入变换</b>：<code>stretch</code> 直接拉伸（会变形）；<code>letterbox</code> 等比缩放加边填充，检测 / 分割模型推荐，填充值 YOLO 系列通常为 114。</li>
+      <li><b>输入宽高 / 数据布局 / 通道顺序</b>：模型为静态维度时以模型为准，动态维度（-1）才使用这里的值；布局选 NCHW 或 NHWC，通道选 RGB 或 BGR，必须与训练时一致。</li>
+      <li><b>归一化均值 / 标准差</b>：逐通道填写，如 <code>0.485,0.456,0.406</code>；留空则只做 /255。</li>
+    </ul>
+
+    <h4 id="ai-schedule">12.5 推理调度与文件归档</h4>
+    <ul>
+      <li><b>推理模式</b>：周期扫描按组件扫描间隔轮询输入目录；文件系统监听在文件落盘即触发，并有周期扫描兜底。</li>
+      <li><b>单批处理数</b>：每轮最多处理的图片数，避免积压图片占满 CPU / GPU。</li>
+      <li><b>保留天数 / 保留数量</b>：成功与失败目录分别设置，0 表示不限制；两者同时生效，谁先触发就清理谁。</li>
+    </ul>
+
+    <h4 id="ai-launch">12.6 上线与验证</h4>
+    <ol class="steps">
+      <li><b>新增模型</b>：填名称、任务类型与 Provider，先保存得到配置骨架。</li>
+      <li><b>上传模型文件</b>：<code>.onnx</code> / <code>.engine</code> 上传后自动复制进模型目录，单文件 ≤500MB。</li>
+      <li><b>校对标签与预处理</b>：标签数量必须等于类别数；通道顺序、均值标准差必须与训练时一致。</li>
+      <li><b>验证再投用</b>：先拿少量典型图片跑一轮，确认框位、类别与置信度合理，再批量上线。</li>
+      <li><b>看状态</b>：卡片状态由「未加载」变为「运行正常」才算生效；仍为失败时优先查模型文件是否齐全、Provider 是否可用。</li>
+    </ol>
+    <div class="warn"><b>注意：</b>通道顺序、归一化参数填错不会报错，但识别精度会明显下降；切换 Provider 或模型文件后建议先用少量图片验证结果再批量投用。</div>
+  </section>
+
+  <!-- ================= 十三、视觉检测 ================= -->
+  <section id="vision">
+    <h3 class="sec">十三、视觉检测（传统视觉）</h3>
+    <p>视觉检测不训练模型，用「基准 + 模板 + 面积」把判定规则写清楚：先让系统知道合格件长什么样，再告诉它差多少算不良。适合形态固定、可拍标准件的场景，规则可解释、调参快。</p>
+    <div class="note"><b>与 AI 推理的分工：</b>规则明确、可标定的外观判定交给视觉检测；形态多变、需要用样本学习的缺陷交给 AI 推理。两者可以同时挂在同一条产线上，各管一段判定。</div>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1040 420" role="img" aria-label="视觉检测流程示意图">
+        <defs>
+          <marker id="vi-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8496a8"/></marker>
+        </defs>
+        <text x="24" y="34" font-size="12.5" font-weight="700" fill="#8496a8">配置期（一次性）</text>
+        <rect x="24" y="48" width="150" height="72" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="99" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2d3d">配方</text>
+        <text x="99" y="98" text-anchor="middle" font-size="11.8" fill="#4e6172">先选检测分类</text>
+
+        <rect x="204" y="48" width="180" height="72" rx="10" fill="#eef5ff" stroke="#bfdcff"/>
+        <text x="294" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6bcb">标定</text>
+        <text x="294" y="98" text-anchor="middle" font-size="11.8" fill="#2b7fd4">基准 · 锚点 · 点位</text>
+
+        <rect x="414" y="48" width="180" height="72" rx="10" fill="#e8f4fb" stroke="#cfe4ff"/>
+        <text x="504" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6bcb">验证</text>
+        <text x="504" y="98" text-anchor="middle" font-size="11.8" fill="#2b7fd4">单张 / 良品 / 不良</text>
+
+        <rect x="624" y="48" width="150" height="72" rx="10" fill="#e7f8ef" stroke="#bfe9d4"/>
+        <text x="699" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#0a9a58">发布</text>
+        <text x="699" y="98" text-anchor="middle" font-size="11.8" fill="#12865f">标定版本生效</text>
+
+        <rect x="804" y="48" width="200" height="72" rx="10" fill="#fdf3e4" stroke="#f3d9b0"/>
+        <text x="904" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#b96a00">运行判定</text>
+        <text x="904" y="98" text-anchor="middle" font-size="11.8" fill="#a86410">OK / NG / ERROR / 定位失败</text>
+
+        <line x1="174" y1="84" x2="200" y2="84" stroke="#8496a8" stroke-width="1.4" marker-end="url(#vi-ar)"/>
+        <line x1="384" y1="84" x2="410" y2="84" stroke="#8496a8" stroke-width="1.4" marker-end="url(#vi-ar)"/>
+        <line x1="594" y1="84" x2="620" y2="84" stroke="#8496a8" stroke-width="1.4" marker-end="url(#vi-ar)"/>
+        <line x1="774" y1="84" x2="800" y2="84" stroke="#8496a8" stroke-width="1.4" marker-end="url(#vi-ar)"/>
+
+        <text x="24" y="176" font-size="12.5" font-weight="700" fill="#8496a8">运行期（每张图）</text>
+        <rect x="24" y="192" width="150" height="86" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="99" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2d3d">取帧</text>
+        <text x="99" y="242" text-anchor="middle" font-size="11.8" fill="#4e6172">视频流 / 目录图片</text>
+        <text x="99" y="262" text-anchor="middle" font-size="11.8" fill="#8496a8">按配方编号归集</text>
+
+        <rect x="204" y="192" width="180" height="86" rx="10" fill="#eef5ff" stroke="#bfdcff"/>
+        <text x="294" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6bcb">定位</text>
+        <text x="294" y="242" text-anchor="middle" font-size="11.8" fill="#2b7fd4">锚点匹配 + 角度搜索</text>
+        <text x="294" y="262" text-anchor="middle" font-size="11.8" fill="#2b7fd4">偏移 / 旋转自动补偿</text>
+
+        <rect x="414" y="192" width="180" height="86" rx="10" fill="#e8f4fb" stroke="#cfe4ff"/>
+        <text x="504" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6bcb">检测</text>
+        <text x="504" y="242" text-anchor="middle" font-size="11.8" fill="#2b7fd4">模板匹配 / 面积判定</text>
+        <text x="504" y="262" text-anchor="middle" font-size="11.8" fill="#2b7fd4">或两者组合</text>
+
+        <rect x="624" y="192" width="150" height="86" rx="10" fill="#fdecef" stroke="#f6c9d1"/>
+        <text x="699" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#b3273d">判定</text>
+        <text x="699" y="242" text-anchor="middle" font-size="11.8" fill="#a02a3c">阈值 / 面积上下限</text>
+        <text x="699" y="262" text-anchor="middle" font-size="11.8" fill="#a02a3c">超限即 NG</text>
+
+        <rect x="804" y="192" width="200" height="86" rx="10" fill="#f8fbff" stroke="#d9e3ee"/>
+        <text x="904" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2d3d">输出</text>
+        <text x="904" y="242" text-anchor="middle" font-size="11.8" fill="#4e6172">判定 / 分数 / 结果图</text>
+        <text x="904" y="262" text-anchor="middle" font-size="11.8" fill="#8496a8">写总线供点位与编排</text>
+
+        <line x1="174" y1="234" x2="200" y2="234" stroke="#8496a8" stroke-width="1.4" marker-end="url(#vi-ar)"/>
+        <line x1="384" y1="234" x2="410" y2="234" stroke="#8496a8" stroke-width="1.4" marker-end="url(#vi-ar)"/>
+        <line x1="594" y1="234" x2="620" y2="234" stroke="#8496a8" stroke-width="1.4" marker-end="url(#vi-ar)"/>
+        <line x1="774" y1="234" x2="800" y2="234" stroke="#8496a8" stroke-width="1.4" marker-end="url(#vi-ar)"/>
+
+        <path d="M699,120 C699,150 500,150 480,188" fill="none" stroke="#0a9a58" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#vi-ar)"/>
+        <text x="520" y="152" font-size="11.5" fill="#12865f">发布后的标定版本约束运行时</text>
+
+        <rect x="24" y="306" width="470" height="88" rx="10" fill="#f8fbff" stroke="#d9e3ee" stroke-dasharray="5 4"/>
+        <text x="46" y="330" font-size="12.5" font-weight="700" fill="#4e6172">四种判定结果</text>
+        <text x="46" y="354" font-size="12" fill="#0a9a58">OK</text><text x="74" y="354" font-size="12" fill="#4e6172">合格</text>
+        <text x="150" y="354" font-size="12" fill="#e0334b">NG</text><text x="178" y="354" font-size="12" fill="#4e6172">检出不良</text>
+        <text x="280" y="354" font-size="12" fill="#e8890c">ERROR</text><text x="332" y="354" font-size="12" fill="#4e6172">检测出错</text>
+        <text x="46" y="380" font-size="12" fill="#0b6bcb">定位失败</text><text x="106" y="380" font-size="12" fill="#4e6172">找不到基准（锚点没匹配上），本张不判定</text>
+
+        <rect x="524" y="306" width="480" height="88" rx="10" fill="#fdf3e4" stroke="#f3d9b0"/>
+        <text x="546" y="330" font-size="12.5" font-weight="700" fill="#b96a00">运行中常见的两种异常</text>
+        <text x="546" y="356" font-size="12" fill="#a86410">「组件尚未加载该配方」→ 未发布，或发布后组件未重载</text>
+        <text x="546" y="380" font-size="12" fill="#a86410">「模板缺失」→ 标定没做全（锚点或模板文件没生成）</text>
+      </svg>
+      <figcaption>图 13-1 视觉检测：配置期建立基准，运行期逐张判定（示意图，非界面截图）</figcaption>
+    </figure>
+
+    <h4 id="vi-steps">13.1 配置与运行两条线</h4>
+    <table>
+      <colgroup><col style="width:104px" /><col /><col /></colgroup>
+      <thead><tr><th>步骤</th><th>要做的事</th><th>没做完的后果</th></tr></thead>
+      <tbody>
+        <tr><td style="white-space:nowrap">① 配方</td><td>选检测分类（存在性 / 尺寸测量 / 定位引导 / 识别读取 / 装配正确性 / 缺陷 / 计数分级 / 三维 / 过程监控），填通用设置</td><td>分类定了，后面的步骤链才确定；选错分类等于整套规则重来</td></tr>
+        <tr><td style="white-space:nowrap">② 标定</td><td>按分类展开的三步配置基准与点位（如存在性：基准设定 → 锚点设定 → 点位设定）</td><td>运行时报「模板缺失」，无法判定</td></tr>
+        <tr><td style="white-space:nowrap">③ 验证</td><td>单张验证跑通判定；良品必须 OK、不良必须 NG</td><td>阈值偏差上线才发现，误判批量流出</td></tr>
+        <tr><td style="white-space:nowrap">④ 发布</td><td>把该标定版本设为生效版本</td><td>组件不加载，界面显示「尚未加载该配方」</td></tr>
+        <tr><td style="white-space:nowrap">⑤ 运行</td><td>由视频流或目录图片驱动，逐张输出判定</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <h4 id="vi-categories">13.2 检测分类与标定步骤</h4>
+    <table class="tbl-compact">
+      <thead><tr><th>检测分类</th><th>解决什么问题</th><th>标定三步</th></tr></thead>
+      <tbody>
+        <tr><td>存在性检测</td><td>指定位置有没有目标，如缺件、漏装</td><td>基准设定 → 锚点设定 → 点位设定</td></tr>
+        <tr><td>尺寸测量</td><td>测宽度、高度、直径、距离并比对公差</td><td>像素当量 → 点位与测量项 → 公差设定</td></tr>
+        <tr><td>定位与引导</td><td>输出相对基准的偏移量与角度，用于抓取</td><td>基准与搜索范围 → 基准模板 → 角度与偏移容差</td></tr>
+        <tr><td>识别与读取</td><td>识别二维码、一维码或文本并校验格式</td><td>码制与语言 → 点位设定 → 置信度与期望值</td></tr>
+        <tr><td>装配正确性验证</td><td>校验装配方向、顺序、颜色配对</td><td>基准与点位 → 期望顺序/方向 → 极性与配对</td></tr>
+        <tr><td>缺陷检测</td><td>检出划痕、脏污、亮暗点等表面缺陷</td><td>背景基准 → 点位与缺陷极性 → 面积数量阈值</td></tr>
+        <tr><td>计数与分级</td><td>统计目标数量并按面积或得分落等级</td><td>点位与分割方式 → 计数区间 → 分级落点</td></tr>
+        <tr><td>三维检测</td><td>基于深度图测高度、体积、翘曲</td><td>深度基准与单位 → 点位与基面 → 高度体积阈值</td></tr>
+        <tr><td>状态与过程监控</td><td>监控液位、填充率等过程量及趋势</td><td>点位与指标 → 上下限 → 趋势与报警</td></tr>
+      </tbody>
+    </table>
+    <p>分类决定步骤链：切换分类时整条流程会替换，不是简单的显隐，已做的标定不会带到新分类里。</p>
+
+    <h4 id="vi-judge">13.3 三种判定方式</h4>
+    <ul>
+      <li><b>模板匹配</b>：比对目标区域与模板的相似度，适合「有没有 / 装没装」。对光照变化敏感，需要稳定光源。</li>
+      <li><b>面积判定</b>：统计前景像素面积，适合划痕、脏污、亮暗点等表面缺陷，用面积上下限卡阈值。</li>
+      <li><b>模板 + 面积</b>：先确认在位，再量化缺陷面积，装配类检测常用组合。</li>
+    </ul>
+
+    <h4 id="vi-issues">13.4 常见异常与排查</h4>
+    <table>
+      <thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+      <tbody>
+        <tr><td>「组件尚未加载该配方」</td><td>标定版本没发布，或发布后组件没有重载</td><td>重新发布，并确认视觉检测组件在运行</td></tr>
+        <tr><td>「模板缺失」</td><td>锚点或模板文件没有生成，标定没做全</td><td>回到标定步骤补齐基准与锚点后重新发布</td></tr>
+        <tr><td>全部判 NG</td><td>阈值过严，或光照 / 相机位置与标定时不一致</td><td>先跑良品验证，确认良品能判 OK 再收紧</td></tr>
+        <tr><td>全部报定位失败</td><td>锚点特征太弱、搜索范围过小或画面被移动</td><td>重新拍标准件设锚点，扩大搜索范围与角度</td></tr>
+        <tr><td>判定结果对不上图片</td><td>配方编号与采集源 / 目录对应错了</td><td>核对采集源归属的配方编号与落盘目录</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= 十四、AI 助手 ================= -->
+  <section id="assistant">
+    <h3 class="sec">十四、AI 助手（灵犀）</h3>
+    <p>监控终端右下角提供 AI 助手「灵犀」，用自然语言完成配置查询与常见操作，无需逐页翻找。它对网关的访问全部走内部指令总线，权限与界面一致。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1040 330" role="img" aria-label="灵犀对话链路示意图">
+        <defs>
+          <marker id="lx-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8496a8"/></marker>
+        </defs>
+
+        <rect x="24" y="96" width="170" height="108" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="109" y="126" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2d3d">用户提问</text>
+        <text x="109" y="152" text-anchor="middle" font-size="12" fill="#4e6172">右下角灵犀面板</text>
+        <text x="109" y="176" text-anchor="middle" font-size="11" fill="#8496a8">自然语言，不用记菜单</text>
+        <text x="109" y="196" text-anchor="middle" font-size="11" fill="#8496a8">可连续追问</text>
+
+        <rect x="234" y="46" width="248" height="208" rx="10" fill="#f8fbff" stroke="#d9e3ee" stroke-dasharray="5 4"/>
+        <text x="250" y="70" font-size="12.5" font-weight="700" fill="#4e6172">灵犀（AI 助手）</text>
+        <text x="250" y="96" font-size="12" fill="#1f2d3d">模式：可写 / 只读</text>
+        <text x="250" y="120" font-size="12" fill="#1f2d3d">连接：已连接 / 未连接</text>
+        <text x="250" y="146" font-size="12" fill="#4e6172">理解意图 → 选指令 → 组织答案</text>
+        <text x="250" y="176" font-size="11" fill="#8496a8">未连接＝平台配置里的大模型服务</text>
+        <text x="250" y="196" font-size="11" fill="#8496a8">（地址 / 密钥）没配好，此时只能看</text>
+        <text x="250" y="216" font-size="11" fill="#8496a8">本地说明，不能查真实数据</text>
+        <text x="250" y="240" font-size="11" fill="#0b6bcb">写操作会先列出影响点位，确认后才下发</text>
+
+        <rect x="522" y="96" width="196" height="108" rx="10" fill="#e6f7f9" stroke="#b3e4ec"/>
+        <text x="620" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#0b7f93">内部指令总线</text>
+        <text x="620" y="148" text-anchor="middle" font-size="11.5" fill="#1b8ea3">gateway_cmd_request</text>
+        <text x="620" y="172" text-anchor="middle" font-size="11.5" fill="#1b8ea3">查询 / 写入 / 启停组件</text>
+        <text x="620" y="194" text-anchor="middle" font-size="11" fill="#1b8ea3">与界面同一套权限</text>
+
+        <rect x="758" y="40" width="258" height="216" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="887" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2d3d">被调用的组件</text>
+        <text x="887" y="96" text-anchor="middle" font-size="11.5" fill="#4e6172">驱动配置 · 采集点位 · 数据统计</text>
+        <text x="887" y="120" text-anchor="middle" font-size="11.5" fill="#4e6172">网关信息 · 报警记录 · 组件管理</text>
+        <text x="887" y="152" text-anchor="middle" font-size="11" fill="#8496a8">回答里的地址、点位名都来自当前配置；</text>
+        <text x="887" y="172" text-anchor="middle" font-size="11" fill="#8496a8">与现场不符时，先去「驱动配置 / 采集点位」核对</text>
+        <text x="887" y="204" text-anchor="middle" font-size="11" fill="#8496a8">实时数据仍以点位页、组态大屏为准</text>
+
+        <line x1="198" y1="150" x2="228" y2="150" stroke="#8496a8" stroke-width="1.4" marker-end="url(#lx-ar)"/>
+        <line x1="486" y1="150" x2="516" y2="150" stroke="#8496a8" stroke-width="1.4" marker-end="url(#lx-ar)"/>
+        <line x1="722" y1="150" x2="752" y2="150" stroke="#8496a8" stroke-width="1.4" marker-end="url(#lx-ar)"/>
+        <path d="M758,232 C700,266 560,282 470,262" fill="none" stroke="#0a9a58" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#lx-ar)"/>
+        <text x="612" y="290" text-anchor="middle" font-size="10.5" fill="#0a9a58">查询结果回传，面板组织成中文答复</text>
+      </svg>
+      <figcaption>图 14-1 灵犀的工作方式：面板收到提问 → 转成内部指令 → 组件执行 → 结果回到面板（示意图，非界面截图）</figcaption>
+    </figure>
+
+    <h4>14.1 能做什么</h4>
+    <table>
+      <thead><tr><th>能力</th><th>示例提问</th></tr></thead>
+      <tbody>
+        <tr><td>查询驱动与点位</td><td>「现在有哪些驱动？」「一号线入口这个点位地址是多少？」</td></tr>
+        <tr><td>查询实时值</td><td>「读取 D100 的当前值」</td></tr>
+        <tr><td>查询网关与网络状态</td><td>「网关 CPU 和内存占用多少？」「当前有几个平台在线？」</td></tr>
+        <tr><td>解释配置与报错</td><td>「Modbus 地址怎么填？」「为什么这个点位质量是坏的？」</td></tr>
+        <tr><td>辅助写值<sup>1</sup></td><td>「把 D100 写成 123」</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <sup>1</sup><b>写值是高危操作</b>：涉及向现场设备下发数据，助手会先给出将要执行的操作与影响点位，需你<strong>确认后</strong>才真正下发。
+      生产环境建议仅在明确知道后果时使用，且写入前确认设备处于可写状态。
+    </div>
+
+    <h4>14.2 使用建议</h4>
+    <ul>
+      <li>提问带上<strong>具体名称</strong>（驱动名、点位名、设备型号），比「那个点位」更准确。</li>
+      <li>助手回答中的地址、点位名均来自当前配置，若与现场不符，先去「驱动配置」「采集点位」核对。</li>
+      <li>助手不能替代实时监控：实时数据仍以点位页、组态大屏为准。</li>
+      <li>若助手无响应，先确认监控终端组件正常运行（8090 可访问），再看面板顶部的连接状态：显示「未连接」通常是平台配置里的大模型服务地址或密钥没配好。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 十五、组件管理 ================= -->
+  <section id="components">
+    <h3 class="sec">十五、组件管理</h3>
+    <p>网关由多个组件协同工作：网关信息、驱动、数据上报、历史存储、监控终端、组态、帮助文档等。本页用于查看组件状态、调整配置、启停组件。</p>
+    <figure>
+      <img src="images/15-components.png" alt="组件管理页面" loading="lazy" />
+      <figcaption>图 15-1 组件管理：顶部为总体 KPI，下方为组件卡片</figcaption>
+    </figure>
+    <h4 id="comp-info">15.1 页面信息</h4>
+    <ul>
+      <li><b>总体 KPI</b>：组件总数、运行中、已停用、进程 PID、总线程数、内存、程序包大小。</li>
+      <li><b>组件卡片</b>：组件名称（系统组件带“[系统]”标记）、状态（运行中 / 已停用）、组件 ID、执行间隔、任务数量、文件大小。</li>
+      <li><b>卡片操作</b>：查看、编辑、卸载、停用 / 启用，以及日志级别（Debug / Info / Error）。</li>
+    </ul>
+    <h4 id="comp-config">15.2 编辑组件配置</h4>
+    <ol class="steps">
+      <li>在组件卡片点 <b>「编辑」</b>，可修改组件名称、执行间隔、任务数量与 <b>配置 JSON</b>。</li>
+      <li>配置 JSON 就是该组件的 appsettings 配置节内容，例如帮助文档组件：<code>{"HelpDocPort": 8092}</code>。</li>
+      <li>点击「保存」后组件按新配置重新加载；端口类配置需要组件重启后生效。</li>
+    </ol>
+    <h4 id="comp-add">15.3 新增组件</h4>
+    <p>点「添加新组件」分两步：先上传组件 DLL，再填写组件 ID、组件名称、执行间隔、任务数量、是否系统组件、描述与配置 JSON → 「下一步」完成。新增组件前请确认 DLL 与当前网关版本匹配。</p>
+    <div class="warn"><b>注意：</b>「卸载」会移除组件文件并停止其功能，系统组件请勿随意卸载；停用监控终端或组态组件会导致对应页面无法访问。</div>
+    <h4 id="comp-builtin">15.4 当前内置组件与端口</h4>
+    <table class="tbl-compact">
+      <thead><tr><th>组件</th><th>端口 / 作用</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>监控终端</td><td>8090</td><td>Web 配置界面，提供全部菜单与外部菜单接口</td></tr>
+        <tr><td>组态</td><td>8091</td><td>组态编辑器与运行画面</td></tr>
+        <tr><td>帮助文档</td><td>8092</td><td>本页面，独立组件，可单独访问</td></tr>
+        <tr><td>事件总线</td><td>5560 / 5562</td><td>ZeroMQ 发布 / 订阅端口，组件间交换事件与指令，现场无需访问</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <b>其余组件不监听固定端口：</b>持久化、数据上报、报警、网关信息、平台通信、历史数据、图像采集（本地 / 网络）、AI 推理等均以内部任务方式运行，
+      只通过事件总线与共享缓存协作。<code>frp-tunnel-default</code> 默认停用，启用后才由 frpc 建立外网隧道。
+    </div>
+  </section>
+
+  <!-- ================= 十六、外部菜单 ================= -->
+  <section id="external">
+    <h3 class="sec">十六、外部菜单（组态大屏 / 流程编排）</h3>
+    <p>外部菜单用于把其他系统接入监控终端，位置固定在内置菜单之后，点击即可在内容区打开。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1040 330" role="img" aria-label="外部菜单三种打开方式示意图">
+        <defs>
+          <marker id="ext-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8496a8"/></marker>
+        </defs>
+
+        <rect x="24" y="98" width="206" height="124" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="127" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2d3d">组件配置 ExternalMenu</text>
+        <text x="127" y="146" text-anchor="middle" font-size="11" fill="#4e6172">Name / Url / ExternalUrl</text>
+        <text x="127" y="168" text-anchor="middle" font-size="11" fill="#4e6172">OpenMode / Icon</text>
+        <text x="127" y="188" text-anchor="middle" font-size="11" fill="#4e6172">ComponentId</text>
+        <text x="127" y="210" text-anchor="middle" font-size="11" fill="#8496a8">改完刷新监控终端即生效</text>
+
+        <rect x="268" y="112" width="176" height="96" rx="10" fill="#e6f7f9" stroke="#b3e4ec"/>
+        <text x="356" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#0b7f93">/api/external-menus</text>
+        <text x="356" y="164" text-anchor="middle" font-size="11" fill="#1b8ea3">按访问主机名改写回环地址</text>
+        <text x="356" y="186" text-anchor="middle" font-size="11" fill="#1b8ea3">组件未运行则不下发该菜单</text>
+
+        <rect x="482" y="112" width="150" height="96" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="557" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2d3d">侧边栏菜单项</text>
+        <text x="557" y="166" text-anchor="middle" font-size="11" fill="#4e6172">固定排在内置菜单之后</text>
+        <text x="557" y="188" text-anchor="middle" font-size="11" fill="#8496a8">点击按 OpenMode 打开</text>
+
+        <rect x="670" y="24" width="330" height="56" rx="9" fill="#eef5ff" stroke="#b9dcff"/>
+        <text x="688" y="48" font-size="12" font-weight="700" fill="#0b6bcb">iframe（默认）</text>
+        <text x="688" y="68" font-size="11" fill="#4e6172">内容区嵌入，不离开监控终端；目标端口不通就是白屏</text>
+
+        <rect x="670" y="96" width="330" height="56" rx="9" fill="#e7f8ef" stroke="#bfe9d4"/>
+        <text x="688" y="120" font-size="12" font-weight="700" fill="#0a9a58">newTab</text>
+        <text x="688" y="140" font-size="11" fill="#12865f">新标签页打开，与监控终端彼此独立</text>
+
+        <rect x="670" y="168" width="330" height="56" rx="9" fill="#fff7e8" stroke="#f5d8a4"/>
+        <text x="688" y="192" font-size="12" font-weight="700" fill="#a8620b">self</text>
+        <text x="688" y="212" font-size="11" fill="#a8620b">当前窗口整页跳转，回来要重新打开监控终端</text>
+
+        <text x="24" y="262" font-size="11.5" fill="#4e6172">地址两种写法：Url 填本地地址（如 127.0.0.1:8092），ExternalUrl 填外网地址；启用 FRP 时优先用外网地址。</text>
+        <text x="24" y="286" font-size="11.5" fill="#0b6bcb">从别的电脑访问监控终端时，iframe 地址必须是「网关 IP」：写成 127.0.0.1 会指向访问者自己的电脑，页面就是白屏。</text>
+        <text x="24" y="310" font-size="11.5" fill="#8496a8">排查空白页的顺序见 19.6。</text>
+
+        <line x1="232" y1="160" x2="262" y2="160" stroke="#8496a8" stroke-width="1.4" marker-end="url(#ext-ar)"/>
+        <line x1="446" y1="160" x2="476" y2="160" stroke="#8496a8" stroke-width="1.4" marker-end="url(#ext-ar)"/>
+        <line x1="634" y1="150" x2="664" y2="62" stroke="#8496a8" stroke-width="1.3" marker-end="url(#ext-ar)"/>
+        <line x1="634" y1="160" x2="664" y2="124" stroke="#8496a8" stroke-width="1.3" marker-end="url(#ext-ar)"/>
+        <line x1="634" y1="172" x2="664" y2="196" stroke="#8496a8" stroke-width="1.3" marker-end="url(#ext-ar)"/>
+      </svg>
+      <figcaption>图 16-1 外部菜单：配置 → 接口下发 → 侧边栏 → 三种打开方式（示意图，非界面截图）</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>菜单</th><th>地址</th><th>打开方式</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td>流程编排</td><td><code>http://网关IP:1880</code></td><td>内嵌 iframe</td><td>Node-RED 流程编排</td></tr>
+        <tr><td>组态大屏</td><td><code>http://网关IP:8091</code></td><td>内嵌 iframe</td><td>组态编辑与运行画面</td></tr>
+        <tr><td>帮助文档</td><td><code>http://网关IP:8092</code></td><td>内嵌 iframe</td><td>本帮助文档</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>组态大屏</b>：在组态编辑器里把点位绑定到图元，保存后即可在运行画面查看实时效果。</li>
+      <li><b>流程编排</b>：如现场部署了 Node-RED，可通过它做数据转发、协议转换与业务编排。</li>
+      <li>外部菜单的内嵌页面与监控终端同源策略无关，若页面显示空白，请直接访问对应端口确认服务是否已启动。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 十七、组态大屏使用说明 ================= -->
+  <section id="zutai">
+    <h3 class="sec">十七、组态大屏使用说明</h3>
+    <p>组态大屏（端口 <b>8091</b>）把网关采集到的点位以图形化方式展示在监控画面里。它由两部分组成：<b>首页</b>负责管理多个画面，<b>编辑器</b>负责画图、配数据源、绑变量、保存与发布。第一次使用建议按「新建画面 → 设置画布 → 放图元 → 配数据源 → 建变量 → 绑变量 → 保存 → 发布 → 预览」的顺序操作。</p>
+    <figure>
+      <img src="images/17-zutai-home.png" alt="组态大屏首页" loading="lazy" />
+      <figcaption>图 17-1 组态大屏首页：每个卡片是一个画面，可预览、设计、复制、导入导出或删除</figcaption>
+    </figure>
+
+    <h4 id="zutai-manage">17.1 页面管理（首页）</h4>
+    <ol class="steps">
+      <li>浏览器打开 <code>http://网关IP:8091</code>，或在监控终端左侧菜单点击「组态大屏」。</li>
+      <li><b>新建画面</b>：点击「新建组态」卡片，输入页面名称并确认，系统会自动进入编辑器。</li>
+      <li><b>设计</b>：点击卡片上的「设计」进入编辑器，修改已有画面。</li>
+      <li><b>预览</b>：点击「预览」在新窗口打开运行效果，可用来检查绑定是否正确。</li>
+      <li><b>编辑信息</b>：只修改页面名称；<b>复制</b>：克隆一份作为模板；<b>删除</b>：删除画面（不可恢复，建议先导出）。</li>
+      <li><b>导入 / 导出</b>：导出的 JSON 文件可备份或迁移到另一台网关，导入时点击顶部「导入」选择文件即可。</li>
+      <li>顶部搜索框按名称查找画面；筛选可切换「最近更新 / 名称排序」；右上角可切换亮色 / 暗色显示（只影响当前浏览器）。</li>
+    </ol>
+
+    <h4 id="zutai-editor">17.2 编辑器界面</h4>
+    <figure>
+      <img src="images/18-zutai-edit.png" alt="组态编辑器界面" loading="lazy" />
+      <figcaption>图 17-2 编辑器：顶部操作栏、左侧组件库、中间画布、右侧属性面板、画布浮动工具栏</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>区域</th><th>包含内容</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td>顶部操作栏</td><td>页面名称、亮色 / 暗色、预览、保存、发布</td><td>保存草稿、发布运行版本、查看效果</td></tr>
+        <tr><td>左侧功能导航</td><td>组件、图库、数据（数据源 / 变量）、图层、历史记录、我的</td><td>添加控件、找图片素材、配置数据源与变量、调整层级、找回历史版本</td></tr>
+        <tr><td>中间画布</td><td>所见即所得的编辑区</td><td>拖拽摆放图元，滚轮缩放，空格 / 拖拽平移</td></tr>
+        <tr><td>右侧属性面板</td><td>位置尺寸、旋转、透明度、填充描边、文字样式、数据绑定、事件</td><td>选中图元后在这里改样式、绑变量、配交互事件</td></tr>
+        <tr><td>画布浮动工具栏</td><td>清空画布、撤销、重做、组合 / 拆分、左右顶底对齐、水平 / 垂直居中、置顶 / 置底、上移 / 下移一层、删除、适应画布</td><td>选中图元后出现，用于排版</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>提示：</b>左侧「组件」面板顶部可搜索控件名称；「图库」提供内置图片素材；「我的」可上传自定义组件，需填写一级分类、二级分类、组件名称并上传预览图。</div>
+
+    <h4 id="zutai-canvas">17.3 画布设置</h4>
+    <p>在画布空白处点一下（或点击顶部画布设置入口），可设置整页样式：</p>
+    <table>
+      <thead><tr><th>设置项</th><th>选项 / 说明</th><th>推荐</th></tr></thead>
+      <tbody>
+        <tr><td>展示方式</td><td>铺满整个屏幕 / 展示工作区域 / 展示所有内容</td><td>大屏用「铺满整个屏幕」，电脑查看用「展示所有内容」</td></tr>
+        <tr><td>工作区宽度 / 高度</td><td>画布逻辑尺寸（像素）</td><td>1920 × 1080</td></tr>
+        <tr><td>全局背景</td><td>是否显示背景、背景颜色、背景图片、背景样式（铺满 / 平铺 / 居中）</td><td>深色底图或纯色背景</td></tr>
+        <tr><td>网格</td><td>显示网格、网格大小</td><td>排版时打开，交付前关闭</td></tr>
+      </tbody>
+    </table>
+
+    <h4 id="zutai-widget">17.4 添加图元与排版</h4>
+    <ol class="steps">
+      <li>左侧「组件」展开分类（文字、按钮、图片、图表、仪表盘、管道、阀门等），点击或拖拽到画布。</li>
+      <li>选中图元，在右侧属性面板修改位置（X / Y）、宽高、旋转角度、透明度、填充色、描边、文字字号与颜色。</li>
+      <li>需要对齐时按住 Shift 多选，再用浮动工具栏的左对齐 / 水平居中 / 顶对齐等按钮；多个图元可「组合」成一个整体移动。</li>
+      <li>层级重叠时用「置于顶层 / 底层 / 上移一层 / 下移一层」调整；也可在左侧「图层」里拖动排序。</li>
+      <li>画面超出可视区域时点「适应画布」，一键缩放到完整可见。</li>
+    </ol>
+
+    <h4 id="zutai-datasource">17.5 数据源配置</h4>
+    <p>数据源决定组态从哪里取数、往哪里写数。入口：左侧「数据」→「数据源」→「新增数据源」。当前版本支持 <b>MQTT</b>、<b>HTTP</b> 两类外部数据源，以及内置的<b>系统变量</b>。</p>
+    <table>
+      <thead><tr><th>数据源</th><th>关键配置</th><th>适用场景</th></tr></thead>
+      <tbody>
+        <tr><td>MQTT</td><td>服务器地址、用户名 / 密码、Client ID、订阅 Topic、数据格式、发布 Topic、写入模板</td><td>订阅网关上报的 <code>iot/gateway/{SN}/data</code>，写入命令走 <code>.../command/request</code></td></tr>
+        <tr><td>HTTP</td><td>基础地址、请求头、超时、接口路径与请求方法、轮询间隔、请求体、写入接口与写入模板</td><td>对接 REST 接口取数，或把值 POST 给第三方系统</td></tr>
+        <tr><td>系统变量</td><td>无需地址，直接使用网关内置变量</td><td>时间、页码、用户等与采集无关的展示内容</td></tr>
+      </tbody>
+    </table>
+    <p><b>MQTT 数据源常用字段：</b></p>
+    <ul>
+      <li><b>服务器地址</b>：浏览器用的是 WebSocket 协议，填 <code>ws://网关IP:19021/mqtt</code>；若经反向代理可用 <code>wss://</code>。</li>
+      <li><b>Client ID</b>：每个画面必须唯一，重复会导致两个页面互相踢线、数据时有时无。</li>
+      <li><b>订阅 Topic / 数据格式</b>：网关上报默认 <code>iot/gateway/{SN}/data</code>，格式选 JSON。</li>
+      <li><b>QoS、保留消息、清理会话、心跳、重连间隔、连接超时</b>：网络稳定时保持默认即可；弱网现场可加大心跳与重连间隔。</li>
+      <li><b>发布 Topic 与写入模板</b>：写入时按模板拼报文，模板可用占位符 <code>{{uuid}}</code>（每次写入生成唯一命令号）、<code>{{address}}</code>（写变量地址）、<code>{{currentValue}}</code>（要写入的值）。网关默认模板：
+        <pre><code>{"commandId":"{{uuid}}","commandIdentifier":"writeData","payload":{"tags":[{"tagCode":"{{address}}","value":{{currentValue}}}]}}</code></pre>
+      </li>
+    </ul>
+    <div class="note"><b>提示：</b>一份数据源可以被本画面所有变量共用；多个画面连接同一个 MQTT Broker 时，请保证 Client ID 各不相同。</div>
+
+    <h4 id="zutai-variable">17.6 变量管理</h4>
+    <p>变量是图元与数据源之间的桥梁：先把数据源里的字段定义成变量，再把变量绑到图元。入口：左侧「数据」→「变量」→「新增变量」。</p>
+    <table>
+      <thead><tr><th>字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>变量名称</td><td>界面展示名，建议与点位名称一致，便于查找</td></tr>
+        <tr><td>标识符</td><td>变量唯一 ID，系统自动生成，绑定时按它引用；改名不影响已绑定的图元</td></tr>
+        <tr><td>变量类型</td><td><b>读变量</b>用于展示；<b>写变量</b>用于下发；系统变量还可以选<b>读写变量</b>（同一个变量既能读又能写，无数据地址）</td></tr>
+        <tr><td>数据源</td><td>选择 <a href="#zutai-datasource">17.5</a> 中创建的数据源</td></tr>
+        <tr><td>数据地址</td><td>读变量填 JSONPath，如 <code>$.tags[?(@.tagCode==tag-7042)].value</code>；写变量填标识（网关写入模板里的 <code>{{address}}</code>，通常就是点位编码 <code>tag-7042</code>）</td></tr>
+        <tr><td>数据类型</td><td>number / string / boolean / enum，决定写入时的取值方式与图元显示格式</td></tr>
+        <tr><td>单位 / 默认值 / 枚举选项</td><td>单位用于展示；默认值在取不到数时显示；enum 需维护选项列表</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>建议：</b>需要「显示 + 控制」的开关类点位，按「读变量（tag-xxxx）+ 写变量（tag-xxxx_w）」成对创建，读变量负责回显状态，写变量负责下发命令。</div>
+
+    <h4 id="zutai-bind">17.7 绑定数据（关键步骤）</h4>
+    <p>大屏只负责展示，数据仍由「驱动配置 + 采集点位」提供。绑定前请先确认点位在监控终端「采集点位」里已有实时值，并且已在 <a href="#zutai-datasource">17.5</a> / <a href="#zutai-variable">17.6</a> 建好数据源与变量。</p>
+    <ol class="steps">
+      <li>选中要显示数据的图元（如文本、输入框、开关、仪表盘）。</li>
+      <li>在右侧属性面板切到 <b>「数据」</b>，绑定类型选 <b>测点</b>。</li>
+      <li>点「选择变量」，在变量列表中选择目标变量，列表会显示变量名与数据类型，方便区分同名项。</li>
+      <li>选择 <b>目标属性</b>：文本内容 <code>text</code>、输入框值 <code>inputValue</code>、开关状态 <code>switchValue</code> 等，可选项由图元能力决定。</li>
+      <li>开关类图元还需选择 <b>写变量</b>，切换时才会把命令下发到网关。</li>
+      <li>需要换算时填写 <b>计算函数 / 转换器</b>（如 ×0.1、保留 2 位小数）；<b>静态</b> 用于固定文字，<b>表达式</b> 可用多个变量做四则运算。</li>
+      <li>点「保存」后「预览」，确认数值随现场变化。</li>
+    </ol>
+    <table>
+      <thead><tr><th>绑定类型</th><th>适用场景</th><th>示例</th></tr></thead>
+      <tbody>
+        <tr><td>测点</td><td>直接显示某个采集点位 / 变量</td><td>温度点位 → 文本图元；按钮当前值 → 写入</td></tr>
+        <tr><td>表达式</td><td>多个变量计算后显示</td><td>（进水温度 − 出水温度）× 流量</td></tr>
+        <tr><td>静态</td><td>固定标题、单位、说明文字</td><td>“1# 泵站”</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>注意：</b>变量改名不影响已绑定的关系（绑定的是标识符）；但变量被删除后，图元会显示为空或 0，需要重新绑定。大于 2^53 的 64 位整数（如 19 位累计量）在浏览器里会丢失末尾精度，这是 JavaScript 数字类型的限制，展示类场景建议在变量层按字符串处理。</div>
+
+    <h4 id="zutai-event">17.8 事件与数据写入</h4>
+    <p>事件让画面具备交互能力：点击按钮写值、切页、显隐组件、弹提示等。入口：选中图元 → 右侧属性面板「事件」→「添加事件」。</p>
+    <table>
+      <thead><tr><th>配置项</th><th>可选值</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>事件类型</td><td>页面加载、鼠标单击、鼠标移入 / 移出、鼠标按下 / 松开、数据联动，以及组件特有事件</td><td>触发时机；按钮下发一般选「鼠标单击」</td></tr>
+        <tr><td>触发条件</td><td>无条件、等于、数值范围、阈值比较、自定义表达式</td><td>可只在满足条件时执行动作</td></tr>
+        <tr><td>动作</td><td>显示组件、隐藏组件、动画控制、页面跳转、数据写入、组件属性、弹框提示</td><td>一个事件可配置一个动作</td></tr>
+      </tbody>
+    </table>
+    <p><b>数据写入动作的配置（按钮下发值的标准做法）：</b></p>
+    <ol class="steps">
+      <li>事件类型选 <b>鼠标单击</b>，动作选 <b>数据写入</b>。</li>
+      <li>选择 <b>写入变量</b>（<a href="#zutai-variable">17.6</a> 里创建的写变量，如 <code>tag-7042_w</code>）。</li>
+      <li>选择 <b>取值来源</b>：<b>固定值</b>（直接填写入值）、<b>组件当前值</b>（取输入框等图元的当前值）、<b>变量当前值</b>（取另一个变量的值）。</li>
+      <li>取值来源选「组件当前值」时，再指定 <b>取值组件</b>（例如按钮左侧的输入框）。这样用户改输入框不会触发写入，只有点按钮才下发一次。</li>
+      <li>保存并发布后，在预览页操作验证：点一次按钮应只产生一帧写入命令。</li>
+    </ol>
+    <div class="warn"><b>注意：</b>不要用「值变化」类事件直接驱动写入，输入过程中会产生大量报文；输入框只做只读绑定，写入统一由按钮的单击事件触发。</div>
+
+    <h4 id="zutai-save">17.9 保存、发布与运行</h4>
+    <figure>
+      <img src="images/19-zutai-preview.png" alt="组态大屏运行效果" loading="lazy" />
+      <figcaption>图 17-3 运行画面：绑定变量后实时刷新，可在浏览器全屏展示</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><b>保存</b>：把当前编辑内容存为草稿，只影响编辑器，不影响正在运行的画面。</li>
+      <li><b>发布</b>：把当前画面发布为运行版本。左侧「历史记录」可查看历次发布记录，并切换到旧版本或取消发布。</li>
+      <li><b>预览</b>：点击顶部「预览」，或直接访问 <code>http://网关IP:8091/preview?id=页面ID</code> 查看运行效果。</li>
+      <li><b>现场展示</b>：在监控终端点击「组态大屏」即为运行视图；使用大屏浏览器按 <code>F11</code> 全屏。</li>
+    </ol>
+    <div class="warn"><b>最容易踩的坑：</b>只点「保存」不点「发布」，运行画面不会更新；排查“改了没生效”时先看这里，再看浏览器缓存（Ctrl+F5 强制刷新）。</div>
+
+    <h4 id="zutai-shortcut">17.10 快捷键与常见问题</h4>
+    <table>
+      <thead><tr><th>操作</th><th>快捷键</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>撤销 / 重做</td><td><code>Ctrl+Z</code> / <code>Ctrl+Y</code></td><td>编辑操作可逐步回退</td></tr>
+        <tr><td>复制 / 粘贴</td><td><code>Ctrl+C</code> / <code>Ctrl+V</code></td><td>复制选中图元</td></tr>
+        <tr><td>删除</td><td><code>Delete</code></td><td>删除选中图元</td></tr>
+        <tr><td>微调位置</td><td>方向键</td><td>按住 Shift 可加速移动</td></tr>
+        <tr><td>多选</td><td><code>Shift</code> + 点击</td><td>用于对齐或组合</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>画面空白 / 打不开</b>：确认 8091 服务已启动，浏览器直接访问 <code>http://网关IP:8091</code> 是否正常。</li>
+      <li><b>数值不刷新</b>：先到监控终端「采集点位」确认该点位质量正常，再看图元绑定的点位是否选错。</li>
+      <li><b>预览看不到刚改的内容</b>：是否只保存未发布；发布后按 Ctrl+F5 强制刷新。</li>
+      <li><b>图元显示为空或 0</b>：绑定的点位可能已被删除或改名，重新选择一次点位即可。</li>
+    </ul>
+  </section>
+  <!-- ================= 十八、性能指标 ================= -->
+  <section id="perf">
+    <h3 class="sec">十八、性能指标</h3>
+    <p>本章给的是<strong>判断口径</strong>：指标在哪看、看到多少算正常、变慢时按什么顺序查。再附一台开发机上的实测读数做样例。具体数值会随点位规模、驱动数量、采集周期与硬件配置变化，请以自己设备上的读数为准。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1040 380" role="img" aria-label="两级性能指标与瓶颈定位示意图">
+        <defs>
+          <marker id="pf-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8496a8"/></marker>
+        </defs>
+
+        <rect x="24" y="40" width="240" height="120" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="144" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2d3d">宿主机指标</text>
+        <text x="144" y="90" text-anchor="middle" font-size="11.5" fill="#4e6172">整台设备的 CPU / 内存</text>
+        <text x="144" y="112" text-anchor="middle" font-size="11.5" fill="#4e6172">网络 IO 百分比 · 磁盘 IO 百分比</text>
+        <text x="144" y="138" text-anchor="middle" font-size="11" fill="#8496a8">含网关程序以外的其他进程</text>
+
+        <rect x="24" y="184" width="240" height="120" rx="10" fill="#fff" stroke="#d9e3ee"/>
+        <text x="144" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2d3d">网关程序指标</text>
+        <text x="144" y="234" text-anchor="middle" font-size="11.5" fill="#4e6172">程序 CPU % · 内存 MB</text>
+        <text x="144" y="256" text-anchor="middle" font-size="11.5" fill="#4e6172">磁盘 MB/秒 · 网络 Mbps</text>
+        <text x="144" y="282" text-anchor="middle" font-size="11" fill="#8496a8">只看 XYSJ_Task_Center 这一个进程</text>
+
+        <rect x="330" y="40" width="258" height="88" rx="9" fill="#fff1f0" stroke="#f5c2bb"/>
+        <text x="348" y="66" font-size="12" font-weight="700" fill="#a8071a">程序指标偏高</text>
+        <text x="348" y="88" font-size="11" fill="#a8071a">点位 / 驱动太多、采集周期太短、</text>
+        <text x="348" y="108" font-size="11" fill="#a8071a">落盘或推理任务堆积</text>
+
+        <rect x="330" y="146" width="258" height="88" rx="9" fill="#fff7e8" stroke="#f5d8a4"/>
+        <text x="348" y="172" font-size="12" font-weight="700" fill="#a8620b">程序低、宿主高</text>
+        <text x="348" y="194" font-size="11" fill="#a8620b">机器上还有别的程序在占资源</text>
+        <text x="348" y="214" font-size="11" fill="#a8620b">（大屏浏览器、录屏、杀毒扫描）</text>
+
+        <rect x="330" y="248" width="258" height="104" rx="9" fill="#f5f7fb" stroke="#d9e3ee"/>
+        <text x="348" y="276" font-size="12" font-weight="700" fill="#4e6172">两者都不高但数据不动</text>
+        <text x="348" y="300" font-size="11" fill="#4e6172">不是性能问题：先查驱动状态、</text>
+        <text x="348" y="322" font-size="11" fill="#4e6172">点位质量、地址与从站配置</text>
+        <text x="348" y="344" font-size="11" fill="#8496a8">指标正常 ≠ 采集正常</text>
+
+        <rect x="638" y="40" width="378" height="312" rx="10" fill="#f8fbff" stroke="#d9e3ee" stroke-dasharray="5 4"/>
+        <text x="656" y="66" font-size="12.5" font-weight="700" fill="#4e6172">排查顺序（从便宜到贵）</text>
+        <text x="656" y="96" font-size="12" fill="#1f2d3d">① 网关信息 → 基础信息：看两级指标</text>
+        <text x="656" y="124" font-size="12" fill="#1f2d3d">② 驱动配置：卡片状态是否「正常」</text>
+        <text x="656" y="152" font-size="12" fill="#1f2d3d">③ 采集点位：当前值与质量是否刷新</text>
+        <text x="656" y="180" font-size="12" fill="#1f2d3d">④ 网关日志：按事件类型看报错</text>
+        <text x="656" y="208" font-size="12" fill="#1f2d3d">⑤ 组件管理：组件是否运行、日志级别</text>
+        <text x="656" y="248" font-size="11" fill="#8496a8">单位说明：内存 MB 为进程工作集；磁盘 MB/秒、网络</text>
+        <text x="656" y="268" font-size="11" fill="#8496a8">Mbps 为进程级瞬时吞吐；宿主机百分比为整机占用率。</text>
+        <text x="656" y="300" font-size="11" fill="#0b6bcb">长期高于 80% 说明设备跟不上，需要调整部署或降采样，</text>
+        <text x="656" y="320" font-size="11" fill="#0b6bcb">而不是只看单次峰值。</text>
+
+        <line x1="266" y1="100" x2="324" y2="84" stroke="#8496a8" stroke-width="1.4" marker-end="url(#pf-ar)"/>
+        <line x1="266" y1="244" x2="324" y2="190" stroke="#8496a8" stroke-width="1.4" marker-end="url(#pf-ar)"/>
+      </svg>
+      <figcaption>图 18-1 两级指标怎么读：先分清是「整台设备忙」还是「网关程序忙」，再按顺序排查（示意图，非界面截图）</figcaption>
+    </figure>
+
+    <h4 id="perf-metrics">18.1 指标在哪看</h4>
+    <table>
+      <thead><tr><th>指标</th><th>位置</th><th>怎么读</th></tr></thead>
+      <tbody>
+        <tr><td>宿主机 CPU / 内存 / 网络 IO / 磁盘 IO</td><td><a href="#gateway">网关信息 → 基础信息 → 宿主机资源</a></td><td>整机占用；长期高于 80% 说明这台设备跟不上</td></tr>
+        <tr><td>程序 CPU / 内存 / 磁盘 / 网络</td><td>基础信息 → 网关程序资源</td><td>只看网关进程自身，排查时先看这一组</td></tr>
+        <tr><td>运行时间 / 进程 ID / 句柄数 / 线程数 / 程序包大小</td><td>基础信息 → 网关程序资源下方的明细表</td><td>句柄或线程持续上涨要怀疑泄漏，可截图给技术支持</td></tr>
+        <tr><td>驱动状态</td><td><a href="#drivers">驱动配置</a>卡片</td><td>只有「正常」才在采集；「未连接 / 异常」先查参数</td></tr>
+        <tr><td>点位当前值与质量</td><td><a href="#tags">采集点位</a>列表</td><td>当前值不动、质量 Bad，先当链路问题查</td></tr>
+        <tr><td>首屏时间</td><td>浏览器开发者工具 → Network</td><td>8090 / 8091 首屏 1~3 秒属正常，明显变慢多半是点位或图片太多</td></tr>
+      </tbody>
+    </table>
+
+    <h4 id="perf-resource">18.2 一台开发机的实测样例</h4>
+    <p>2026-12-27 在 gateway_dev 实例上读「网关信息 → 基础信息」，配置为 <b>3 个驱动、2 个采集点位、1 秒采集周期</b>，机器为 Windows 10 / 16 核 / 16 GB：</p>
+    <table>
+      <thead><tr><th>指标</th><th>读数</th></tr></thead>
+      <tbody>
+        <tr><td>宿主机 CPU 使用率</td><td>17.0 %</td></tr>
+        <tr><td>宿主机内存使用率</td><td>65.3 %（已用 10.4 GB / 15.9 GB）</td></tr>
+        <tr><td>宿主机网络 IO / 磁盘 IO</td><td>4.1 % / 1.0 %</td></tr>
+        <tr><td>网关程序 CPU</td><td>0.3 %</td></tr>
+        <tr><td>网关程序内存</td><td>128.4 MB</td></tr>
+        <tr><td>网关程序磁盘 / 网络</td><td>0.00 MB/秒 / 3.93 Mbps</td></tr>
+        <tr><td>进程句柄数 / 线程数</td><td>995 / 66</td></tr>
+        <tr><td>程序包大小</td><td>776.5 MB</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>读法：</b>点位少的时候，网关程序自己通常只占 1 % 上下的 CPU、100~200 MB 内存；这时宿主机百分比更多反映机器上<strong>其他程序</strong>。等规模上来，再对照 18.3 的判断口径。</div>
+
+    <h4 id="perf-selfcheck">18.3 规模放大后怎么估</h4>
+    <table>
+      <thead><tr><th>点位规模</th><th>会先变紧的资源</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>100 点以内</td><td>基本无压力</td><td>普通工控机即可，采集周期 1 秒没问题</td></tr>
+        <tr><td>500 ~ 1 000 点</td><td>程序 CPU、网络与磁盘 IO</td><td>采集周期放到 1~2 秒；历史存储按需开启</td></tr>
+        <tr><td>1 000 ~ 5 000 点</td><td>程序内存、历史库写入</td><td>采集周期 2~5 秒；点位按驱动分组，避免超长批读</td></tr>
+        <tr><td>5 000 点以上</td><td>单进程内存与磁盘</td><td>按专业分网关部署；重新评估落盘与推理是否同机</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>程序 CPU 长期偏高</b>（4 核以上工控机超过 30 %）：先把采集周期从 1 秒放大，再减少单次批读的点位数量。</li>
+      <li><b>程序内存持续上涨不回落</b>：查是否有图片落盘 / 历史数据堆积，或组件反复重载。</li>
+      <li><b>磁盘 IO 长期偏高</b>：多为历史库写入或图像落盘，考虑降低落盘频率、缩短保留天数或换独立磁盘。</li>
+    </ul>
+    <p>以上是按经验给出的判断口径，不是承诺值。真正上线前，按现场实际点位规模压测一遍最稳妥。</p>
+  </section>
+
+  <!-- ================= 十九、常见问题 ================= -->
+  <section id="faq">
+    <h3 class="sec">十九、常见问题</h3>
+
+    <h4 id="faq-open">19.1 打不开监控终端页面</h4>
+    <ul>
+      <li>确认网关程序已启动（任务管理器可见 <code>XYSJ_Task_Center.exe</code>）。</li>
+      <li>确认访问地址为 <code>http://网关IP:8090</code>，本机可用 <code>http://127.0.0.1:8090</code>。</li>
+      <li>确认电脑与网关在同一网段，且防火墙放行 8090 / 8091 / 8092。</li>
+    </ul>
+
+    <h4 id="faq-offline">19.2 驱动添加后状态一直“离线”</h4>
+    <ol class="steps">
+      <li>检查 IP、端口、从站地址是否与现场设备一致。</li>
+      <li>用 <code>ping</code> 或设备调试软件确认网络可达、端口开放。</li>
+      <li>串口类驱动检查串口号、波特率、数据位、停止位、校验位是否与设备一致。</li>
+      <li>查看组件日志中的错误信息（组件管理 → 查看日志）。</li>
+    </ol>
+
+    <h4 id="faq-value">19.3 点位有值但数值不对</h4>
+    <ul>
+      <li>数据类型与设备寄存器类型不一致（如设备是 32 位浮点，却配成了 16 位整数）。</li>
+      <li>字节序（大小端）配置与设备不一致，浮点数会显示为极大或极小的异常值。</li>
+      <li>地址偏移少填或多填 1：部分设备寄存器从 0 开始，部分从 1 开始。</li>
+      <li>需要量程换算时，检查「原始值范围 / 工程值范围」是否按设备量程填写，“保留小数位”只影响显示，不影响数值。</li>
+    </ul>
+
+    <h4 id="faq-write">19.4 点位无法写入</h4>
+    <ul>
+      <li>确认点位的「读写类型」是“只写”或“读写”，只读点位不能下发。</li>
+      <li>确认设备侧寄存器允许写入（部分寄存器为只读）。</li>
+      <li>写入值超出数据类型范围时会被拒绝，请检查数值范围。</li>
+    </ul>
+
+    <h4 id="faq-menu">19.5 菜单中看不到“数据统计”</h4>
+    <p>“数据统计”依赖历史存储组件，该组件未启用时菜单自动隐藏。请在组件管理中启用历史数据持久化组件后刷新页面。</p>
+
+    <h4 id="faq-blank">19.6 页面空白（外部菜单 / 帮助文档）</h4>
+    <p>「组态大屏」「帮助文档」「流程编排」都是以 iframe 内嵌在监控终端里的，白屏只说明一件事：<b>被嵌的那个地址没打开</b>。按下面顺序查，前两步能解决九成问题。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 1040 450" role="img" aria-label="页面空白排查顺序示意图">
+        <defs>
+          <marker id="fq-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8496a8"/></marker>
+        </defs>
+
+        <rect x="24" y="20" width="524" height="64" rx="9" fill="#fff" stroke="#d9e3ee"/>
+        <text x="44" y="46" font-size="12" font-weight="700" fill="#1f2d3d">① 网关程序在跑吗</text>
+        <text x="44" y="68" font-size="11.5" fill="#4e6172">任务管理器里能看到 XYSJ_Task_Center.exe，且不是刚启动未就绪</text>
+        <rect x="580" y="20" width="436" height="64" rx="9" fill="#fff1f0" stroke="#f5c2bb"/>
+        <text x="598" y="46" font-size="11.5" font-weight="700" fill="#a8071a">不在：先启动程序</text>
+        <text x="598" y="68" font-size="11" fill="#a8071a">起不来就看运行目录 logs 下当天的日志，末尾几行通常是原因</text>
+
+        <rect x="24" y="104" width="524" height="64" rx="9" fill="#fff" stroke="#d9e3ee"/>
+        <text x="44" y="130" font-size="12" font-weight="700" fill="#1f2d3d">② 端口能直接打开吗（最快的判定）</text>
+        <text x="44" y="152" font-size="11.5" fill="#4e6172">浏览器分别访问 127.0.0.1:8090 / 8091 / 8092，看哪个白</text>
+        <rect x="580" y="104" width="436" height="64" rx="9" fill="#fff7e8" stroke="#f5d8a4"/>
+        <text x="598" y="130" font-size="11.5" font-weight="700" fill="#a8620b">打不开：对应组件没运行</text>
+        <text x="598" y="152" font-size="11" fill="#a8620b">去组件管理看状态并启用；端口被占用或防火墙拦截也会这样</text>
+
+        <rect x="24" y="188" width="524" height="64" rx="9" fill="#fff" stroke="#d9e3ee"/>
+        <text x="44" y="214" font-size="12" font-weight="700" fill="#1f2d3d">③ 是不是从别的电脑访问</text>
+        <text x="44" y="236" font-size="11.5" fill="#4e6172">看地址栏写的是网关 IP，还是 127.0.0.1 / localhost</text>
+        <rect x="580" y="188" width="436" height="64" rx="9" fill="#fff7e8" stroke="#f5d8a4"/>
+        <text x="598" y="214" font-size="11.5" font-weight="700" fill="#a8620b">写了 127.0.0.1：改成网关 IP</text>
+        <text x="598" y="236" font-size="11" fill="#a8620b">iframe 里的 127.0.0.1 指向访问者自己的电脑，必然是白屏</text>
+
+        <rect x="24" y="272" width="524" height="64" rx="9" fill="#fff" stroke="#d9e3ee"/>
+        <text x="44" y="298" font-size="12" font-weight="700" fill="#1f2d3d">④ 相关组件是否运行</text>
+        <text x="44" y="320" font-size="11.5" fill="#4e6172">组件管理里看 helpdoc-default / zutai-default / media-gateway-default</text>
+        <rect x="580" y="272" width="436" height="64" rx="9" fill="#fff1f0" stroke="#f5c2bb"/>
+        <text x="598" y="298" font-size="11.5" font-weight="700" fill="#a8071a">已停用：菜单会自动消失</text>
+        <text x="598" y="320" font-size="11" fill="#a8071a">启用组件后刷新页面；卸载了要按 15.3 重新安装 DLL</text>
+
+        <rect x="24" y="356" width="524" height="64" rx="9" fill="#fff" stroke="#d9e3ee"/>
+        <text x="44" y="382" font-size="12" font-weight="700" fill="#1f2d3d">⑤ 还是白：清缓存再试</text>
+        <text x="44" y="404" font-size="11.5" fill="#4e6172">Ctrl + F5 强刷，或换一个浏览器 / 无痕窗口</text>
+        <rect x="580" y="356" width="436" height="64" rx="9" fill="#f5f7fb" stroke="#d9e3ee"/>
+        <text x="598" y="382" font-size="11.5" font-weight="700" fill="#4e6172">仍白：抓证据给技术支持</text>
+        <text x="598" y="404" font-size="11" fill="#4e6172">当天组件日志 + 浏览器 F12 的 Network 面板截图</text>
+
+        <line x1="548" y1="52" x2="576" y2="52" stroke="#8496a8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#fq-ar)"/>
+        <line x1="548" y1="136" x2="576" y2="136" stroke="#8496a8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#fq-ar)"/>
+        <line x1="548" y1="220" x2="576" y2="220" stroke="#8496a8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#fq-ar)"/>
+        <line x1="548" y1="304" x2="576" y2="304" stroke="#8496a8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#fq-ar)"/>
+        <line x1="548" y1="388" x2="576" y2="388" stroke="#8496a8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#fq-ar)"/>
+      </svg>
+      <figcaption>图 19-1 白屏排查顺序：先证明服务活着，再确认地址指向的是网关本身（示意图，非界面截图）</figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li><b>先证明服务活着</b>：分别直接打开 <code>http://127.0.0.1:8091</code>、<code>http://127.0.0.1:8092</code>、<code>http://127.0.0.1:1880</code>。哪个打不开，问题就在那个服务上，与监控终端无关。</li>
+      <li><b>再确认地址</b>：在网关本机用 <code>127.0.0.1</code> 没问题；从其他电脑访问时必须写 <b>网关 IP</b>（如 <code>http://192.168.1.20:8090</code>），否则菜单里的 <code>127.0.0.1</code> 会指向你自己的电脑。</li>
+      <li><b>看组件状态</b>：组件管理里 <code>helpdoc-default</code>、<code>zutai-default</code> 是否运行中；停用时菜单本身就消失了，卸载后页面直接 404。</li>
+      <li><b>清缓存</b>：<code>Ctrl + F5</code>；浏览器换了代理或装了拦截插件时，也建议用无痕窗口试一次。</li>
+      <li><b>留证据</b>：仍未恢复，把当天日志与 F12 → Network 里失败的请求截图给技术支持，比描述「白屏」快得多。</li>
+    </ol>
+    <div class="note"><b>帮助文档专项：</b>帮助文档是独立组件，常见原因是「帮助文档组件没起来」或「访问者用的是 127.0.0.1」。它的端口是 8092，配置项是 <code>{"HelpDocPort": 8092}</code>，改端口后需要重启该组件。</div>
+
+    <h4 id="faq-effect">19.7 修改配置后没有生效</h4>
+    <ul>
+      <li>驱动与点位的修改通常在保存后立即生效；端口类配置需要重启对应组件或整个网关程序。</li>
+      <li>页面数据未刷新时可手动刷新浏览器（<code>Ctrl + F5</code>）。</li>
+    </ul>
+
+    <h4 id="faq-quick">19.8 常见任务速查</h4>
+    <table>
+      <thead><tr><th>我要做什么</th><th>去哪里操作</th></tr></thead>
+      <tbody>
+        <tr><td>修改网关 IP 地址</td><td><a href="#network">四、网络配置 → 有线网络</a></td></tr>
+        <tr><td>让网关连上 WiFi / 4G</td><td><a href="#network">四、网络配置 → WiFi / 4G</a></td></tr>
+        <tr><td>把数据上报到上级平台</td><td><a href="#platform">五、平台配置</a> → 测试连接 → 保存</td></tr>
+        <tr><td>接入一台 Modbus TCP 设备</td><td><a href="#driver-add">6.1 新增驱动</a> → <a href="#tag-add">7.1 新增点位</a></td></tr>
+        <tr><td>新增一个采集点位</td><td><a href="#tag-add">7.1 新增点位步骤</a></td></tr>
+        <tr><td>批量导入点位</td><td><a href="#tag-import">7.4 批量导入与导出</a></td></tr>
+        <tr><td>给设备写一个值</td><td><a href="#tag-write">7.5 写入与曲线</a></td></tr>
+        <tr><td>查历史数据 / 导出报表</td><td><a href="#statistics">八、数据统计</a></td></tr>
+        <tr><td>查报警记录、确认报警是否恢复</td><td><a href="#alarms">九、报警记录</a></td></tr>
+        <tr><td>接入相机、把画面抽成帧图</td><td><a href="#ai-capture">十一、图像采集（数据采集）</a></td></tr>
+        <tr><td>配置 AI 模型做视觉识别</td><td><a href="#ai">十二、AI 推理（AI 模型）</a></td></tr>
+        <tr><td>做缺件 / 外观的规则判定</td><td><a href="#vision">十三、视觉检测（传统视觉）</a></td></tr>
+        <tr><td>查看组件是否运行、改日志级别</td><td><a href="#components">十五、组件管理</a></td></tr>
+        <tr><td>做一个监控大屏</td><td><a href="#zutai">十七、组态大屏使用说明</a></td></tr>
+        <tr><td>菜单点进去是白屏</td><td><a href="#faq-blank">19.6 页面空白（外部菜单 / 帮助文档）</a></td></tr>
+        <tr><td>大屏连不上数据 / 点位显示为空</td><td><a href="#zutai-datasource">17.5 数据源配置</a> → <a href="#zutai-variable">17.6 变量管理</a></td></tr>
+        <tr><td>大屏上按钮点一下给设备写值</td><td><a href="#zutai-event">17.8 事件与数据写入</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="footer">
+    网关用户帮助文档 V1.0.0 · 适用于监控终端 8090 / 组态大屏 8091 / 帮助文档 8092<br />
+    文档内容随版本更新，如与现场界面不一致，请以实际界面为准。
+  </div>
+</div>
+</main>
+
+<script>
+(function () {
+  // 目录滚动高亮 + 点击精确定位
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+  var OFFSET = 24;
+
+  function setActive(id) {
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  }
+
+  function offsetTop(el) {
+    return el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - OFFSET;
+  }
+
+  function scrollToId(id, smooth) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    window.scrollTo({ top: offsetTop(target), behavior: smooth ? 'smooth' : 'auto' });
+    setActive(id);
+  }
+
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = (a.getAttribute('href') || '').replace('#', '');
+      if (!id || !document.getElementById(id)) return;
+      e.preventDefault();
+      scrollToId(id, true);
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+    });
+  });
+
+  function onScroll() {
+    var current = sections[0];
+    sections.forEach(function (sec) {
+      if (sec.getBoundingClientRect().top - OFFSET <= 1) current = sec;
+    });
+    if (current) setActive(current.id);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (location.hash.length > 1) scrollToId(location.hash.slice(1), false);
+
+  // 驱动参数筛选
+  var filter = document.getElementById('driverFilter');
+  if (filter) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#driver-params details.driver'));
+    filter.addEventListener('input', function () {
+      var keyword = this.value.trim().toLowerCase();
+      cards.forEach(function (card) {
+        var text = (card.getAttribute('data-driver') || '') + ' ' + card.textContent;
+        var hit = !keyword || text.toLowerCase().indexOf(keyword) !== -1;
+        card.style.display = hit ? '' : 'none';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

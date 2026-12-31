@@ -1,0 +1,27 @@
+# 演示包与构建产物不入库（单文件超过 GitHub 100MB 限制，走 Release）
+dist/
+*.zip
+*.tar.gz
+*.7z
+
+# 运行时产物
+logs/
+data/
+uploads/
+media/
+ai-cap-test/
+zutai-upload/
+Vision_Inspect/
+AI_Inference/
+*.db
+*.db-shm
+*.db-wal
+license.json
+*.log
+
+# 调试符号
+*.pdb
+
+# 系统文件
+.DS_Store
+Thumbs.db

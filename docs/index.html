@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信优物联 · 工业物联网边缘网关 — 文档中心</title>
+<style>
+  :root{
+    --ink:#12233b; --ink-2:#3d5273; --muted:#6b7d96;
+    --line:#e2e9f3; --bg:#f5f8fd; --card:#ffffff;
+    --brand:#1257c4; --brand-2:#0d3f92; --accent:#00a3a3;
+    --shadow:0 2px 10px rgba(18,35,59,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.7 "Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* hero */
+  header{background:linear-gradient(135deg,#ffffff 0%,#eef4fd 60%,#e6f1fb 100%);
+         border-bottom:1px solid var(--line)}
+  .hero{display:flex;gap:40px;align-items:center;padding:52px 0 44px}
+  .hero .txt{flex:1 1 auto}
+  .logo{height:52px;margin-bottom:18px}
+  h1{margin:0 0 12px;font-size:34px;line-height:1.35;letter-spacing:.5px}
+  h1 small{display:block;font-size:16px;font-weight:400;color:var(--muted);margin-top:10px;letter-spacing:0}
+  .kpis{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;box-shadow:var(--shadow)}
+  .kpi b{display:block;font-size:20px;color:var(--brand-2);line-height:1.3}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .btnrow{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 22px;border-radius:8px;font-size:15px;font-weight:600;
+       border:1px solid transparent;transition:.15s}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand-2);text-decoration:none}
+  .btn.ghost{background:#fff;color:var(--brand);border-color:#c8d9f2}
+  .btn.ghost:hover{border-color:var(--brand);text-decoration:none}
+
+  /* sections */
+  section{padding:46px 0}
+  h2{font-size:22px;margin:0 0 6px;padding-left:12px;border-left:4px solid var(--brand)}
+  .sub{color:var(--muted);margin:0 0 22px;padding-left:14px;font-size:14px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 22px 20px;
+        box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0 0 14px;color:var(--ink-2);font-size:14px;flex:1 1 auto}
+  .tag{display:inline-block;font-size:12px;color:var(--accent);background:#e6f7f7;
+       border-radius:4px;padding:2px 8px;margin-bottom:10px}
+
+  ul.plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
+  ul.plist li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;
+              display:flex;justify-content:space-between;gap:12px;font-size:14px;box-shadow:var(--shadow)}
+  ul.plist li .n{color:var(--muted);font-size:12px;white-space:nowrap}
+  ul.plist li a{font-weight:600}
+
+  .note{background:#fff;border:1px solid var(--line);border-left:4px solid #d9a406;border-radius:8px;
+        padding:16px 20px;font-size:13.5px;color:var(--ink-2);margin-top:22px}
+  .note b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  @media(max-width:640px){
+    .hero{padding:34px 0 30px}
+    h1{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div class="txt">
+      <img class="logo" src="promo/logo.png" alt="信优物联"
+           onerror="this.style.display='none'">
+      <h1>信优物联 · 工业物联网边缘网关
+        <small>采集、点位、报警、历史、组态、视频、视觉、流程编排 —— 一台网关跑完</small>
+      </h1>
+      <div class="kpis">
+        <div class="kpi"><b>46</b><span>种协议驱动</span></div>
+        <div class="kpi"><b>2D + 3D</b><span>同一画布组态</span></div>
+        <div class="kpi"><b>15</b><span>个功能组件可热插拔</span></div>
+        <div class="kpi"><b>Windows / Linux</b><span>双版本同架构</span></div>
+      </div>
+      <div class="btnrow">
+        <a class="btn primary" href="help/index.html">打开用户手册</a>
+        <a class="btn ghost" href="#demo">下载演示包</a>
+        <a class="btn ghost" href="promo/信优物联-模块合集.pdf">产品一页纸合集</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>文档</h2>
+    <p class="sub">两份文档与网关内「帮助文档」菜单同源，离线可用。</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">用户手册</span>
+        <h3>怎么用这台网关</h3>
+        <p>从网络配置、平台对接、驱动与点位，到数据统计、报警、组态、媒体与视觉检测的完整操作路径。适合现场实施与集成商。</p>
+        <a class="btn primary" href="help/index.html">阅读 →</a>
+      </div>
+      <div class="card">
+        <span class="tag">开发文档</span>
+        <h3>怎么在这台网关上做二次开发</h3>
+        <p>组件生命周期、事件总线、驱动接口、组态组件与外部集成方式。适合做协议扩展、行业组件和平台侧对接的开发者。</p>
+        <a class="btn primary" href="help/developer.html">阅读 →</a>
+      </div>
+      <div class="card">
+        <span class="tag">宣传资料</span>
+        <h3>九个模块一页纸</h3>
+        <p>总览 + 八个模块，按管理终端菜单一一对应，A4 横向，可直接打印或转发给客户。</p>
+        <a class="btn primary" href="promo/信优物联-模块合集.pdf">下载合集 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>模块一页纸</h2>
+    <p class="sub">单页 PDF，按菜单顺序编号，与文档口径一致。</p>
+    <ul class="plist">
+      <li><a href="promo/00-总览-菜单与模块地图.pdf">00 总览 · 菜单与模块地图</a><span class="n">8 模块 / 端口 / 交付形态</span></li>
+      <li><a href="promo/01-AI助手-灵犀.pdf">01 AI 助手 · 灵犀</a><span class="n">自然语言查点位与菜单</span></li>
+      <li><a href="promo/02-视觉检测.pdf">02 视觉检测</a><span class="n">传统机器视觉 · 模板与判定</span></li>
+      <li><a href="promo/03-AI推理.pdf">03 AI 推理</a><span class="n">检测/分割/分类/关键点</span></li>
+      <li><a href="promo/04-图像采集.pdf">04 图像采集</a><span class="n">本地相机 + 远程 RTSP/ONVIF</span></li>
+      <li><a href="promo/05-媒体网关.pdf">05 媒体网关</a><span class="n">HLS / WebRTC / RTSP 就地转流</span></li>
+      <li><a href="promo/06-组态2D3D.pdf">06 组态 2D + 3D</a><span class="n">同画布 · 保存与发布分离</span></li>
+      <li><a href="promo/07-流程编排.pdf">07 流程编排</a><span class="n">Node-RED · MQTT 进画布</span></li>
+      <li><a href="promo/08-驱动点位历史报警.pdf">08 驱动 · 点位 · 历史 · 报警</a><span class="n">46 驱动 / 12 字节序 / InfluxDB</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>演示包</h2>
+    <p class="sub">解压即跑，Windows 与 Linux 各一份，附演示点位、组态画面与示例模型。</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Windows x64</span>
+        <h3>网关本体 + 演示数据</h3>
+        <p>含管理终端、组态、媒体服务、视觉与 AI 组件，附带演示驱动与点位配置，双击 <code>XYSJ_Task_Center.exe</code> 启动。</p>
+        <a class="btn primary" href="https://github.com/Jiangzhengmin/xysj_gateway/releases/latest">到 Releases 下载 →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Linux x64</span>
+        <h3>同上，systemd 托管</h3>
+        <p>tar.gz 解包后执行 <code>./start.sh</code> 即可，端口与 Windows 版本一致，便于在工控机或边缘服务器上验证。</p>
+        <a class="btn primary" href="https://github.com/Jiangzhengmin/xysj_gateway/releases/latest">到 Releases 下载 →</a>
+      </div>
+      <div class="card">
+        <span class="tag">说明</span>
+        <h3>启动与首次配置</h3>
+        <p>端口清单、首次要改的三处配置（InfluxDB / MQTT / 平台握手码）、依赖服务的安装方式都写在演示包说明里。</p>
+        <a class="btn ghost" href="https://github.com/Jiangzhengmin/xysj_gateway/blob/main/demo/README.md">查看说明 →</a>
+      </div>
+    </div>
+    <div class="note">
+      <b>口径说明：</b>「46 种驱动」指支持该协议驱动，未完成真机读写与断线重连验证前，我们不会表述为「已适配某型号」。
+      文档中的性能数字来自帮助文档口径与单机实测样例，非承诺值；现场能力以实际测试为准。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 信优物联（XYSJ）· 工业物联网边缘网关</div>
+    <div><a href="https://github.com/Jiangzhengmin/xysj_gateway">GitHub 仓库</a> · <a href="https://github.com/Jiangzhengmin/xysj_gateway/releases">版本发布</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>信优网关 · 开发文档</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --line: #dfe7f1;
+    --ink: #14243a;
+    --ink2: #5a6b80;
+    --ink3: #8593a6;
+    --primary: #1890ff;
+    --navy: #1e3a5f;
+    --code: #0b3f8f;
+    --warn: #d48806;
+    --ok: #237a4b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.78;
+  }
+  code, .mono {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 0.92em;
+    color: var(--code);
+    background: #f1f6fd;
+    border: 1px solid #e2ecf9;
+    border-radius: 4px;
+    padding: 0.5px 5px;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* 左侧目录 */
+  .nav {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 272px;
+    background: #fff; border-right: 1px solid var(--line);
+    overflow-y: auto; padding: 20px 0 40px;
+  }
+  .nav .brand { padding: 0 20px 16px; border-bottom: 1px solid var(--line); }
+  .nav .brand .t { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
+  .nav .brand .s { font-size: 12px; color: var(--ink3); margin-top: 4px; }
+  .nav .ver {
+    display: inline-block; margin-top: 10px; font-size: 11.5px; color: var(--ink2);
+    background: #f1f6fd; border: 1px solid #e2ecf9; border-radius: 20px; padding: 1px 9px;
+  }
+  .nav ol { list-style: none; margin: 12px 0 0; padding: 0 10px; }
+  .nav ol li { margin: 0; }
+  .nav ol a {
+    display: block; padding: 6px 10px; font-size: 13.2px; color: var(--ink2);
+    border-radius: 6px; border-left: 2px solid transparent;
+  }
+  .nav ol a:hover { background: #f5f9ff; color: var(--navy); text-decoration: none; }
+  .nav ol a.on { background: #eaf4ff; color: var(--primary); border-left-color: var(--primary); font-weight: 600; }
+  .nav .group { padding: 14px 20px 4px; font-size: 11.5px; font-weight: 700; color: var(--ink3); letter-spacing: 1px; }
+  .nav .back { margin: 18px 20px 0; font-size: 12.5px; }
+
+  main { margin-left: 272px; padding: 0 44px 90px; }
+  .wrap { max-width: 1150px; }
+
+  .hero { padding: 40px 0 10px; }
+  .hero .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--primary); }
+  .hero h1 { font-size: 33px; margin: 8px 0 10px; letter-spacing: 0.5px; }
+  .hero p { color: var(--ink2); margin: 0 0 8px; max-width: 900px; }
+  .hero .meta { font-size: 12.6px; color: var(--ink3); margin-top: 12px; }
+  .hero .meta span { margin-right: 18px; }
+
+  section { padding-top: 44px; }
+  h2 {
+    font-size: 24px; margin: 0 0 6px; padding-left: 14px; line-height: 1.4;
+    border-left: 4px solid var(--primary);
+  }
+  h2 .no { color: var(--primary); font-weight: 700; margin-right: 8px; }
+  section > .lead { color: var(--ink2); margin: 6px 0 20px; padding-left: 18px; }
+  h3 { font-size: 17px; margin: 30px 0 8px; color: var(--navy); }
+  h4 { font-size: 14.6px; margin: 20px 0 6px; color: var(--ink); }
+  p { margin: 8px 0; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; margin: 14px 0;
+  }
+  .card > h4:first-child, .card > h3:first-child { margin-top: 0; }
+
+  table.tbl {
+    width: 100%; border-collapse: separate; border-spacing: 0; background: #fff;
+    border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    font-size: 13.4px; margin: 14px 0;
+  }
+  table.tbl th {
+    background: #f6f9fe; color: var(--navy); font-weight: 600; text-align: left;
+    padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  table.tbl td { padding: 9px 12px; border-bottom: 1px solid #eef3f9; vertical-align: top; }
+  table.tbl tr:last-child td { border-bottom: none; }
+  table.tbl td:first-child { white-space: nowrap; }
+  table.tbl.compact td, table.tbl.compact th { padding: 7px 10px; }
+
+  pre {
+    background: #f8fbfe; border: 1px solid var(--line); border-left: 3px solid #b6d4f5;
+    border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 12px 0;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Cascadia Mono", monospace;
+    font-size: 12.6px; line-height: 1.62; color: #22354d;
+  }
+  pre code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
+  pre .c { color: #8b9aab; }
+
+  .tip, .warn, .ok {
+    border-radius: 9px; padding: 12px 16px 12px 15px; margin: 14px 0; font-size: 13.8px;
+    background: #f2f8ff; border: 1px solid #d5e7fb; border-left: 3px solid var(--primary);
+  }
+  .warn { background: #fffbf0; border-color: #f0dfb4; border-left-color: var(--warn); }
+  .ok { background: #f3faf6; border-color: #cde8d8; border-left-color: var(--ok); }
+  .tip .h, .warn .h, .ok .h { display: block; font-weight: 700; margin-bottom: 3px; }
+
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+
+  .fig {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    margin: 18px 0 10px; padding: 6px 0 0; overflow-x: auto;
+  }
+  .fig .inner { min-width: 640px; }
+  .fig svg { display: block; }
+  .fig .cap {
+    font-size: 12.4px; color: var(--ink3); padding: 6px 16px 10px; border-top: 1px dashed #e9eff7;
+    margin-top: 4px;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.4px; color: var(--ink2); padding: 4px 16px 10px; }
+  .legend i { display: inline-block; width: 20px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+  .legend .c1 { border-color: #2b4a8b; }
+  .legend .c2 { border-color: #93a3b5; border-top-style: dashed; }
+  .legend .c3 { border-color: #b45309; border-top-style: dashed; }
+
+  /* 架构分层图 */
+  .layer {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+    margin: 16px 0;
+  }
+  .layer .row { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .layer .tag {
+    width: 92px; flex: 0 0 92px; font-size: 12.4px; font-weight: 700; color: var(--ink2);
+    display: flex; align-items: center;
+  }
+  .layer .boxes { display: flex; gap: 8px; flex: 1 1 auto; flex-wrap: wrap; }
+  .layer .box {
+    flex: 1 1 130px; border-radius: 9px; padding: 8px 10px; font-size: 12.8px; line-height: 1.5;
+    border: 1px solid #dbe6f3; background: #f8fbff; color: var(--ink);
+  }
+  .layer .box b { display: block; font-size: 13.2px; }
+  .layer .box span { font-size: 11.6px; color: var(--ink2); font-family: ui-monospace, Consolas, monospace; }
+  .layer .box.hi { background: #eaf4ff; border-color: #b9d9f8; }
+  .layer .box.navy { background: #eef2f9; border-color: #ccd8e8; }
+  .layer .arrow { text-align: center; color: #b9c6d8; font-size: 13px; margin: 4px 0; }
+
+  /* 数据流三列 */
+  .flowgrid { display: grid; grid-template-columns: 1fr 46px 1fr 46px 1fr; gap: 8px; align-items: center; margin: 16px 0; }
+  .flowcol { background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 12px; }
+  .flowcol .h { font-size: 12.4px; font-weight: 700; color: var(--primary); margin-bottom: 8px; letter-spacing: 0.5px; }
+  .flowcol .it { font-size: 12.8px; padding: 6px 8px; border-radius: 6px; background: #f7fbff; border: 1px solid #e6effa; margin-bottom: 6px; }
+  .flowcol .it:last-child { margin-bottom: 0; }
+  .flowcol .it em { font-style: normal; color: var(--ink3); font-size: 11.4px; display: block; }
+  .flowarrow { text-align: center; color: #a8b7c9; font-size: 20px; }
+
+  .kv { display: grid; grid-template-columns: 132px 1fr; gap: 4px 12px; font-size: 13.6px; margin: 10px 0; }
+  .kv > dt { color: var(--ink2); }
+  .kv > dd { margin: 0; }
+
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 34px; margin: 10px 0; }
+  .steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 3px; width: 22px; height: 22px;
+    border-radius: 50%; background: #eaf4ff; color: var(--primary); border: 1px solid #cbe2fa;
+    font-size: 12px; font-weight: 700; text-align: center; line-height: 21px;
+  }
+
+  .tagline { font-size: 12px; color: var(--ink3); }
+  .pill { display: inline-block; font-size: 11.6px; padding: 1px 8px; border-radius: 20px; border: 1px solid #dfe7f1; background: #f8fafd; color: var(--ink2); margin-right: 6px; }
+  .pill.b { border-color: #cfe4fb; background: #f2f8ff; color: #1d6fc4; }
+  .pill.g { border-color: #cde8d8; background: #f3faf6; color: #237a4b; }
+  .pill.r { border-color: #f3d3cf; background: #fdf4f2; color: #b23c2a; }
+
+  footer.docend { margin-left: 272px; padding: 30px 44px 60px; color: var(--ink3); font-size: 12.4px; border-top: 1px solid var(--line); }
+
+  .totop {
+    position: fixed; left: 272px; bottom: 22px; margin-left: 44px;
+  }
+  @media (max-width: 980px) {
+    .nav { display: none; }
+    main { margin-left: 0; padding: 0 18px 60px; }
+    footer.docend { margin-left: 0; padding: 24px 18px 50px; }
+    .flowgrid { grid-template-columns: 1fr; }
+    .flowarrow { transform: rotate(90deg); }
+    .layer .tag { width: auto; flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="nav">
+  <div class="brand">
+    <div class="t">信优网关 · 开发文档</div>
+    <div class="s">Developer Guide for XYSJ Gateway</div>
+    <div class="ver">V1.0.0 · 2026-12</div>
+  </div>
+
+  <div class="group">总览</div>
+  <ol>
+    <li><a href="#overview" class="on">阅读指引与术语</a></li>
+    <li><a href="#arch">1 · 框架架构</a></li>
+    <li><a href="#domain">2 · 业务划分</a></li>
+  </ol>
+
+  <div class="group">扩展开发</div>
+  <ol>
+    <li><a href="#driver">3 · 驱动二次开发</a></li>
+    <li><a href="#package">4 · 组件包的打包与使用</a></li>
+  </ol>
+
+  <div class="group">对外协议</div>
+  <ol>
+    <li><a href="#bus">5 · 事件总线与指令报文</a></li>
+    <li><a href="#signalr">6 · 管理终端 SignalR</a></li>
+  </ol>
+
+  <div class="group">工作原理</div>
+  <ol>
+    <li><a href="#flow">7 · 核心功能工作流（时序图）</a></li>
+  </ol>
+
+  <div class="group">工程实践</div>
+  <ol>
+    <li><a href="#practice">8 · 规范、排障与协作</a></li>
+    <li><a href="#appendix">附录 · 代码索引与数据表</a></li>
+  </ol>
+
+  <div class="back"><a href="/">← 返回用户帮助文档</a></div>
+</aside>
+
+<main>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">DEVELOPER DOCUMENT</div>
+    <h1>信优网关开发文档</h1>
+    <p>这份文档写给<b>要改网关代码的人</b>：新接一个现场协议、写一个新组件、查一条总线报文、排查现场“点位不刷新”。它不替代用户帮助文档（那是给操作员看的），而是把框架怎么跑、扩展点在哪、协议长什么样讲清楚。</p>
+    <p>全文基于仓库 <code>02-源码\Gateway\GatewayBG\XYSJ_Task_Center.sln</code> 的实际代码整理，引用处标注了文件与方法名，可直接跳进去看实现。</p>
+    <div class="meta">
+      <span>适用版本：V1.1.x</span>
+      <span>宿主：.NET 6 / Windows</span>
+      <span>通信：ZeroMQ 事件总线 + SignalR</span>
+      <span>维护：网关研发组</span>
+    </div>
+  </header>
+
+  <!-- ============ 0 概览 ============ -->
+  <section id="overview">
+    <h2><span class="no">00</span>阅读指引与术语</h2>
+    <p class="lead">先花三分钟建立心智模型：一个进程、一堆组件、一张总线。</p>
+
+    <h3>0.1 三个问题，三条主线</h3>
+    <table class="tbl">
+      <tr><th style="width:190px">你手上的问题</th><th style="width:150px">走哪条主线</th><th>直接看</th></tr>
+      <tr><td>网关整体是怎么跑起来的？组件之间怎么说话？</td><td>框架架构</td><td><a href="#arch">第 1 章</a> → <a href="#bus">第 5 章</a></td></tr>
+      <tr><td>现场换了台 PLC / 仪表，怎么把它的寄存器读上来？</td><td>驱动二开</td><td><a href="#driver">第 3 章</a> → <a href="#flow">7.1 配置链路</a> → <a href="#flow">7.2 采集链路</a></td></tr>
+      <tr><td>要加一个新功能（比如新报表服务），怎么塞进网关？</td><td>组件开发与打包</td><td><a href="#package">第 4 章</a> → <a href="#flow">7.5 安装链路</a></td></tr>
+      <tr><td>前端/大屏要取数据、发指令，接口是什么？</td><td>SignalR 与总线报文</td><td><a href="#signalr">第 6 章</a> → <a href="#bus">5.5 指令总表</a></td></tr>
+    </table>
+
+    <h3>0.2 术语速查</h3>
+    <table class="tbl compact">
+      <tr><th style="width:150px">术语</th><th>含义（本仓库口径）</th></tr>
+      <tr><td>宿主 / Center</td><td><code>XYSJ_Task_Center</code>。唯一进程，负责读 appsettings、拉起所有组件、托管组件管理指令。</td></tr>
+      <tr><td>组件 / Component</td><td>一个实现 <code>IWorkerAction</code> 的类 + 一个程序集。功能组件（界面、持久化、视觉）和驱动组件（协议）在框架眼里是同一种东西。</td></tr>
+      <tr><td>驱动 / Driver</td><td>特指继承 <code>DriverWorkerBase</code> 的组件，负责“连现场设备 + 读点位 + 写点位”。</td></tr>
+      <tr><td>点位 / Tag</td><td>一个可读（可写）的数据项，配置里是 <code>tag_config</code> 一行，运行时是 <code>{ tagId, value, quality, ts }</code>。</td></tr>
+      <tr><td>事件总线 / Bus</td><td>进程内的 ZeroMQ 发布订阅总线（5560/5562）。组件之间<b>只</b>通过它通信。</td></tr>
+      <tr><td>指令 / cmd_*</td><td>总线上的请求。一条指令 = 一个 <code>EventType</code> + 一段 JSON <code>Payload</code> + 一个 <code>MessageId</code>。</td></tr>
+      <tr><td>事件 / event_*</td><td>总线上的广播，不需要回复。如 <code>event_data_collect</code>（采集到数据）。</td></tr>
+      <tr><td>信封 / Envelope</td><td>SignalR 层的 <code>{ MessageId, Payload }</code>；总线层的 <code>BusEvent</code>。</td></tr>
+      <tr><td>推送 / push</td><td>组件主动往前端推，不走请求-响应，如 <code>signalr_tagdata_push</code>。</td></tr>
+    </table>
+
+    <div class="tip">
+      <span class="h">一句话记住整个网关</span>
+      浏览器说 SignalR，组件说总线；总线上的每条请求都带 <code>MessageId</code>，谁收到谁按这个号回；<b>没有任何组件直接调用另一个组件的代码</b>。
+    </div>
+  </section>
+
+  <!-- ============ 1 架构 ============ -->
+  <section id="arch">
+    <h2><span class="no">01</span>框架架构</h2>
+    <p class="lead">单进程 + 可回收程序集上下文 + 一条总线，三者构成了网关的全部骨架。</p>
+
+    <h3>1.1 一个进程，十几个组件</h3>
+    <p>网关不是“微服务集群”，而是一个 Windows 进程 <code>XYSJ_Task_Center.exe</code>。启动后它做三件事：读 <code>appsettings.json</code> 里的 <code>TaskComponents</code> 清单；为每个组件建一个<b>独立的、可回收的</b> <code>AssemblyLoadContext</code>（名字 <code>Component:&lt;组件名&gt;</code>，<code>isCollectible: true</code>）；调用组件的 <code>Start()</code>。</p>
+    <p>这样做的收益很直接：组件之间变量、静态字段、第三方 SDK 版本互不污染；组件热更新时把上下文 <code>Unload()</code> 掉、GC 一次，旧程序集就能真正卸载，不用重启进程。</p>
+
+    <h4>依赖解析顺序（<code>ComponentLoadContext.cs</code>）</h4>
+    <ol class="steps">
+      <li><b>框架契约强制共享</b>：<code>XYSJ_Worker</code>、<code>XYSJ_Commons</code> 一律用默认上下文里的那一份，组件自带的同名 dll 会被忽略。</li>
+      <li><b>公共优先</b>：默认上下文已经加载了同名程序集（NLog、Newtonsoft.Json、NetMQ…），直接共享，不重复加载。</li>
+      <li><b>组件补位</b>：默认上下文没有的，才从组件自己目录加载私有副本。</li>
+    </ol>
+    <div class="warn">
+      <span class="h">这条规则是“组件包打不出来”的根因</span>
+      组件包里如果混进了公共依赖（比如自带一个不同版本的 <code>Newtonsoft.Json.dll</code>），第 2 步会静默用框架的版本，组件按自己版本写的反序列化可能直接崩，而且报错位置很误导。所以打包流程强制剔除公共依赖，见 <a href="#package">第 4 章</a>。
+    </div>
+
+    <h3>1.2 分层视图</h3>
+    <div class="layer">
+      <div class="row"><div class="tag">接入</div><div class="boxes">
+        <div class="box">浏览器 / 大屏<span>MonitorTerminal · Zutai</span></div>
+        <div class="box">第三方平台<span>MQTT / HTTP（平台通信组件）</span></div>
+        <div class="box">视频客户端<span>HLS / WebRTC / RTSP</span></div>
+      </div></div>
+      <div class="arrow">▼ HTTP / SignalR / WebSocket / 媒体流</div>
+      <div class="row"><div class="tag">交互层</div><div class="boxes">
+        <div class="box hi"><b>监控终端</b><span>:8090 · 13 个 Hub</span></div>
+        <div class="box hi"><b>组态界面</b><span>:8091</span></div>
+        <div class="box hi"><b>帮助 / 开发文档</b><span>:8092</span></div>
+        <div class="box hi"><b>媒体网关</b><span>:7001-7009</span></div>
+      </div></div>
+      <div class="arrow">▼ 统一转成总线指令 / 事件</div>
+      <div class="row"><div class="tag">宿主层</div><div class="boxes">
+        <div class="box navy"><b>WorkerContainer</b><span>组件容器 · 生命周期 · 重启策略</span></div>
+        <div class="box navy"><b>WorkerCommandListener</b><span>cmd_*_component 系列 · 包安装</span></div>
+        <div class="box navy"><b>ComponentLoadContext</b><span>程序集隔离与回收</span></div>
+      </div></div>
+      <div class="arrow">▼ 加载 / 启停</div>
+      <div class="row"><div class="tag">组件层</div><div class="boxes">
+        <div class="box"><b>功能组件</b><span>持久化 / 历史 / 报警 / 上报 / 网关信息 / 平台通信 / OTA / 视觉…</span></div>
+        <div class="box"><b>驱动组件 ×22</b><span>Modbus / S7 / MC / OPC UA / MQTT / HTTP…</span></div>
+      </div></div>
+      <div class="arrow">▼ 全部 IWorkerAction</div>
+      <div class="row"><div class="tag">公共层</div><div class="boxes">
+        <div class="box"><b>XYSJ_Worker（契约）</b><span>IWorkerAction · WorkerMeta · WorkerContainer · ComponentPackage</span></div>
+        <div class="box"><b>XYSJ_Commons（能力）</b><span>EventBusHelper · BusClient · PersistenceClient · Log · Sqlite · FrameHub</span></div>
+      </div></div>
+      <div class="arrow">▼ ZeroMQ（tcp://*:5560 / 5562）</div>
+      <div class="row"><div class="tag">总线</div><div class="boxes">
+        <div class="box hi"><b>gateway_cmd_request</b><span>请求</span></div>
+        <div class="box hi"><b>gateway_cmd_response</b><span>响应</span></div>
+        <div class="box hi"><b>gateway_event</b><span>事件广播</span></div>
+      </div></div>
+    </div>
+    <p class="tagline">注：交互层组件本身也是组件，它们干活同样是“把外部请求翻译成总线指令”，因此总线之上没有特权组件。</p>
+
+    <h3>1.3 组件契约</h3>
+    <table class="tbl">
+      <tr><th style="width:210px">成员</th><th style="width:180px">来源</th><th>说明</th></tr>
+      <tr><td><code>WorkerMetaData MetaData</code></td><td><code>IWorkerAction</code></td><td>组件自描述：Id、Name、ConfigSection、Interval、TaskCount、Status、LogLevel、IsSystem、Description</td></tr>
+      <tr><td><code>void Start()</code></td><td><code>IWorkerAction</code></td><td>启动入口。约定：<b>不能阻塞</b>，长任务放后台线程/定时器；内部异常自己捕获，不要抛到宿主</td></tr>
+      <tr><td><code>void Stop()</code></td><td><code>IWorkerAction</code></td><td>停止入口。约定：必须在数秒内返回，负责关连接、停定时器、释放句柄</td></tr>
+      <tr><td><code>bool RespondBeforeRestart</code></td><td><code>IWorkerRestartPolicy</code>（可选）</td><td>为 true 时，宿主先回“重启已接受”再重启。用于<b>自身就跑着 Web/SignalR</b> 的组件——否则回应还没发出去，端口已经被自己关了</td></tr>
+      <tr><td><code>[WorkerMeta]</code></td><td>特性</td><td>给宿主反射用，与 MetaData 内容一致；组件名、配置节名由它决定</td></tr>
+    </table>
+
+    <h3>1.4 端口与进程视图</h3>
+    <table class="tbl compact">
+      <tr><th style="width:150px">端口</th><th style="width:180px">归属</th><th>用途</th></tr>
+      <tr><td>8090</td><td>monitor-terminal-default</td><td>监控终端 Web + SignalR（<code>/hub/*</code>）</td></tr>
+      <tr><td>8091</td><td>zutai-default</td><td>组态界面</td></tr>
+      <tr><td>8092</td><td>helpdoc-default</td><td>用户帮助文档（嵌入式静态资源，含本开发文档页）</td></tr>
+      <tr><td>7001-7009</td><td>media-gateway-default</td><td>HLS 7001 · WebRTC 7002-7004 · RTSP 7005 · RTP 7006 · RTCP 7007 · API 7008 · Metrics 7009</td></tr>
+      <tr><td>7000 / 7400</td><td>frp-tunnel-default</td><td>内网穿透（出厂默认 Status=0，不启用）</td></tr>
+      <tr><td>5560 / 5562</td><td>事件总线</td><td>ZeroMQ 发布端 / 订阅端（Proxy 模式，本进程内起代理）</td></tr>
+    </table>
+
+    <h3>1.5 组件清单</h3>
+    <table class="tbl compact">
+      <tr><th style="width:230px">组件 ID</th><th style="width:170px">程序集</th><th>职责</th></tr>
+      <tr><td>monitor-terminal-default</td><td>XYSJ_Task_Component_MonitorTerminal</td><td>监控终端：点位、驱动、报警、网关、组件、历史、AI、视觉 13 个 Hub</td></tr>
+      <tr><td>zutai-default</td><td>XYSJ_Task_Component_Zutai</td><td>组态页面渲染与运行时</td></tr>
+      <tr><td>helpdoc-default</td><td>XYSJ_Task_Component_HelpDoc</td><td>离线帮助文档 + 开发文档（静态资源内嵌进 DLL）</td></tr>
+      <tr><td>persistence-default</td><td>XYSJ_Task_Component_Persistence</td><td><b>唯一</b>直连 SQLite 的组件，其它组件通过总线读写</td></tr>
+      <tr><td>history-default</td><td>XYSJ_Task_Component_History</td><td>历史数据存储与查询</td></tr>
+      <tr><td>alarm-default</td><td>XYSJ_Task_Component_Alarm</td><td>阈值判定、报警产生/恢复、报警记录</td></tr>
+      <tr><td>data-report-default</td><td>XYSJ_Task_Component_DataReport</td><td>上报策略（周期/变化/死区）、断点补报</td></tr>
+      <tr><td>platform-communication-default</td><td>XYSJ_Task_Component_PlatformCommunication</td><td>MQTT 上联平台、下发改写指令、连接测试</td></tr>
+      <tr><td>gateway-info-default</td><td>XYSJ_Task_Component_GatewayInfo</td><td>网络配置、网关状态/时间、日志控制、远程重启、心跳</td></tr>
+      <tr><td>media-gateway-default</td><td>XYSJ_Task_Component_MediaGateway</td><td>RTSP 拉流与 HLS/WebRTC 转分发</td></tr>
+      <tr><td>camera-capture-local-default</td><td>XYSJ_Task_Component_CameraCapture_Local</td><td>本地 USB/GigE 相机采集</td></tr>
+      <tr><td>camera-capture-network-default</td><td>XYSJ_Task_Component_CameraCapture_Network</td><td>网络相机（RTSP/ONVIF）采集</td></tr>
+      <tr><td>ai-inference-default</td><td>XYSJ_Task_Component_AiInference</td><td>模型管理、推理调度、结果发布</td></tr>
+      <tr><td>vision-inspect-default</td><td>XYSJ_Task_Component_VisionInspect</td><td>视觉检测配方、ROI、标定、判定</td></tr>
+      <tr><td>frp-tunnel-default</td><td>XYSJ_Task_Component_FrpTunnel</td><td>内网穿透（默认不启用）</td></tr>
+      <tr><td>driver-*-default（46 个）</td><td>XYSJ_Task_Driver_*</td><td>现场协议驱动，见 <a href="#driver">3.1</a> 协议族清单</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 2 业务划分 ============ -->
+  <section id="domain">
+    <h2><span class="no">02</span>业务划分</h2>
+    <p class="lead">组件多不等于逻辑乱。按“数据从哪来、存到哪、给谁看、往哪送”四问，可以切出五个域。</p>
+
+    <h3>2.1 五个业务域</h3>
+    <table class="tbl">
+      <tr><th style="width:130px">域</th><th style="width:220px">成员组件</th><th>职责边界</th><th style="width:210px">不负责</th></tr>
+      <tr>
+        <td><b>现场接入</b></td>
+        <td>46 个驱动组件</td>
+        <td>连设备、按点位配置读/写、把值推上总线；协议差异全部收敛在驱动内部</td>
+        <td>不做存储、不做报警判定、不直接面向浏览器</td>
+      </tr>
+      <tr>
+        <td><b>数据底座</b></td>
+        <td>Persistence / History / Alarm / DataReport</td>
+        <td>配置与实时值落库、时序存储与查询、阈值判定与报警记录、上报策略与断点补报</td>
+        <td>不碰协议、不管界面</td>
+      </tr>
+      <tr>
+        <td><b>人机界面</b></td>
+        <td>MonitorTerminal / Zutai / HelpDoc</td>
+        <td>把总线能力翻译成 HTTP/SignalR/静态页；会话管理、订阅窗口、推送节流</td>
+        <td>不做业务判定，不直连数据库</td>
+      </tr>
+      <tr>
+        <td><b>智能视觉</b></td>
+        <td>CameraCapture×2 / MediaGateway / AiInference / VisionInspect</td>
+        <td>相机接入与取流、转封装分发、模型加载与推理、ROI/标定与判定输出</td>
+        <td>不参与点位采集链路</td>
+      </tr>
+      <tr>
+        <td><b>集成与运维</b></td>
+        <td>PlatformCommunication / GatewayInfo / OTA / FrpTunnel</td>
+        <td>平台上联、网关自身状态与配置、升级、远程通道</td>
+        <td>不处理业务数据语义</td>
+      </tr>
+    </table>
+
+    <h3>2.2 数据流总图</h3>
+    <div class="flowgrid">
+      <div class="flowcol">
+        <div class="h">① 采集（南向）</div>
+        <div class="it">驱动轮询/订阅现场设备<em>46 个协议组件</em></div>
+        <div class="it">点位解析 → 值 + 质量位 + 时间戳</div>
+        <div class="it">发布 <code>event_data_collect</code><em>总线上最重要的一个事件</em></div>
+      </div>
+      <div class="flowarrow">→</div>
+      <div class="flowcol">
+        <div class="h">② 加工与沉淀</div>
+        <div class="it"><b>DataReport</b>：周期/变化/死区 → <code>event_data_report</code></div>
+        <div class="it"><b>History</b>：批量写时序库，供趋势与报表查询</div>
+        <div class="it"><b>Alarm</b>：阈值/恢复判定 → <code>alarm_record</code> + <code>event_report_alarm</code></div>
+        <div class="it"><b>Persistence</b>：<code>tag_realtime</code> 保存最新值（重启后不丢）</div>
+      </div>
+      <div class="flowarrow">→</div>
+      <div class="flowcol">
+        <div class="h">③ 出口（北向）</div>
+        <div class="it"><b>MonitorTerminal</b>：SignalR 推送 <code>signalr_tagdata_push</code></div>
+        <div class="it"><b>PlatformComm</b>：MQTT 上报平台，离线进 <code>offline_data</code></div>
+        <div class="it"><b>Zutai</b>：组态画面绑定实时值</div>
+      </div>
+    </div>
+    <p>一句话：<b>一次采集，四个消费者</b>。采集事件由驱动发出，历史、报警、上报、界面各自订阅，彼此不阻塞——某一环慢了只会丢自己的数据，不会拖慢采集。</p>
+
+    <h3>2.3 谁在写数据库</h3>
+    <div class="card">
+      <h4>铁律：只有 Persistence 组件持有 SQLite 连接</h4>
+      <p>其它组件要存配置、查配置、存实时值，一律发总线指令：</p>
+      <pre><code><span class="c">// 请求（任意组件 → 持久化组件）</span>
+{ "EventType": "cmd_write_persistence",
+  "Payload": { "BusinessType": "Tag", "Op": "Update", "Data": { "tag_id": "T001", "tag_name": "1#泵出口压力" } } }
+
+<span class="c">// 响应（持久化组件 → 请求方，MessageId 原样带回）</span>
+{ "Code": 0, "Message": "ok", "Data": { "affected": 1 } }</code></pre>
+      <p><code>BusinessType</code> 就是“业务表”的机读名：<code>Driver</code>、<code>Tag</code>、<code>AIModel</code>、<code>AiCaptureSource</code> 等，映射关系在持久化组件的 <code>DalResolver.cs</code> 里，一表一 DAL。这样换存储（SQLite→别的）只改一个组件。</p>
+    </div>
+  </section>
+
+  <!-- ============ 3 驱动二开 ============ -->
+  <section id="driver">
+    <h2><span class="no">03</span>驱动二次开发</h2>
+    <p class="lead">接一个新协议，本质上只做三件事：连上、读一批、写一个。剩下的框架都已经给了。</p>
+
+    <h3>3.1 现有 46 个协议族</h3>
+    <p>
+      <span class="pill b">Modbus</span>ModbusTCP / ModbusUDP / ModbusRTU / ModbusRTUOverTCP / ModbusASCII / ModbusASCIIOverTCP
+      &nbsp;·&nbsp; <span class="pill b">三菱</span>MC Binary / MC ASCII / MC UDP Binary / MC UDP ASCII / MC-R Binary / A-1E / A-1E ASCII / A-3C / A-3C Over TCP / FX Serial / FX Serial Over TCP / FX Links / FX Links Over TCP
+      &nbsp;·&nbsp; <span class="pill b">欧姆龙</span>FINSTCP / FINS UDP / HostLink / HostLink Serial / EtherNet/IP CIP / Connected CIP
+      &nbsp;·&nbsp; <span class="pill b">西门子</span>SiemensS7
+      &nbsp;·&nbsp; <span class="pill b">汇川</span>Inovance / Inovance Serial Over TCP / Inovance TCP &nbsp;·&nbsp; <span class="pill b">松下</span>Panasonic
+      &nbsp;·&nbsp; <span class="pill b">基恩士</span>Keyence / Keyence Nano Over TCP &nbsp;·&nbsp; <span class="pill b">罗克韦尔</span>AB DF1
+      &nbsp;·&nbsp; <span class="pill b">信捷</span>XinJie / XinJie Serial Over TCP / XinJie TCP &nbsp;·&nbsp; <span class="pill b">台达</span>Delta / Delta TCP / Delta Serial Over TCP
+      &nbsp;·&nbsp; <span class="pill b">通用电气</span>GE SRTP &nbsp;·&nbsp; <span class="pill b">安川</span>Yaskawa Memobus TCP / Yaskawa Memobus UDP
+      &nbsp;·&nbsp; <span class="pill b">通用</span>OPCUA / MQTT / HTTP / WebSocket
+    </p>
+    <p class="tagline">三菱 13 个协议族按「帧家族」区分：<code>MC Binary</code>/<code>MC ASCII</code>（3E，TCP）、<code>MC UDP Binary</code>/<code>MC UDP ASCII</code>（3E，UDP）、<code>MC-R Binary</code>（3E/4E，iQ-R）、<code>A-1E</code>/<code>A-1E ASCII</code>（1E 帧）、<code>A-3C</code>（串口 3C 格式一）、<code>FX Serial</code>（编程口）、<code>FX Links</code>（485 计算机链接），后 5 类另有 Over TCP 版本（串口服务器透传）。</p>
+    <p class="tagline">欧姆龙 6 个协议族：<code>FINSTCP</code>（FINS/TCP 节点协商）、<code>FINS UDP</code>（FINS/UDP 数据报，DA1 取配置节点号）、<code>HostLink</code>（网口 TCP C-mode）、<code>HostLink Serial</code>（串口 C-mode，进程内独占串口 + frameDelayMs）、<code>EtherNet/IP CIP</code>（UCMM 显式报文 + Multiple Service Packet）、<code>Connected CIP</code>（Class 3 Forward Open/SendUnitData）。后 4 个为 106 方案新增，各组件自包含 Validation 与能力描述符。</p>
+    <p class="tagline">108 批次新增 8 个协议族：<code>Delta TCP</code>、<code>Delta Serial Over TCP</code>、<code>XinJie Serial Over TCP</code>、<code>XinJie TCP</code>、<code>Keyence Nano Over TCP</code>、<code>GE SRTP</code>、<code>Yaskawa Memobus TCP</code>、<code>Yaskawa Memobus UDP</code>；同时补强 Delta/XinJie/Keyence 的 Timeout/RetryCount 表单与 host/port 拒收，并修复 AB DF1 帧头/BCC/PCCC 载荷。</p>
+        <p class="tagline">汇川 3 个协议族：<code>Inovance</code>（Inovance Serial，Modbus RTU 串口）、<code>Inovance Serial Over TCP</code>（串口服务器透传，TCP 承载 RTU 帧 + CRC16 + frameDelayMs）、<code>Inovance TCP</code>（以太网 Modbus TCP，MBAP 头 + 事务号自增）。后 2 个为 107 方案新增，3 个组件共用同一套汇川软元件地址规则，各自独立维护 Validation 与能力描述符。</p>
+    <p class="tagline">另有两个非驱动项目同目录：<code>XYSJ_Task_Driver_Common</code>（驱动基类与能力契约，被所有驱动引用）、<code>XYSJ_Task_Driver_RuleTests</code>（规则回归测试，不在 .sln 里）。</p>
+
+    <h3>3.2 目录骨架</h3>
+    <pre><code>XYSJ_Task_Driver_XXX/
+├─ XYSJ_Task_Driver_XXX.csproj
+├─ Worker_XXX.cs              <span class="c">// 入口类，命名由构建规则强制</span>
+├─ Capabilities/
+│   └─ DriverCapabilityProvider.cs   <span class="c">// 表单字段 + 地址元数据 + 校验</span>
+├─ Validation/                <span class="c">// 本协议专属校验（地址格式、量程、字节序…）</span>
+├─ Protocol/                  <span class="c">// 报文组帧/解帧</span>
+└─ Worker_Config.json         <span class="c">// 默认配置模板，内嵌进 dll</span></code></pre>
+
+    <h3>3.3 必须实现的六个抽象成员</h3>
+    <table class="tbl">
+      <tr><th style="width:230px">成员（<code>DriverWorkerBase</code>）</th><th>你要做什么</th></tr>
+      <tr><td><code>string DriverType</code></td><td>返回协议标识，如 <code>"ModbusTCP"</code>。它会出现在 <code>driver_config.driver_type</code>、前端表单、描述符里，<b>一旦发布不要改</b>。</td></tr>
+      <tr><td><code>void ApplyDriverConfig(string driverId, JObject config)</code></td><td>把总线推来的新配置应用到自己身上（IP、端口、站号、超时…）。热更新走的就是这里。</td></tr>
+      <tr><td><code>bool ConnectCore(string driverId, out string? errorMessage)</code></td><td>建立连接。返回 false 时把原因写进 <code>errorMessage</code>，宿主会按重连间隔重试（<code>GetReconnectInterval</code> 可覆写）。</td></tr>
+      <tr><td><code>void DisconnectCore(string driverId)</code></td><td>断开并释放 socket/客户端。会被 <code>Stop()</code> 和重连流程调用，必须幂等。</td></tr>
+      <tr><td><code>List&lt;TagDataItem&gt; ReadTagsCore(string driverId, IReadOnlyList&lt;TagConfig&gt; tags)</code></td><td>批量读。要求：<b>能合并的合并</b>（连续寄存器一次读），单个点位失败不能让整批失败，失败项标质量位。</td></tr>
+      <tr><td><code>void WriteTagCore(string driverId, TagConfig tag, JToken value)</code></td><td>单点写。内部完成值域/类型转换 + 组帧下发；失败抛异常，基类会转成错误响应。</td></tr>
+    </table>
+    <p>要再省事一点，可以只实现这六个就够跑通“读、写、重连、热更新”。基类已经把这几件事做好了：</p>
+    <ul>
+      <li>订阅总线指令（<code>cmd_write_tagdata</code> / <code>cmd_validate_tag</code> / <code>cmd_get_driver_descriptor</code>…）并按 <code>MessageId</code> 回包；</li>
+      <li>轮询调度：按 <code>Interval</code> 跑 <code>ReadTagsCore</code>，一轮结果统一发布 <code>event_data_collect</code>；</li>
+      <li>断线重连与状态事件 <code>event_driver_status</code>；</li>
+      <li>配置热更：收到 <code>event_write_driverconfig</code> 自动调 <code>ApplyDriverConfig</code> + 重连。</li>
+    </ul>
+
+    <h3>3.4 能力描述符：前端表单不再写死</h3>
+    <p><code>IDriverCapabilityProvider</code>（<code>XYSJ_Task_Driver_Common\Capabilities\</code>）是驱动对外“自我介绍”的唯一入口，有三个方法：</p>
+    <table class="tbl compact">
+      <tr><th style="width:230px">方法</th><th>产出</th><th style="width:280px">前端消费点</th></tr>
+      <tr><td><code>GetDescriptor()</code></td><td><code>DriverDescriptor</code>：<code>driverType</code>、显示名、<code>formFields</code>（驱动配置表单）、<code>addressMeta</code>（点位地址写法说明）、能力位</td><td><code>signalr_query_drivertypes_req</code> → 添加驱动/添加点位弹窗动态渲染</td></tr>
+      <tr><td><code>ValidateDriverConfig(config)</code></td><td><code>{ valid, errors[], normalized }</code></td><td><code>signalr_validate_driverconfig_req</code> → 表单内联提示</td></tr>
+      <tr><td><code>ValidateTag(tag)</code></td><td><code>{ valid, errors[] }</code>：地址格式、数据类型、量程、读写属性</td><td><code>signalr_validate_tag_req</code> → 点位编辑器内联提示</td></tr>
+    </table>
+    <pre><code>public sealed class DriverCapabilityProvider : IDriverCapabilityProvider
+{
+    public DriverDescriptor GetDescriptor() => new()
+    {
+        DriverType = "ModbusTCP",
+        DisplayName = "Modbus TCP",
+        FormFields = new[]
+        {
+            new FormField("ip",   "IP 地址", "text",   required: true, placeholder: "192.168.1.10"),
+            new FormField("port", "端口",    "number", required: true, defaultValue: 502),
+            new FormField("unitId", "站号",  "number", required: true, defaultValue: 1),
+        },
+        AddressMeta = new AddressMeta
+        {
+            Syntax = "&lt;区&gt;.&lt;地址&gt;，如 4.1000 / 1.0",
+            Examples = new[] { "4.1000 → 保持寄存器 1000（读）" },
+        },
+    };
+
+    public ValidateResult ValidateDriverConfig(JObject cfg) { <span class="c">/* IP/端口/站号 校验 */</span> }
+    public ValidateResult ValidateTag(TagConfig tag)      { <span class="c">/* 地址正则 + 数据类型匹配 */</span> }
+}</code></pre>
+
+    <h3>3.5 规则归属：框架层不得出现协议分支</h3>
+    <div class="warn">
+      <span class="h">历史教训（已修，别回退）</span>
+      早前 <code>TagRuleValidator</code> 一个文件 998 行、里面按协议写 <code>if (driverType == "ModbusTCP") …</code> 共 30 多处分支，且被整包复制到每个驱动的 <code>Validation/</code> 目录里（22 份副本）。后果是：改一条地址规则要改 22 处；新协议必须改框架。
+    </div>
+    <p>现在的原则：</p>
+    <ul>
+      <li><b>通用规则</b>（字符串长度、数值范围、枚举）留在框架层，与协议无关；</li>
+      <li><b>协议规则</b>（地址语法、寄存器区、字节序、功能码）只写在驱动自己的 <code>Validation/</code> 与 <code>CapabilityProvider</code> 里；</li>
+      <li>框架层出现 <code>switch (driverType)</code> 一律视为缺陷，评审时直接打回。</li>
+    </ul>
+
+    <h3>3.6 新协议接入 checklist</h3>
+    <ol class="steps">
+      <li>拷一份最接近的驱动（Modbus 系拷 <code>ModbusTCP</code>，串口协议拷 <code>ModbusRTU</code>），改项目名与命名空间。</li>
+      <li>项目名必须符合 <code>XYSJ_Task_Driver_&lt;Name&gt;</code>：构建脚本会据此推导入口类 <code>&lt;项目名&gt;.Worker_&lt;Name&gt;</code>，写错就启动不了（见 <a href="#package">4.1</a>）。</li>
+      <li>实现 3.3 的六个成员，把报文细节收进 <code>Protocol/</code>。</li>
+      <li>补齐 <code>CapabilityProvider</code> 的 <code>formFields</code> 与 <code>addressMeta</code>，让前端能自动出表单。</li>
+      <li>本地编译 + 手动 <code>publish</code>，把产物目录放进 <code>Components\</code>，在 <code>appsettings.json</code> 的 <code>TaskComponents</code> 加一条。</li>
+      <li>启动后验证四件事：<code>cmd_get_driver_descriptor</code> 有回包；添加驱动能连上；点位能读到值；写一个可写点位能落下去。</li>
+    </ol>
+
+    <h3>3.7 常见坑</h3>
+    <table class="tbl compact">
+      <tr><th style="width:240px">现象</th><th>原因 / 处理</th></tr>
+      <tr><td>读上来的值差 10 倍 / 变成天文数字</td><td>字节序或字序（ABCD/CDAB/BADC/DCBA）不对；浮点要按设备手册确认字序，别默认大端</td></tr>
+      <tr><td>一批 20 个点位里 1 个错，整批都没值</td><td><code>ReadTagsCore</code> 里没用“逐点降级”；要求：失败点单独标 <code>Bad</code>，其余照常返回</td></tr>
+      <tr><td>设备响应慢，采集周期被拖长</td><td>没做连续地址合并；一地址一请求会导致 N 次往返。先按区+地址排序合并成块</td></tr>
+      <tr><td>改了配置但驱动还是老参数</td><td>没实现 <code>ApplyDriverConfig</code>，或写完配置没发 <code>event_write_driverconfig</code>（由持久化组件发）</td></tr>
+      <tr><td>写值后界面值不变</td><td>写入成功后要重读回填并发布 <code>event_data_collect</code>，否则要等下一轮轮询</td></tr>
+    </table>
+  </section>
+  <!-- ============ 4 组件包 ============ -->
+  <section id="package">
+    <h2><span class="no">04</span>组件包的打包与使用</h2>
+    <p class="lead">组件之所以能“上传即用”，靠的是三条硬约定：命名推导入口类、publish 时剔除公共依赖、包内自带 component.json。</p>
+
+    <h3>4.1 命名就是契约</h3>
+    <p><code>GatewayBG\Directory.Build.targets</code> 按项目名推导入口类全名，编译产物里会写进程序集元数据，宿主据此反射找入口：</p>
+    <table class="tbl">
+      <tr><th style="width:340px">项目名</th><th>推导出的入口类</th></tr>
+      <tr><td><code>XYSJ_Task_Component_&lt;Name&gt;</code></td><td><code>&lt;项目名&gt;.Worker_&lt;Name&gt;</code>　例：<code>XYSJ_Task_Component_Alarm</code> → <code>…Alarm.Worker_Alarm</code></td></tr>
+      <tr><td><code>XYSJ_Task_Driver_&lt;Name&gt;</code></td><td><code>&lt;项目名&gt;.Worker_&lt;Name&gt;</code>　例：<code>XYSJ_Task_Driver_ModbusTCP</code> → <code>…ModbusTCP.Worker_ModbusTCP</code></td></tr>
+      <tr><td>例外：<code>XYSJ_Task_Component_CameraCapture_Local</code><br><code>XYSJ_Task_Component_CameraCapture_Network</code></td><td><code>Worker_CameraCaptureLocal</code> / <code>Worker_CameraCaptureNetwork</code>（名字里的下划线不参与拼接）</td></tr>
+      <tr><td>非组件项目（不打组件包）</td><td><code>XYSJ_Worker</code>、<code>XYSJ_Commons</code>、<code>XYSJ_Task_Driver_Common</code>、<code>XYSJ_Task_Center</code>、<code>XYSJ_Task_OTA</code>、<code>XYSJ_Tool_LicenseSign</code></td></tr>
+    </table>
+    <div class="warn">
+      <span class="h">改项目名 = 改入口类名</span>
+      项目改名后如果入口类没跟着改，编译期不报错、运行时组件起不来，日志里只有一句“找不到入口类型”。所以新组件<b>先定名字，再写代码</b>。
+    </div>
+
+    <h3>4.2 publish 之后自动做了什么</h3>
+    <p><code>Component.Common.targets</code> 在 <code>Publish</code> 目标之后挂了一串后处理，顺序不能乱：</p>
+    <ol class="steps">
+      <li>删除输出目录里的<b>公共依赖</b> dll / pdb（黑名单见 4.3）——它们由宿主提供，包里不许带。</li>
+      <li>枚举剩余 dll，判定为<b>私有依赖</b>（组件真正自用的第三方库）。</li>
+      <li>做一次泄漏校验：若还有公共依赖残留，<b>直接构建失败</b>，而不是留到现场踩坑。</li>
+      <li>生成 <code>component.json</code>：<code>name</code> / <code>version</code> / <code>entryType</code> / <code>privateDeps</code> / <code>sharedDeps</code>。</li>
+    </ol>
+    <pre><code>{
+  "name": "XYSJ_Task_Driver_ModbusTCP",
+  "version": "1.1.0",
+  "entryType": "XYSJ_Task_Driver_ModbusTCP.Worker_ModbusTCP",
+  "privateDeps": [],
+  "sharedDeps": ["XYSJ_Worker", "XYSJ_Commons", "Newtonsoft.Json", "NLog", "NetMQ"]
+}</code></pre>
+
+    <h3>4.3 公共依赖黑名单</h3>
+    <table class="tbl compact">
+      <tr><th style="width:330px">程序集</th><th>为什么必须共享</th></tr>
+      <tr><td><code>XYSJ_Worker</code>、<code>XYSJ_Commons</code></td><td>框架契约与能力。各带一份会出现“接口类型不是同一个类型”的经典错误</td></tr>
+      <tr><td><code>Newtonsoft.Json</code></td><td>总线报文序列化，版本不一致会导致字段解析差异</td></tr>
+      <tr><td><code>NLog</code></td><td>全进程一套日志配置与文件句柄</td></tr>
+      <tr><td><code>NetMQ</code></td><td>ZeroMQ 客户端，重复加载会争抢 socket</td></tr>
+      <tr><td><code>Microsoft.Data.Sqlite</code></td><td>原生库只允许一份，否则句柄/锁异常</td></tr>
+      <tr><td><code>Microsoft.Extensions.Configuration</code>（含 .Abstractions / .Json）</td><td>配置根对象由宿主注入</td></tr>
+      <tr><td><code>System.Management</code></td><td>WMI 依赖，共享即可</td></tr>
+    </table>
+    <p class="tagline">新增公共依赖时必须同时改三处：<code>ComponentPackage.SharedAssemblies</code>、<code>Component.Common.targets</code> 的黑名单、<code>ComponentLoadContext</code> 的共享判定，否则打包与加载会不一致。</p>
+
+    <h3>4.4 包结构</h3>
+    <pre><code>XYSJ_Task_Component_MyFeature.zip
+└─ XYSJ_Task_Component_MyFeature/
+   ├─ component.json                 <span class="c">// 必须在根，或唯一一层包裹目录的根</span>
+   ├─ XYSJ_Task_Component_MyFeature.dll   <span class="c">// 主程序集，名字与 name 一致</span>
+   └─ &lt;私有依赖 dll…&gt;</code></pre>
+    <p>也支持直接上传单个 <code>.dll</code>（无私有依赖的场景）。上传接口只认 <code>.dll</code> 与 <code>.zip</code>，其它后缀在入口处就被拒。</p>
+
+    <h3>4.5 安装链路（上传 → 解析 → 注册 → 启动）</h3>
+    <div class="fig">
+      <div class="inner"><svg viewBox="0 0 1422 1131.4" width="1422" height="1131.4" role="img" aria-label="组件包安装链路时序图" xmlns="http://www.w3.org/2000/svg"><defs>
+    <marker id="ah-call-d5" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b4a8b"/></marker>
+    <marker id="ah-ret-d5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#93a3b5" stroke-width="1.5"/></marker>
+    <marker id="ah-evt-d5" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+  </defs><line x1="119" y1="90" x2="119" y2="1117.4" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="415" y1="90" x2="415" y2="1117.4" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="711" y1="90" x2="711" y2="1117.4" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="1007" y1="90" x2="1007" y2="1117.4" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="1303" y1="90" x2="1303" y2="1117.4" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><g><rect x="44" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#1f4b99" stroke-opacity="0.35"/><rect x="44" y="22" width="150" height="4" rx="2" fill="#1f4b99"/><text x="119" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">浏览器 UI</text><text x="119" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">MonitorTerminal 前端</text></g><g><rect x="340" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.35"/><rect x="340" y="22" width="150" height="4" rx="2" fill="#7c3aed"/><text x="415" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">/hub/tag·driver</text><text x="415" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">SignalR Hub</text></g><g><rect x="636" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#0b7285" stroke-opacity="0.35"/><rect x="636" y="22" width="150" height="4" rx="2" fill="#0b7285"/><text x="711" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">事件总线</text><text x="711" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">ZeroMQ :5560/:5562</text></g><g><rect x="932" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#b45309" stroke-opacity="0.35"/><rect x="932" y="22" width="150" height="4" rx="2" fill="#b45309"/><text x="1007" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">宿主容器</text><text x="1007" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">WorkerContainer</text></g><g><rect x="1228" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#c2410c" stroke-opacity="0.35"/><rect x="1228" y="22" width="150" height="4" rx="2" fill="#c2410c"/><text x="1303" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">组件实例</text><text x="1303" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">AssemblyLoadContext</text></g><rect x="24" y="116" width="1374" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="116" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="136" font-size="13" font-weight="700" fill="#1e3a5f">① 上传：先收下来，再判断能不能用</text><line x1="139" y1="199.2" x2="415" y2="199.2" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="130" cy="199.2" r="7.5" fill="#2b4a8b"/><text x="130" y="202.79999999999998" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">1</text><text x="277.0" y="172.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">signalr_upload_componentdll_req</tspan><tspan> </tspan></text><text x="277.0" y="189.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>{fileName, fileBase64}</tspan></text><line x1="435" y1="238.79999999999998" x2="711" y2="238.79999999999998" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="426" cy="238.79999999999998" r="7.5" fill="#2b4a8b"/><text x="426" y="242.39999999999998" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">2</text><text x="573.0" y="228.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">cmd_upload_componentdll</tspan></text><line x1="731" y1="278.4" x2="1007" y2="278.4" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="722" cy="278.4" r="7.5" fill="#2b4a8b"/><text x="722" y="282" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">3</text><text x="869.0" y="268.3" text-anchor="middle" font-size="12.5" fill="#14243a"></text><path d="M1023,297.4 H1083 V342.59999999999997 H1023" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="1019" cy="320" r="7.5" fill="#2b4a8b"/><text x="1019" y="323.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">4</text><text x="1097.0" y="315.7" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>只收 .dll / .zip；公共依赖 dll 直接拒收 → </tspan></text><text x="1097.0" y="332.3" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>落盘 uploads/</tspan></text><path d="M1023,360.59999999999997 H1083 V405.79999999999995 H1023" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="1019" cy="383.19999999999993" r="7.5" fill="#2b4a8b"/><text x="1019" y="386.79999999999995" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">5</text><text x="1097.0" y="378.9" text-anchor="start" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">.zip</tspan><tspan> 走 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">ComponentPackage.TryInspect</tspan><tspan>：</tspan></text><text x="1097.0" y="395.5" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>component.json / 主 dll / 依赖</tspan></text><line x1="987" y1="444.4" x2="415" y2="444.4" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="996" cy="444.4" r="7.5" fill="#2b4a8b"/><text x="996" y="448" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">6</text><text x="701.0" y="434.3" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>{savedPath, 包名, 版本, 入口类}</tspan></text><rect x="24" y="473.4" width="1374" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="473.4" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="493.4" font-size="13" font-weight="700" fill="#1e3a5f">② 解析：确认入口类与默认配置</text><line x1="139" y1="556.6" x2="415" y2="556.6" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="130" cy="556.6" r="7.5" fill="#2b4a8b"/><text x="130" y="560.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">7</text><text x="277.0" y="529.9" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">signalr_parse_componentdll_req</tspan><tspan> </tspan></text><text x="277.0" y="546.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>{savedPath}</tspan></text><line x1="435" y1="596.2" x2="711" y2="596.2" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="426" cy="596.2" r="7.5" fill="#2b4a8b"/><text x="426" y="599.8000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">8</text><text x="573.0" y="586.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">cmd_parse_componentdll</tspan></text><line x1="731" y1="635.8000000000001" x2="1007" y2="635.8000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="722" cy="635.8000000000001" r="7.5" fill="#2b4a8b"/><text x="722" y="639.4000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">9</text><text x="869.0" y="625.7" text-anchor="middle" font-size="12.5" fill="#14243a"></text><path d="M1023,654.8000000000001 H1083 V700.0000000000001 H1023" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="1019" cy="677.4000000000001" r="7.5" fill="#2b4a8b"/><text x="1019" y="681.0000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">10</text><text x="1097.0" y="673.1" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>解包到临时目录 → 反射找 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">IWorkerAction</tspan><tspan> + </tspan></text><text x="1097.0" y="689.7" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>内嵌 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">Worker_Config.json</tspan></text><line x1="987" y1="738.6000000000001" x2="415" y2="738.6000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="996" cy="738.6000000000001" r="7.5" fill="#2b4a8b"/><text x="996" y="742.2000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">11</text><text x="701.0" y="728.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>{className, assemblyFilePath, 配置模板} → 前端展示确认</tspan></text><rect x="24" y="767.6000000000001" width="1374" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="767.6000000000001" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="787.6000000000001" font-size="13" font-weight="700" fill="#1e3a5f">③ 注册与启动：新上下文，不影响在跑组件</text><line x1="139" y1="834.2000000000002" x2="415" y2="834.2000000000002" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="130" cy="834.2000000000002" r="7.5" fill="#2b4a8b"/><text x="130" y="837.8000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">12</text><text x="277.0" y="824.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">signalr_add_component_req</tspan><tspan> 确认注册</tspan></text><line x1="435" y1="890.4000000000002" x2="711" y2="890.4000000000002" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="426" cy="890.4000000000002" r="7.5" fill="#2b4a8b"/><text x="426" y="894.0000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">13</text><text x="573.0" y="863.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">cmd_add_component</tspan><tspan>（写 appsettings </tspan></text><text x="573.0" y="880.3" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>TaskComponents）</tspan></text><line x1="731" y1="930.0000000000002" x2="1007" y2="930.0000000000002" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="722" cy="930.0000000000002" r="7.5" fill="#2b4a8b"/><text x="722" y="933.6000000000003" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">14</text><text x="869.0" y="919.9" text-anchor="middle" font-size="12.5" fill="#14243a"></text><line x1="1027" y1="969.6000000000003" x2="1303" y2="969.6000000000003" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="1018" cy="969.6000000000003" r="7.5" fill="#2b4a8b"/><text x="1018" y="973.2000000000003" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">15</text><text x="1165.0" y="959.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>新建可回收上下文 → 加载主 dll → </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">Start()</tspan></text><line x1="1283" y1="1009.2000000000003" x2="1007" y2="1009.2000000000003" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="1292" cy="1009.2000000000003" r="7.5" fill="#2b4a8b"/><text x="1292" y="1012.8000000000003" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">16</text><text x="1145.0" y="999.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>组件运行中（端口就绪、状态上报）</tspan></text><line x1="987" y1="1048.8000000000002" x2="415" y2="1048.8000000000002" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="996" cy="1048.8000000000002" r="7.5" fill="#2b4a8b"/><text x="996" y="1052.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">17</text><text x="701.0" y="1038.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>{Code:0, 组件清单}</tspan></text><line x1="395" y1="1088.4" x2="119" y2="1088.4" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d5)"/><circle cx="404" cy="1088.4" r="7.5" fill="#2b4a8b"/><text x="404" y="1092" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">18</text><text x="257.0" y="1078.3" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">signalr_components_push</tspan><tspan> 列表更新</tspan></text></svg></div>
+      <div class="legend"><span><i class="c1"></i>指令（请求/调用）</span><span><i class="c2"></i>响应</span><span><i class="c3"></i>事件广播</span></div>
+      <div class="cap">图 5｜组件包安装全链路。前端只做三件事：传文件、要解析结果、确认注册；校验与隔离全部在宿主侧完成。</div>
+    </div>
+
+    <h3>4.6 校验规则（<code>ComponentPackage.TryInspect</code>）</h3>
+    <table class="tbl compact">
+      <tr><th style="width:250px">规则</th><th>失败表现</th></tr>
+      <tr><td><code>name</code> / <code>entryType</code> 非空</td><td>返回错误“component.json 缺少必要字段”，上传不落库</td></tr>
+      <tr><td>主程序集存在（<code>&lt;name&gt;.dll</code>）</td><td>“找不到主程序集”</td></tr>
+      <tr><td>包内不得含公共依赖</td><td>“包内包含公共依赖 X，请从项目中移除引用”，并删除已落盘文件</td></tr>
+      <tr><td><code>privateDeps</code> 不得声明公共依赖</td><td>同上，属配置写错</td></tr>
+      <tr><td>解包去包裹层、防路径穿越</td><td>含 <code>../</code> 的条目直接拒绝</td></tr>
+      <tr><td>目标目录被占用</td><td><code>ExtractWithFallback</code> 退到带时间戳的兄弟目录，避免覆盖正在运行的组件</td></tr>
+    </table>
+
+    <h3>4.7 上线前自检</h3>
+    <ul>
+      <li>产物目录里<b>没有</b> <code>XYSJ_Worker.dll</code> / <code>XYSJ_Commons.dll</code> / Newtonsoft 等公共依赖；</li>
+      <li><code>component.json</code> 的 <code>entryType</code> 与本机实际类型名完全一致（含命名空间）；</li>
+      <li>组件 <code>Start()</code> 在 3 秒内返回，<code>Stop()</code> 亦然；</li>
+      <li>组件在“无配置”情况下不崩：首次启动读不到配置节时应使用 <code>Worker_Config.json</code> 默认值；</li>
+      <li>日志不写敏感信息（IP、密码），并且用 <code>LogLevel</code> 控制级别而非直接删日志。</li>
+    </ul>
+  </section>
+
+  <!-- ============ 5 事件总线 ============ -->
+  <section id="bus">
+    <h2><span class="no">05</span>事件总线与指令报文</h2>
+    <p class="lead">总线上只有三种东西：请求、响应、事件。搞清这三者的命名与 <code>MessageId</code> 约定，就看懂了网关的一半。</p>
+
+    <h3>5.1 拓扑</h3>
+    <p><code>EventBusHelper</code> 初始化 ZeroMQ。出厂配置为 <b>Proxy 模式</b>：本进程既起一个代理（<code>proxy</code>），又作为普通客户端接入（把配置里的 <code>*</code> 换成 <code>127.0.0.1</code>）。</p>
+    <pre><code>"EventBus": {
+  "Mode": "Proxy",
+  "PublishEndpoint": "tcp://*:5560",     <span class="c">// 代理的发布端，客户端连这里发</span>
+  "SubscribeEndpoint": "tcp://*:5562"    <span class="c">// 代理的订阅端，客户端连这里收</span>
+}</code></pre>
+    <p>所有组件共用同一对端口，没有“私聊通道”。要定向到某个组件，靠报文里的业务主键（如 <code>componentId</code>、<code>driverType</code>）+ 组件自身的过滤逻辑，而不是靠端口。</p>
+
+    <h3>5.2 总线信封 <code>BusEvent</code></h3>
+    <table class="tbl compact">
+      <tr><th style="width:150px">字段</th><th style="width:130px">类型</th><th>说明</th></tr>
+      <tr><td><code>Topic</code></td><td>string</td><td>三个固定主题之一，见 5.3</td></tr>
+      <tr><td><code>SourceId</code></td><td>string</td><td>发送方组件 Id（便于排障时看是谁发的）</td></tr>
+      <tr><td><code>Timestamp</code></td><td>DateTime</td><td>发送时间（UTC）</td></tr>
+      <tr><td><code>EventType</code></td><td>string</td><td><code>cmd_xxx</code> / <code>event_xxx</code>，语义见 5.4</td></tr>
+      <tr><td><code>Payload</code></td><td>byte[]</td><td>UTF-8 JSON，结构由各自 <code>Commands</code> 常量与处理器约定</td></tr>
+      <tr><td><code>MessageId</code></td><td>string</td><td>请求-响应关联键。<b>响应必须原样带回</b></td></tr>
+    </table>
+
+    <h3>5.3 三个主题</h3>
+    <table class="tbl compact">
+      <tr><th style="width:260px">主题常量</th><th>承载</th><th style="width:220px">订阅方</th></tr>
+      <tr><td><code>gateway_cmd_request</code></td><td>指令请求（<code>cmd_*</code>）</td><td>目标组件</td></tr>
+      <tr><td><code>gateway_cmd_response</code></td><td>指令响应（<code>cmd_*</code>，同 <code>MessageId</code>）</td><td>发起方（Hub / 组件）</td></tr>
+      <tr><td><code>gateway_event</code></td><td>事件广播（<code>event_*</code>）</td><td>任意感兴趣者</td></tr>
+    </table>
+    <p>订阅支持通配（<code>Subscribe("*")</code> 可收全部流量），监控终端的“总线报文监视”就是靠它。生产代码里不要图省事订 <code>*</code>，会把无关流量都拉起来。</p>
+
+    <h3>5.4 一次指令的完整生命周期</h3>
+    <ol class="steps">
+      <li>发起方（Hub 或组件）构造 payload，生成 <code>MessageId</code>。</li>
+      <li><code>Publish("gateway_cmd_request", new BusEvent { EventType = "cmd_xxx", MessageId = id, Payload = json })</code>。</li>
+      <li>目标组件订阅到该 <code>EventType</code>，执行，组装 <code>{ Code, Message, Data }</code>。</li>
+      <li>以 <code>EventType = cmd_xxx</code>（同名）、同 <code>MessageId</code> 发到 <code>gateway_cmd_response</code>。</li>
+      <li>发起方在 <code>gateway_cmd_response</code> 上按 <code>MessageId</code> 匹配，命中则完成等待（SignalR 场景是 <code>_pending</code> 字典 + 定向 <code>ReplyAsync</code>）。</li>
+      <li>超时未回 → 报“指令超时”，前端提示重试。<b>不要</b>用“超时即重发”掩盖组件卡死。</li>
+    </ol>
+    <div class="warn">
+      <span class="h">广播型指令的坑</span>
+      <p style="margin:4px 0">若 payload 不带定位信息（例如不写 <code>driverType</code>），46 个驱动实例会<b>同时</b>响应同一条指令，先到的赢——结果不确定。<br>
+      正确做法：请求里必须带 <code>componentId</code> 或 <code>driverType</code>，组件先判断“是不是我的”，是才处理。</p>
+    </div>
+
+    <h3>5.5 指令总表</h3>
+    <h4>（1）组件管理 —— <code>WorkerCommands</code></h4>
+    <table class="tbl compact">
+      <tr><th style="width:270px">EventType</th><th>作用</th></tr>
+      <tr><td><code>cmd_read_components</code> / <code>cmd_read_component</code></td><td>列组件 / 查单个组件详情（状态、版本、入口类）</td></tr>
+      <tr><td><code>cmd_start_component</code> / <code>cmd_stop_component</code> / <code>cmd_restart_component</code></td><td>启停与重启</td></tr>
+      <tr><td><code>cmd_add_component</code> / <code>cmd_update_component</code> / <code>cmd_delete_component</code></td><td>注册、改配置、注销</td></tr>
+      <tr><td><code>cmd_set_componentloglevel</code></td><td>调整单组件日志级别</td></tr>
+      <tr><td><code>cmd_upload_componentdll</code></td><td>上传包（<code>fileName</code> + <code>fileBase64</code>，兼容 data URI）</td></tr>
+      <tr><td><code>cmd_parse_componentdll</code></td><td>解析包（<code>savedPath</code>），返回 <code>className</code>、<code>assemblyFilePath</code>、配置模板</td></tr>
+    </table>
+
+    <h4>（2）持久化 —— <code>PersistenceCommands</code></h4>
+    <table class="tbl compact">
+      <tr><th style="width:270px">EventType</th><th>作用</th></tr>
+      <tr><td><code>cmd_read_persistence</code></td><td>按 <code>BusinessType</code> 读表，支持条件、分页、字段过滤</td></tr>
+      <tr><td><code>cmd_write_persistence</code></td><td>按 <code>BusinessType</code> + <code>Op</code>（Add/Update/Delete/Batch…）写表</td></tr>
+      <tr><td><code>cmd_read_persistence</code> + <code>BusinessType=AIModel</code> / <code>AiCaptureSource</code>…</td><td>同一入口，走不同 DAL；新增业务表 = 加 DAL + 注册路由，不动指令层</td></tr>
+    </table>
+
+    <h4>（3）驱动与点位 —— <code>DriverCommands</code></h4>
+    <table class="tbl compact">
+      <tr><th style="width:270px">EventType</th><th>作用</th><th style="width:130px">典型发起方</th></tr>
+      <tr><td><code>cmd_get_driver_descriptor</code></td><td>取驱动类型描述（表单字段、地址写法、能力位）</td><td>添加驱动/点位弹窗</td></tr>
+      <tr><td><code>cmd_validate_driver_config</code></td><td>校验驱动配置，返回 <code>{valid, errors, normalized}</code></td><td>表单保存前</td></tr>
+      <tr><td><code>cmd_validate_tag</code></td><td>校验单个点位（地址、类型、量程、读写）</td><td>点位编辑</td></tr>
+      <tr><td><code>cmd_write_tagdata</code></td><td>向点位写值（实际下发到设备）</td><td>界面写入、平台下控</td></tr>
+      <tr><td><code>cmd_read_persistence</code> / <code>cmd_write_persistence</code></td><td>读写 <code>driver_config</code> / <code>tag_config</code>（<code>BusinessType=Driver/Tag</code>）</td><td>配置页</td></tr>
+    </table>
+
+    <h4>（4）网关与网络 —— <code>GatewayInfoCommands</code></h4>
+    <table class="tbl compact">
+      <tr><th style="width:270px">EventType</th><th>作用</th></tr>
+      <tr><td><code>cmd_read_netconfig</code> / <code>cmd_write_netconfig</code></td><td>读写网卡配置（写操作会触发重启网卡/整机）</td></tr>
+      <tr><td><code>cmd_read_gatewaystatus</code></td><td>CPU/内存/磁盘/温度/进程状态</td></tr>
+      <tr><td><code>cmd_read_gatewaytime</code> / <code>cmd_sync_gatewaytime</code></td><td>读时间 / 校准时间</td></tr>
+      <tr><td><code>cmd_control_log</code></td><td>日志级别、导出、清理</td></tr>
+      <tr><td><code>cmd_restart_gateway</code></td><td>重启网关（先回响应再重启）</td></tr>
+    </table>
+    <p class="tagline">AI 推理、视觉检测、相机、图像采集、OTA、历史查询等指令由各组件自己的 <code>*Commands</code> 类定义，命名遵循同一规律（<code>cmd_*</code>），查阅方法见 <a href="#appendix">附录 A</a>。</p>
+
+    <h3>5.6 事件总表</h3>
+    <table class="tbl compact">
+      <tr><th style="width:290px">EventType</th><th>发布方</th><th>含义</th></tr>
+      <tr><td><code>event_data_collect</code></td><td>驱动</td><td>一轮采集完成的点位值（最核心的数据事件）</td></tr>
+      <tr><td><code>event_data_report</code></td><td>数据上报</td><td>按策略筛选后的上报批（周期/变化/死区之后）</td></tr>
+      <tr><td><code>event_write_driverconfig</code></td><td>持久化</td><td>驱动配置已写库，驱动据此热更</td></tr>
+      <tr><td><code>event_write_tagconfig</code></td><td>持久化</td><td>点位配置已写库，驱动据此重建点位表</td></tr>
+      <tr><td><code>event_write_netconfig</code> / <code>event_write_platformconfig</code></td><td>持久化</td><td>网络 / 平台配置变更</td></tr>
+      <tr><td><code>event_write_modelconfig</code> / <code>event_write_recipeconfig</code> / <code>event_write_aicaptureconfig</code></td><td>持久化</td><td>模型 / 配方 / 采集源配置变更</td></tr>
+      <tr><td><code>event_driver_status</code></td><td>驱动</td><td>驱动在线/离线/重连中</td></tr>
+      <tr><td><code>event_components_config_changed</code></td><td>宿主</td><td>组件清单变更（增删改启停后）</td></tr>
+      <tr><td><code>event_gateway_heartbeat</code></td><td>网关信息</td><td>网关心跳（含版本、负载）</td></tr>
+      <tr><td><code>event_gateway_fault</code> / <code>event_platform_status</code></td><td>网关信息</td><td>硬件故障 / 平台连接状态</td></tr>
+      <tr><td><code>event_report_alarm</code> / <code>event_report_alarm_offline</code></td><td>报警</td><td>报警产生与离线补报</td></tr>
+      <tr><td><code>event_data_report_offline</code> / <code>event_data_changed</code></td><td>上报</td><td>断点补报 / 数据变更</td></tr>
+      <tr><td><code>network_status</code>（主题名）</td><td>持久化</td><td>网络状态主题，供平台通信侧订阅</td></tr>
+    </table>
+
+    <h3>5.7 报文样例</h3>
+    <pre><code><span class="c">// 请求：校验一个 ModbusTCP 点位（前端点“保存”前）</span>
+Topic      : gateway_cmd_request
+EventType  : cmd_validate_tag
+MessageId  : 5b0e7a3c-...
+SourceId   : monitor-terminal-default
+Payload    : {
+  "driverType": "ModbusTCP",
+  "tag": { "tag_id": "T001", "tag_name": "1#泵出口压力",
+           "address": "4.1000", "data_type": "float32",
+           "rw": "R", "scale": 0.01, "unit": "MPa" }
+}
+
+<span class="c">// 响应：驱动自校验后回包（EventType 与请求同名，MessageId 原样带回）</span>
+Topic      : gateway_cmd_response
+EventType  : cmd_validate_tag
+MessageId  : 5b0e7a3c-...
+Payload    : { "Code": 0, "Message": "ok",
+               "Data": { "valid": true, "errors": [], "normalized": { "address": "4.1000" } } }
+
+<span class="c">// 事件：一轮采集（驱动 → 全总线）</span>
+Topic      : gateway_event
+EventType  : event_data_collect
+SourceId   : driver-modbustcp-default
+Payload    : { "driverId": "d1", "tags": [
+                 { "tagId": "T001", "value": 1.234, "quality": "Good", "ts": "2026-06-12T10:00:01Z" },
+                 { "tagId": "T002", "value": null,  "quality": "Bad",  "ts": "2026-06-12T10:00:01Z" } ] }</code></pre>
+    <p><code>Code</code> 约定：<code>0</code> 成功；非 0 为业务错误，<code>Message</code> 必须是<b>给人看的中文短句</b>，不要把异常堆栈塞进去。</p>
+  </section>
+
+  <!-- ============ 6 SignalR ============ -->
+  <section id="signalr">
+    <h2><span class="no">06</span>管理终端 SignalR 与指令报文</h2>
+    <p class="lead">SignalR 层是“翻译官”：把前端的 WebSocket 调用翻成一条总线指令，再把组件的回包翻回给发起的那一个连接。</p>
+
+    <h3>6.1 连接地址</h3>
+    <table class="tbl compact">
+      <tr><th style="width:180px">Hub 路径</th><th style="width:250px">Hub 类</th><th>管的数据</th></tr>
+      <tr><td><code>/hub/tag</code></td><td>TagHub</td><td>点位列表、详情、增删改、校验、读写值、实时值推送</td></tr>
+      <tr><td><code>/hub/driver</code></td><td>DriverHub</td><td>驱动列表、详情、增删改、类型描述、配置校验</td></tr>
+      <tr><td><code>/hub/alarm</code></td><td>AlarmHub</td><td>报警查询、统计、确认/清除、报警推送</td></tr>
+      <tr><td><code>/hub/platform</code></td><td>PlatformConfigHub</td><td>平台连接配置、连通性测试</td></tr>
+      <tr><td><code>/hub/network</code></td><td>NetworkConfigHub</td><td>网卡配置读写</td></tr>
+      <tr><td><code>/hub/gateway</code></td><td>GatewayHub</td><td>总览、状态、时间同步、重启、日志、组件、OTA、历史查询</td></tr>
+      <tr><td><code>/hub/component</code></td><td>ComponentHub</td><td>组件列表、启停重启、上传/解析/注册包</td></tr>
+      <tr><td><code>/hub/history</code></td><td>HistoryHub</td><td>历史趋势查询</td></tr>
+      <tr><td><code>/hub/assistant</code></td><td>AssistantHub</td><td>AI 助手会话</td></tr>
+      <tr><td><code>/hub/aimodel</code></td><td>AiModelHub</td><td>模型增删改、文件保存、使用情况、状态与最新结果</td></tr>
+      <tr><td><code>/hub/camera</code></td><td>CameraHub</td><td>相机台账、批量应用、播放地址</td></tr>
+      <tr><td><code>/hub/ai-capture</code></td><td>AiCaptureHub</td><td>图像采集源、采集状态与占用</td></tr>
+      <tr><td><code>/hub/visioninspect</code></td><td>VisionInspectHub</td><td>配方、ROI、标定、模板、检测触发与结果</td></tr>
+    </table>
+
+    <h3>6.2 信封与命名规则</h3>
+    <table class="tbl compact">
+      <tr><th style="width:200px">约定</th><th>说明</th></tr>
+      <tr><td>请求信封</td><td><code>{ MessageId, Payload }</code>。<code>MessageId</code> 由前端生成（UUID），<b>必须唯一</b>，用于并发请求的多路复用</td></tr>
+      <tr><td>请求名</td><td><code>signalr_&lt;动作&gt;_&lt;对象&gt;_req</code>，如 <code>signalr_query_tags_req</code>、<code>signalr_add_driver_req</code></td></tr>
+      <tr><td>响应名</td><td>把 <code>_req</code> 换成 <code>_res</code>（<code>HubBase.ToResponseEventType</code>），如 <code>signalr_query_tags_res</code></td></tr>
+      <tr><td>响应体</td><td><code>{ code, message, data }</code>，与总线 <code>{Code,Message,Data}</code> 一一对应</td></tr>
+      <tr><td>推送名</td><td><code>signalr_&lt;对象&gt;_push</code>，无需请求，前端 <code>connection.on(...)</code> 订阅</td></tr>
+      <tr><td>分页</td><td>统一用 <code>BuildPagedQuery</code>：<code>{ page, pageSize, filters, sort }</code></td></tr>
+    </table>
+
+    <h3>6.3 HubBase 的五个核心动作</h3>
+    <table class="tbl compact">
+      <tr><th style="width:230px">方法</th><th>用途</th></tr>
+      <tr><td><code>ForwardAsync(signalrReq, busEvent, payload, messageId)</code></td><td>把请求转成总线指令，并以 <code>MessageId</code> 在 <code>_pending</code> 里登记 <code>{ 请求名, connectionId }</code></td></tr>
+      <tr><td><code>OnCommandResponse(BusEvent)</code></td><td>总线响应回来时按 <code>MessageId</code> 找到登记项，调 <code>ReplyAsync</code> 定向回原连接，然后移除登记</td></tr>
+      <tr><td><code>ReplyAsync(req, messageId, connectionId, code, message, data)</code></td><td>给指定连接回 <code>_res</code></td></tr>
+      <tr><td><code>RejectAsync(req, messageId, message)</code></td><td>参数/权限不合法时<b>本地直接拒</b>，不打扰总线（省一次往返）</td></tr>
+      <tr><td><code>PublishCommand / PushAsync</code></td><td>只发不收的指令 / 主动推送</td></tr>
+    </table>
+    <div class="tip">
+      <span class="h">为什么要 MessageId 而不是“一次一个请求”</span>
+      同一个页面会同时发“查点位”“查驱动”“查报警”，三条指令可能同时在路上。没有 <code>MessageId</code>，响应就分不清该给谁——尤其在多浏览器并发时。
+    </div>
+
+    <h3>6.4 一次调用的九步链路</h3>
+    <ol class="steps">
+      <li>前端 <code>connection.invoke("signalr_query_tags_req", { messageId, payload })</code>。</li>
+      <li>Hub 方法校验参数（不合法 → <code>RejectAsync</code>，结束）。</li>
+      <li><code>ForwardAsync</code> → 总线 <code>cmd_read_persistence</code>（<code>BusinessType=Tag</code>）。</li>
+      <li>持久化组件查 SQLite，回 <code>gateway_cmd_response</code>。</li>
+      <li><code>OnCommandResponse</code> 匹配 <code>MessageId</code>，调用 <code>ReplyAsync</code>。</li>
+      <li>前端收到 <code>signalr_query_tags_res</code>，渲染表格。</li>
+      <li>数据变化时，TagHub 订阅 <code>event_data_collect</code>，按窗口聚合。</li>
+      <li><code>PushAsync</code> → <code>signalr_tagdata_push</code>。</li>
+      <li>前端就地刷新那一格数值，不重查列表。</li>
+    </ol>
+
+    <h3>6.5 请求清单（按业务分组）</h3>
+    <p class="tagline">以下均为 <code>…_req</code>，对应响应为 <code>…_res</code>；清单与 <code>MonitorTerminalSignalRCommands.cs</code> 同步维护。</p>
+    <table class="tbl compact">
+      <tr><th style="width:110px">分组</th><th>请求名</th></tr>
+      <tr><td>点位</td><td><code>signalr_query_tags</code> · <code>signalr_detail_tag</code> · <code>signalr_add_tag</code> · <code>signalr_edit_tag</code> · <code>signalr_delete_tag</code> · <code>signalr_validate_tag</code> · <code>signalr_readdata_tag</code> · <code>signalr_writedata_tag</code></td></tr>
+      <tr><td>驱动</td><td><code>signalr_query_drivers</code> · <code>signalr_detail_driver</code> · <code>signalr_add_driver</code> · <code>signalr_edit_driver</code> · <code>signalr_delete_driver</code> · <code>signalr_query_drivertypes</code> · <code>signalr_validate_driverconfig</code></td></tr>
+      <tr><td>报警</td><td><code>signalr_query_alarms</code> · <code>signalr_query_alarmstatistics</code></td></tr>
+      <tr><td>平台</td><td><code>signalr_query_platformconfig</code> · <code>signalr_edit_platformconfig</code> · <code>signalr_test_platformconnection</code></td></tr>
+      <tr><td>网络</td><td><code>signalr_query_netconfig</code> · <code>signalr_edit_netconfig</code></td></tr>
+      <tr><td>网关</td><td><code>signalr_query_gatewayoverview</code> · <code>signalr_query_gatewaystatus</code> · <code>signalr_query_gatewaytime</code> · <code>signalr_sync_gatewaytime</code> · <code>signalr_restart_gateway</code> · <code>signalr_control_log</code></td></tr>
+      <tr><td>组件</td><td><code>signalr_query_components</code> · <code>signalr_detail_component</code> · <code>signalr_start_component</code> · <code>signalr_stop_component</code> · <code>signalr_restart_component</code> · <code>signalr_add_component</code> · <code>signalr_update_component</code> · <code>signalr_delete_component</code> · <code>signalr_set_componentloglevel</code> · <code>signalr_upload_componentdll</code> · <code>signalr_parse_componentdll</code></td></tr>
+      <tr><td>OTA</td><td><code>signalr_query_otastatus</code> · <code>signalr_query_otahistory</code> · <code>signalr_start_otaupdate</code></td></tr>
+      <tr><td>历史</td><td><code>signalr_query_history</code></td></tr>
+      <tr><td>AI 模型</td><td><code>signalr_query_aimodels</code> · <code>signalr_add_aimodel</code> · <code>signalr_edit_aimodel</code> · <code>signalr_delete_aimodel</code> · <code>signalr_save_aimodelfile</code> · <code>signalr_query_aimodelusage</code> · <code>signalr_query_aimodelstatus</code> · <code>signalr_query_aimodellatestresult</code></td></tr>
+      <tr><td>相机</td><td><code>signalr_query_cameras</code> · <code>signalr_add_camera</code> · <code>signalr_edit_camera</code> · <code>signalr_delete_camera</code> · <code>signalr_apply_cameras</code> · <code>signalr_camera_play_urls</code></td></tr>
+      <tr><td>图像采集</td><td><code>signalr_query_ai_capture_sources</code> · <code>signalr_add_ai_capture_source</code> · <code>signalr_edit_ai_capture_source</code> · <code>signalr_delete_ai_capture_source</code> · <code>signalr_query_ai_capture_status</code> · <code>signalr_query_ai_capture_usage</code></td></tr>
+      <tr><td>视觉检测</td><td><code>signalr_query_vision_recipes</code> · <code>signalr_add_vision_recipe</code> · <code>signalr_edit_vision_recipe</code> · <code>signalr_delete_vision_recipe</code> · <code>signalr_query_vision_rois</code> · <code>signalr_save_vision_rois</code> · <code>signalr_delete_vision_roi</code> · <code>signalr_query_vision_calibrations</code> · <code>signalr_add_vision_calibration</code> · <code>signalr_edit_vision_calibration</code> · <code>signalr_delete_vision_calibration</code> · <code>signalr_vision_inspect_status</code> · <code>signalr_vision_inspect_reload</code> · <code>signalr_vision_inspect_scan</code> · <code>signalr_vision_inspect_inspect</code> · <code>signalr_vision_inspect_evaluate</code> · <code>signalr_vision_inspect_usage</code> · <code>signalr_save_vision_template</code> · <code>signalr_save_vision_reference</code> · <code>signalr_query_vision_reference</code> · <code>signalr_publish_vision_recipe</code> · <code>signalr_vision_inspect_validate</code> · <code>signalr_vision_inspect_trigger</code> · <code>signalr_query_vision_latest_result</code></td></tr>
+      <tr><td>助手</td><td><code>assistant_chat_req</code> · <code>assistant_clear_req</code>（不带 <code>signalr_</code> 前缀）</td></tr>
+    </table>
+
+    <h3>6.6 推送清单</h3>
+    <table class="tbl compact">
+      <tr><th style="width:290px">推送名</th><th>来源组件</th><th>触发</th></tr>
+      <tr><td><code>signalr_tagdata_push</code></td><td>TagHub</td><td>采集值变化（窗口聚合后）</td></tr>
+      <tr><td><code>signalr_alarms_push</code></td><td>AlarmHub</td><td>新报警 / 恢复 / 确认</td></tr>
+      <tr><td><code>signalr_components_push</code></td><td>ComponentHub</td><td>组件清单、状态变化</td></tr>
+      <tr><td><code>signalr_otaprogress_push</code></td><td>GatewayHub</td><td>升级进度</td></tr>
+      <tr><td><code>signalr_gateway_heartbeat_push</code></td><td>GatewayHub</td><td>心跳与负载</td></tr>
+      <tr><td><code>signalr_eventbus_messages_push</code></td><td>调试页</td><td>总线报文监视</td></tr>
+      <tr><td><code>signalr_vision_inspect_result_push</code> / <code>…_status_push</code></td><td>VisionInspectHub</td><td>检测结果 / 运行状态</td></tr>
+      <tr><td><code>signalr_ai_inference_result_push</code> / <code>signalr_ai_capture_status_push</code></td><td>AiModelHub / AiCaptureHub</td><td>推理结果 / 采集状态</td></tr>
+    </table>
+
+    <h3>6.7 前端约定</h3>
+    <ul>
+      <li>一条 <code>invoke</code> 只等一个 <code>_res</code>；超时自己兜（建议 10s，写入类 15s）。</li>
+      <li>不要在 <code>_push</code> 里做全量重查，否则页面会被推送打爆；只更新对应行/格。</li>
+      <li>断线重连后，先重发一次当前页的查询，再恢复订阅——别假设推送会补发。</li>
+      <li>错误提示直接用 <code>_res.message</code>，不要自己编文案。</li>
+    </ul>
+  </section>
+
+  <!-- ============ 7 工作流 ============ -->
+  <section id="flow">
+    <h2><span class="no">07</span>核心功能工作流</h2>
+    <p class="lead">五张时序图覆盖日常 90% 的问题定位：配置、采集、写入、上报告警、装组件。以 ModbusTCP 为例，其它协议同构。</p>
+
+    <h3>7.1 点位与驱动的配置链路</h3>
+    <p>配置类操作有一个共同结构：<b>前端表单 → 校验 → 落库 → 事件通知 → 驱动热更</b>。校验必须由驱动做（只有它知道地址怎么写），落库只有持久化组件能做，驱动靠事件感知变化。</p>
+    <div class="fig">
+      <div class="inner"><svg viewBox="0 0 1438 1241" width="1438" height="1241" role="img" aria-label="驱动与点位配置链路时序图" xmlns="http://www.w3.org/2000/svg"><defs>
+    <marker id="ah-call-d1" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b4a8b"/></marker>
+    <marker id="ah-ret-d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#93a3b5" stroke-width="1.5"/></marker>
+    <marker id="ah-evt-d1" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+  </defs><line x1="119" y1="90" x2="119" y2="1227" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="419" y1="90" x2="419" y2="1227" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="719" y1="90" x2="719" y2="1227" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="1019" y1="90" x2="1019" y2="1227" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="1319" y1="90" x2="1319" y2="1227" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><g><rect x="44" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#1f4b99" stroke-opacity="0.35"/><rect x="44" y="22" width="150" height="4" rx="2" fill="#1f4b99"/><text x="119" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">浏览器 UI</text><text x="119" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">MonitorTerminal 前端</text></g><g><rect x="344" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.35"/><rect x="344" y="22" width="150" height="4" rx="2" fill="#7c3aed"/><text x="419" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">/hub/tag·driver</text><text x="419" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">SignalR Hub</text></g><g><rect x="644" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#0b7285" stroke-opacity="0.35"/><rect x="644" y="22" width="150" height="4" rx="2" fill="#0b7285"/><text x="719" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">事件总线</text><text x="719" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">ZeroMQ :5560/:5562</text></g><g><rect x="944" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#4b5563" stroke-opacity="0.35"/><rect x="944" y="22" width="150" height="4" rx="2" fill="#4b5563"/><text x="1019" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">持久化组件</text><text x="1019" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">persistence-default</text></g><g><rect x="1244" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#2b7a4b" stroke-opacity="0.35"/><rect x="1244" y="22" width="150" height="4" rx="2" fill="#2b7a4b"/><text x="1319" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">驱动实例</text><text x="1319" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">driver-modbustcp</text></g><rect x="24" y="116" width="1390" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="116" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="136" font-size="13" font-weight="700" fill="#1e3a5f">① 取能力：驱动类型与表单由驱动自己声明</text><line x1="139" y1="182.6" x2="419" y2="182.6" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="130" cy="182.6" r="7.5" fill="#2b4a8b"/><text x="130" y="186.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">1</text><text x="279.0" y="172.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">signalr_query_drivertypes_req</tspan></text><line x1="439" y1="238.8" x2="719" y2="238.8" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="430" cy="238.8" r="7.5" fill="#2b4a8b"/><text x="430" y="242.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">2</text><text x="579.0" y="212.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">cmd_get_driver_descriptor</tspan><tspan>（按 </tspan></text><text x="579.0" y="228.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>componentId 定向）</tspan></text><line x1="739" y1="278.40000000000003" x2="1319" y2="278.40000000000003" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="730" cy="278.40000000000003" r="7.5" fill="#2b4a8b"/><text x="730" y="282.00000000000006" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">3</text><text x="1029.0" y="268.3" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>仅目标驱动处理，其余忽略</tspan></text><path d="M1303,297.40000000000003 H1243 V326.00000000000006 H1303" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="1307" cy="311.70000000000005" r="7.5" fill="#2b4a8b"/><text x="1307" y="315.30000000000007" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">4</text><text x="1229.0" y="315.7" text-anchor="end" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">GetDescriptor()</tspan><tspan> → formFields / addressMeta / 能力位</tspan></text><line x1="1299" y1="364.6000000000001" x2="419" y2="364.6000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="1308" cy="364.6000000000001" r="7.5" fill="#2b4a8b"/><text x="1308" y="368.2000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">5</text><text x="859.0" y="354.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>{driverType, ui, addresses}</tspan></text><line x1="399" y1="404.2000000000001" x2="119" y2="404.2000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="408" cy="404.2000000000001" r="7.5" fill="#2b4a8b"/><text x="408" y="407.8000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">6</text><text x="259.0" y="394.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>types[] → 渲染类型下拉与表单（不写死协议名）</tspan></text><rect x="24" y="433.2000000000001" width="1390" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="433.2000000000001" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="453.2000000000001" font-size="13" font-weight="700" fill="#1e3a5f">② 校验：地址语法只有驱动知道</text><line x1="139" y1="516.4000000000001" x2="419" y2="516.4000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="130" cy="516.4000000000001" r="7.5" fill="#2b4a8b"/><text x="130" y="520.0000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">7</text><text x="279.0" y="489.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">signalr_validate_driverconfig_req</tspan><tspan> </tspan></text><text x="279.0" y="506.3" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>{driverType, config}</tspan></text><line x1="439" y1="556.0000000000001" x2="719" y2="556.0000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="430" cy="556.0000000000001" r="7.5" fill="#2b4a8b"/><text x="430" y="559.6000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">8</text><text x="579.0" y="545.9" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">cmd_validate_driver_config</tspan></text><line x1="739" y1="595.6000000000001" x2="1319" y2="595.6000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="730" cy="595.6000000000001" r="7.5" fill="#2b4a8b"/><text x="730" y="599.2000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">9</text><text x="1029.0" y="585.5" text-anchor="middle" font-size="12.5" fill="#14243a"></text><path d="M1303,614.6000000000001 H1243 V643.2000000000002 H1303" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="1307" cy="628.9000000000001" r="7.5" fill="#2b4a8b"/><text x="1307" y="632.5000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">10</text><text x="1229.0" y="632.9" text-anchor="end" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">ValidateDriverConfig()</tspan><tspan>：必填 / 范围 / 地址正则</tspan></text><line x1="1299" y1="681.8000000000002" x2="419" y2="681.8000000000002" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="1308" cy="681.8000000000002" r="7.5" fill="#2b4a8b"/><text x="1308" y="685.4000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">11</text><text x="859.0" y="671.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>{valid, errors[], normalized} → 表单内联提示</tspan></text><rect x="24" y="710.8000000000002" width="1390" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="710.8000000000002" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="730.8000000000002" font-size="13" font-weight="700" fill="#1e3a5f">③ 落库：只有持久化组件能写 SQLite</text><line x1="139" y1="794.0000000000002" x2="419" y2="794.0000000000002" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="130" cy="794.0000000000002" r="7.5" fill="#2b4a8b"/><text x="130" y="797.6000000000003" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">12</text><text x="279.0" y="767.3" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">signalr_add_driver_req</tspan><tspan> {driverType, </tspan></text><text x="279.0" y="783.9" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>name, config}</tspan></text><line x1="439" y1="850.2000000000003" x2="719" y2="850.2000000000003" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="430" cy="850.2000000000003" r="7.5" fill="#2b4a8b"/><text x="430" y="853.8000000000003" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">13</text><text x="579.0" y="823.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">cmd_write_persistence</tspan></text><text x="579.0" y="840.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>（BusinessType=Driver）</tspan></text><line x1="739" y1="889.8000000000003" x2="1019" y2="889.8000000000003" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="730" cy="889.8000000000003" r="7.5" fill="#2b4a8b"/><text x="730" y="893.4000000000003" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">14</text><text x="879.0" y="879.7" text-anchor="middle" font-size="12.5" fill="#14243a"></text><path d="M1035,908.8000000000003 H1095 V937.4000000000003 H1035" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="1031" cy="923.1000000000004" r="7.5" fill="#2b4a8b"/><text x="1031" y="926.7000000000004" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">15</text><text x="1109.0" y="927.1" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>写 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">driver_config</tspan><tspan>，跑唯一约束校验</tspan></text><line x1="999" y1="976.0000000000003" x2="719" y2="976.0000000000003" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="1008" cy="976.0000000000003" r="7.5" fill="#2b4a8b"/><text x="1008" y="979.6000000000004" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">16</text><text x="859.0" y="965.9" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">event_write_driverconfig</tspan><tspan> 配置已变更</tspan></text><line x1="739" y1="1015.6000000000004" x2="1319" y2="1015.6000000000004" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="730" cy="1015.6000000000004" r="7.5" fill="#2b4a8b"/><text x="730" y="1019.2000000000004" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">17</text><text x="1029.0" y="1005.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>驱动订阅到变更：</tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">ApplyDriverConfig</tspan><tspan> + 重连</tspan></text><path d="M1303,1034.6000000000004 H1243 V1063.2000000000003 H1303" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="1307" cy="1048.9000000000003" r="7.5" fill="#2b4a8b"/><text x="1307" y="1052.5000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">18</text><text x="1229.0" y="1052.9" text-anchor="end" font-size="12.5" fill="#14243a"><tspan>建连接、装轮询、状态置在线</tspan></text><line x1="999" y1="1101.8000000000002" x2="419" y2="1101.8000000000002" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="1008" cy="1101.8000000000002" r="7.5" fill="#2b4a8b"/><text x="1008" y="1105.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">19</text><text x="709.0" y="1091.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>{Code:0, Message:"ok"}</tspan></text><line x1="399" y1="1141.4" x2="119" y2="1141.4" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d1)"/><circle cx="408" cy="1141.4" r="7.5" fill="#2b4a8b"/><text x="408" y="1145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">20</text><text x="259.0" y="1131.3" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>新增成功，刷新驱动列表</tspan></text><rect x="58" y="1162.4" width="1322" height="34.6" rx="8" fill="#fffaf0" stroke="#ecd9a8"/><rect x="58" y="1162.4" width="4" height="34.6" rx="2" fill="#d9a441"/><text x="78.0" y="1184.4" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>点位（tag）走完全相同的链路：</tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">query_tags</tspan><tspan> / </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">validate_tag</tspan><tspan> / </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">add_tag</tspan><tspan> → </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">cmd_validate_tag</tspan><tspan> → 写 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">tag_config</tspan><tspan> → </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">event_write_tagconfig</tspan><tspan> → 驱动重建点位表。</tspan></text></svg></div>
+      <div class="legend"><span><i class="c1"></i>指令（请求/调用）</span><span><i class="c2"></i>响应</span><span><i class="c3"></i>事件广播</span></div>
+      <div class="cap">图 1｜添加驱动 + 校验 + 落库 + 热更。点位（<code>tag</code>）走完全一样的路径，只是 <code>BusinessType</code> 从 Driver 换成 Tag。</div>
+    </div>
+    <div class="tip">
+      <span class="h">这一层的关键设计</span>
+      前端表单字段全部来自 <code>cmd_get_driver_descriptor</code>，不再写死 <code>&lt;option value="ModbusTCP"&gt;</code>。加一个协议，前端一行不改就能出现新选项、新表单、新地址提示。
+    </div>
+
+    <h3>7.2 采集与实时推送</h3>
+    <p>驱动按 <code>Interval</code> 跑一轮，结果发一次 <code>event_data_collect</code>。之后所有消费者各自订阅：上报做过滤、历史做落库、报警做判定、界面做推送。</p>
+    <div class="fig">
+      <div class="inner"><svg viewBox="0 0 1522 788.2000000000003" width="1522" height="788.2000000000003" role="img" aria-label="采集与实时推送链路时序图" xmlns="http://www.w3.org/2000/svg"><defs>
+    <marker id="ah-call-d2" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b4a8b"/></marker>
+    <marker id="ah-ret-d2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#93a3b5" stroke-width="1.5"/></marker>
+    <marker id="ah-evt-d2" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+  </defs><line x1="119" y1="90" x2="119" y2="774.2000000000003" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="333" y1="90" x2="333" y2="774.2000000000003" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="547" y1="90" x2="547" y2="774.2000000000003" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="761" y1="90" x2="761" y2="774.2000000000003" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="975" y1="90" x2="975" y2="774.2000000000003" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="1189" y1="90" x2="1189" y2="774.2000000000003" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="1403" y1="90" x2="1403" y2="774.2000000000003" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><g><rect x="44" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#2b7a4b" stroke-opacity="0.35"/><rect x="44" y="22" width="150" height="4" rx="2" fill="#2b7a4b"/><text x="119" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">驱动实例</text><text x="119" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">driver-modbustcp</text></g><g><rect x="258" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#0b7285" stroke-opacity="0.35"/><rect x="258" y="22" width="150" height="4" rx="2" fill="#0b7285"/><text x="333" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">事件总线</text><text x="333" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">ZeroMQ :5560/:5562</text></g><g><rect x="472" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#0369a1" stroke-opacity="0.35"/><rect x="472" y="22" width="150" height="4" rx="2" fill="#0369a1"/><text x="547" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">数据上报</text><text x="547" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">data-report</text></g><g><rect x="686" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#6b4ba1" stroke-opacity="0.35"/><rect x="686" y="22" width="150" height="4" rx="2" fill="#6b4ba1"/><text x="761" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">历史组件</text><text x="761" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">history</text></g><g><rect x="900" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#0f766e" stroke-opacity="0.35"/><rect x="900" y="22" width="150" height="4" rx="2" fill="#0f766e"/><text x="975" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">平台通信</text><text x="975" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">MQTT 上联</text></g><g><rect x="1114" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.35"/><rect x="1114" y="22" width="150" height="4" rx="2" fill="#7c3aed"/><text x="1189" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">/hub/tag·driver</text><text x="1189" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">SignalR Hub</text></g><g><rect x="1328" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#1f4b99" stroke-opacity="0.35"/><rect x="1328" y="22" width="150" height="4" rx="2" fill="#1f4b99"/><text x="1403" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">浏览器 UI</text><text x="1403" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">MonitorTerminal 前端</text></g><rect x="24" y="116" width="1474" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="116" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="136" font-size="13" font-weight="700" fill="#1e3a5f">① 采集：驱动按 Interval 跑一轮</text><path d="M135,162 H195 V190.6 H135" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d2)"/><circle cx="131" cy="176.3" r="7.5" fill="#2b4a8b"/><text x="131" y="179.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">1</text><text x="209.0" y="180.3" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>合并连续寄存器 → 一次读回一批点位</tspan></text><line x1="139" y1="229.2" x2="333" y2="229.2" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d2)"/><circle cx="130" cy="229.2" r="7.5" fill="#2b4a8b"/><text x="130" y="232.79999999999998" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">2</text><text x="236.0" y="219.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">event_data_collect</tspan></text><rect x="24" y="258.2" width="1474" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="258.2" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="278.2" font-size="13" font-weight="700" fill="#1e3a5f">② 加工：上报策略决定“哪些值值得发”</text><line x1="353" y1="324.8" x2="547" y2="324.8" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d2)"/><circle cx="344" cy="324.8" r="7.5" fill="#2b4a8b"/><text x="344" y="328.40000000000003" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">3</text><text x="450.0" y="314.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>上报组件订阅同一事件</tspan></text><path d="M563,343.8 H623 V372.40000000000003 H563" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d2)"/><circle cx="559" cy="358.1" r="7.5" fill="#2b4a8b"/><text x="559" y="361.70000000000005" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">4</text><text x="637.0" y="362.1" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>周期 / 变化策略 + 死区过滤，补质量位与时间戳</tspan></text><line x1="527" y1="411.00000000000006" x2="333" y2="411.00000000000006" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d2)"/><circle cx="536" cy="411.00000000000006" r="7.5" fill="#2b4a8b"/><text x="536" y="414.6000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">5</text><text x="430.0" y="400.9" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">event_data_report</tspan><tspan> 上报批</tspan></text><rect x="24" y="440.00000000000006" width="1474" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="440.00000000000006" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="460.00000000000006" font-size="13" font-weight="700" fill="#1e3a5f">③ 分发：三个消费者并行，互不阻塞</text><line x1="353" y1="506.6000000000001" x2="761" y2="506.6000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d2)"/><circle cx="344" cy="506.6000000000001" r="7.5" fill="#2b4a8b"/><text x="344" y="510.2000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">6</text><text x="557.0" y="496.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>批量写时序库，供趋势与报表</tspan></text><line x1="353" y1="546.2000000000002" x2="975" y2="546.2000000000002" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d2)"/><circle cx="344" cy="546.2000000000002" r="7.5" fill="#2b4a8b"/><text x="344" y="549.8000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">7</text><text x="664.0" y="536.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>MQTT 上报平台（断网进 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">offline_data</tspan><tspan>）</tspan></text><line x1="353" y1="585.8000000000002" x2="1189" y2="585.8000000000002" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d2)"/><circle cx="344" cy="585.8000000000002" r="7.5" fill="#2b4a8b"/><text x="344" y="589.4000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">8</text><text x="771.0" y="575.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>TagHub 按订阅窗聚合</tspan></text><path d="M1173,604.8000000000002 H1113 V633.4000000000002 H1173" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d2)"/><circle cx="1177" cy="619.1000000000001" r="7.5" fill="#2b4a8b"/><text x="1177" y="622.7000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">9</text><text x="1099.0" y="623.1" text-anchor="end" font-size="12.5" fill="#14243a"><tspan>只推订阅中的点位，按 connectionId 定向</tspan></text><line x1="1209" y1="688.6000000000003" x2="1403" y2="688.6000000000003" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d2)"/><circle cx="1200" cy="688.6000000000003" r="7.5" fill="#2b4a8b"/><text x="1200" y="692.2000000000003" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">10</text><text x="1306.0" y="661.9" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">signalr_tagdata_push</tspan><tspan> 就地</tspan></text><text x="1306.0" y="678.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>刷新那一格</tspan></text><rect x="58" y="709.6000000000003" width="1406" height="34.6" rx="8" fill="#fffaf0" stroke="#ecd9a8"/><rect x="58" y="709.6000000000003" width="4" height="34.6" rx="2" fill="#d9a441"/><text x="78.0" y="731.6" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>同一份采集数据被四路消费：历史、报警（见图 4）、平台上报、界面推送。任何一路慢下来只丢自己的数据，不会拖慢采集。</tspan></text></svg></div>
+      <div class="legend"><span><i class="c1"></i>指令（请求/调用）</span><span><i class="c2"></i>响应</span><span><i class="c3"></i>事件广播</span></div>
+      <div class="cap">图 2｜采集 → 加工 → 上报 → 推送。注意：只有驱动知道“怎么读设备”，其它组件看到的是同一份标准化数据。</div>
+    </div>
+
+    <h3>7.3 点位写入</h3>
+    <p>写入是全链路里唯一“逆向”的流程，也是最危险的操作，因此三道闸：前端二次确认、Hub 侧参数校验、驱动侧可写性与值域校验。</p>
+    <div class="fig">
+      <div class="inner"><svg viewBox="0 0 1438 840.8000000000002" width="1438" height="840.8000000000002" role="img" aria-label="点位写入链路时序图" xmlns="http://www.w3.org/2000/svg"><defs>
+    <marker id="ah-call-d3" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b4a8b"/></marker>
+    <marker id="ah-ret-d3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#93a3b5" stroke-width="1.5"/></marker>
+    <marker id="ah-evt-d3" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+  </defs><line x1="119" y1="90" x2="119" y2="826.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="419" y1="90" x2="419" y2="826.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="719" y1="90" x2="719" y2="826.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="1019" y1="90" x2="1019" y2="826.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="1319" y1="90" x2="1319" y2="826.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><g><rect x="44" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#1f4b99" stroke-opacity="0.35"/><rect x="44" y="22" width="150" height="4" rx="2" fill="#1f4b99"/><text x="119" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">浏览器 UI</text><text x="119" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">MonitorTerminal 前端</text></g><g><rect x="344" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.35"/><rect x="344" y="22" width="150" height="4" rx="2" fill="#7c3aed"/><text x="419" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">/hub/tag·driver</text><text x="419" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">SignalR Hub</text></g><g><rect x="644" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#0b7285" stroke-opacity="0.35"/><rect x="644" y="22" width="150" height="4" rx="2" fill="#0b7285"/><text x="719" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">事件总线</text><text x="719" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">ZeroMQ :5560/:5562</text></g><g><rect x="944" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#2b7a4b" stroke-opacity="0.35"/><rect x="944" y="22" width="150" height="4" rx="2" fill="#2b7a4b"/><text x="1019" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">驱动实例</text><text x="1019" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">driver-modbustcp</text></g><g><rect x="1244" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#8a5a00" stroke-opacity="0.35"/><rect x="1244" y="22" width="150" height="4" rx="2" fill="#8a5a00"/><text x="1319" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">现场设备</text><text x="1319" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">ModbusTCP Slave</text></g><rect x="24" y="116" width="1390" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="116" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="136" font-size="13" font-weight="700" fill="#1e3a5f">① 前置校验：写入不可撤销</text><path d="M135,162 H195 V190.6 H135" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="131" cy="176.3" r="7.5" fill="#2b4a8b"/><text x="131" y="179.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">1</text><text x="209.0" y="180.3" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>确认目标点位 → 二次确认弹窗</tspan></text><line x1="139" y1="229.2" x2="419" y2="229.2" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="130" cy="229.2" r="7.5" fill="#2b4a8b"/><text x="130" y="232.79999999999998" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">2</text><text x="279.0" y="219.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">signalr_writedata_tag_req</tspan></text><path d="M435,248.2 H495 V276.8 H435" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="431" cy="262.5" r="7.5" fill="#2b4a8b"/><text x="431" y="266.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">3</text><text x="509.0" y="266.5" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>参数与权限校验；不合法 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">RejectAsync</tspan><tspan> 直接拒</tspan></text><rect x="24" y="304.8" width="1390" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="304.8" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="324.8" font-size="13" font-weight="700" fill="#1e3a5f">② 下发：驱动是唯一能碰设备的一层</text><line x1="439" y1="371.40000000000003" x2="719" y2="371.40000000000003" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="430" cy="371.40000000000003" r="7.5" fill="#2b4a8b"/><text x="430" y="375.00000000000006" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">4</text><text x="579.0" y="361.3" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">cmd_write_tagdata</tspan></text><line x1="739" y1="411.00000000000006" x2="1019" y2="411.00000000000006" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="730" cy="411.00000000000006" r="7.5" fill="#2b4a8b"/><text x="730" y="414.6000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">5</text><text x="879.0" y="400.9" text-anchor="middle" font-size="12.5" fill="#14243a"></text><path d="M1035,430.00000000000006 H1095 V458.6000000000001 H1035" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="1031" cy="444.30000000000007" r="7.5" fill="#2b4a8b"/><text x="1031" y="447.9000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">6</text><text x="1109.0" y="448.3" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>校验可写位 / 值域 / 枚举 → 不通过立即回错</tspan></text><line x1="1039" y1="497.2000000000001" x2="1319" y2="497.2000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="1030" cy="497.2000000000001" r="7.5" fill="#2b4a8b"/><text x="1030" y="500.8000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">7</text><text x="1179.0" y="487.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>组帧下发：FC06 / FC16 + 地址 + 值</tspan></text><line x1="1299" y1="536.8000000000001" x2="1019" y2="536.8000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="1308" cy="536.8000000000001" r="7.5" fill="#2b4a8b"/><text x="1308" y="540.4000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">8</text><text x="1159.0" y="526.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>正常响应 / 异常码 0x02、0x04 …</tspan></text><rect x="24" y="565.8000000000001" width="1390" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="565.8000000000001" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="585.8000000000001" font-size="13" font-weight="700" fill="#1e3a5f">③ 回填：写完必须让界面立刻看到</text><path d="M1035,611.8000000000001 H1095 V640.4000000000001 H1035" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="1031" cy="626.1000000000001" r="7.5" fill="#2b4a8b"/><text x="1031" y="629.7000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">9</text><text x="1109.0" y="630.1" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>回读校验 → 更新影子值，质量位置 Good</tspan></text><line x1="999" y1="679.0000000000001" x2="719" y2="679.0000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="1008" cy="679.0000000000001" r="7.5" fill="#2b4a8b"/><text x="1008" y="682.6000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">10</text><text x="859.0" y="668.9" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">event_data_collect</tspan><tspan>（值已变化）</tspan></text><line x1="699" y1="718.6000000000001" x2="419" y2="718.6000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="708" cy="718.6000000000001" r="7.5" fill="#2b4a8b"/><text x="708" y="722.2000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">11</text><text x="559.0" y="708.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>→ 推送 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">signalr_tagdata_push</tspan></text><line x1="999" y1="758.2000000000002" x2="419" y2="758.2000000000002" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="1008" cy="758.2000000000002" r="7.5" fill="#2b4a8b"/><text x="1008" y="761.8000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">12</text><text x="709.0" y="748.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>{Code:0, Message:"写入成功"}</tspan></text><line x1="399" y1="797.8000000000002" x2="119" y2="797.8000000000002" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d3)"/><circle cx="408" cy="797.8000000000002" r="7.5" fill="#2b4a8b"/><text x="408" y="801.4000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">13</text><text x="259.0" y="787.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>结果提示 + 该行数值刷新</tspan></text></svg></div>
+      <div class="legend"><span><i class="c1"></i>指令（请求/调用）</span><span><i class="c2"></i>响应</span><span><i class="c3"></i>事件广播</span></div>
+      <div class="cap">图 3｜写点位。任一环节拒绝都要回明确原因；写成功后必须回读并发布事件，否则界面要等下一轮轮询才更新。</div>
+    </div>
+
+    <h3>7.4 上报、历史与报警</h3>
+    <p>同一条采集事件，被三个后台消费者并行处理。这是网关“不丢数据”的底气，也是排查“平台没数据但界面有值”的入口。</p>
+    <div class="fig">
+      <div class="inner"><svg viewBox="0 0 1522 834.8000000000002" width="1522" height="834.8000000000002" role="img" aria-label="上报、历史与报警链路时序图" xmlns="http://www.w3.org/2000/svg"><defs>
+    <marker id="ah-call-d4" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b4a8b"/></marker>
+    <marker id="ah-ret-d4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#93a3b5" stroke-width="1.5"/></marker>
+    <marker id="ah-evt-d4" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+  </defs><line x1="119" y1="90" x2="119" y2="820.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="333" y1="90" x2="333" y2="820.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="547" y1="90" x2="547" y2="820.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="761" y1="90" x2="761" y2="820.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="975" y1="90" x2="975" y2="820.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="1189" y1="90" x2="1189" y2="820.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><line x1="1403" y1="90" x2="1403" y2="820.8000000000002" stroke="#c8d3e0" stroke-width="1.1" stroke-dasharray="4 5"/><g><rect x="44" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#2b7a4b" stroke-opacity="0.35"/><rect x="44" y="22" width="150" height="4" rx="2" fill="#2b7a4b"/><text x="119" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">驱动实例</text><text x="119" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">driver-modbustcp</text></g><g><rect x="258" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#0b7285" stroke-opacity="0.35"/><rect x="258" y="22" width="150" height="4" rx="2" fill="#0b7285"/><text x="333" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">事件总线</text><text x="333" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">ZeroMQ :5560/:5562</text></g><g><rect x="472" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#0369a1" stroke-opacity="0.35"/><rect x="472" y="22" width="150" height="4" rx="2" fill="#0369a1"/><text x="547" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">数据上报</text><text x="547" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">data-report</text></g><g><rect x="686" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#6b4ba1" stroke-opacity="0.35"/><rect x="686" y="22" width="150" height="4" rx="2" fill="#6b4ba1"/><text x="761" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">历史组件</text><text x="761" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">history</text></g><g><rect x="900" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#c0392b" stroke-opacity="0.35"/><rect x="900" y="22" width="150" height="4" rx="2" fill="#c0392b"/><text x="975" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">报警组件</text><text x="975" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">alarm</text></g><g><rect x="1114" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#0f766e" stroke-opacity="0.35"/><rect x="1114" y="22" width="150" height="4" rx="2" fill="#0f766e"/><text x="1189" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">平台通信</text><text x="1189" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">MQTT 上联</text></g><g><rect x="1328" y="22" width="150" height="58" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.35"/><rect x="1328" y="22" width="150" height="4" rx="2" fill="#7c3aed"/><text x="1403" y="49" text-anchor="middle" font-size="12.6" font-weight="700" fill="#14243a">/hub/tag·driver</text><text x="1403" y="66" text-anchor="middle" font-size="9.4" font-family="ui-monospace,Consolas,monospace" fill="#4a5b70">SignalR Hub</text></g><rect x="24" y="116" width="1474" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="116" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="136" font-size="13" font-weight="700" fill="#1e3a5f">① 采集入总线</text><line x1="139" y1="199.2" x2="333" y2="199.2" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d4)"/><circle cx="130" cy="199.2" r="7.5" fill="#2b4a8b"/><text x="130" y="202.79999999999998" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">1</text><text x="236.0" y="172.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">event_data_collect</tspan><tspan> 一轮点</tspan></text><text x="236.0" y="189.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>位值</tspan></text><line x1="353" y1="238.79999999999998" x2="547" y2="238.79999999999998" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d4)"/><circle cx="344" cy="238.79999999999998" r="7.5" fill="#2b4a8b"/><text x="344" y="242.39999999999998" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">2</text><text x="450.0" y="228.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>订阅采集事件</tspan></text><path d="M563,257.79999999999995 H623 V286.4 H563" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d4)"/><circle cx="559" cy="272.09999999999997" r="7.5" fill="#2b4a8b"/><text x="559" y="275.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">3</text><text x="637.0" y="276.1" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>周期 / 变化 + 死区 + 质量位过滤</tspan></text><line x1="527" y1="325" x2="333" y2="325" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d4)"/><circle cx="536" cy="325" r="7.5" fill="#2b4a8b"/><text x="536" y="328.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">4</text><text x="430.0" y="314.9" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">event_data_report</tspan></text><rect x="24" y="354" width="1474" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="354" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="374" font-size="13" font-weight="700" fill="#1e3a5f">② 三路消费（同时订阅，各自处理）</text><line x1="353" y1="420.6" x2="761" y2="420.6" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d4)"/><circle cx="344" cy="420.6" r="7.5" fill="#2b4a8b"/><text x="344" y="424.20000000000005" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">5</text><text x="557.0" y="410.5" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>批量写时序库</tspan></text><line x1="353" y1="460.20000000000005" x2="975" y2="460.20000000000005" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d4)"/><circle cx="344" cy="460.20000000000005" r="7.5" fill="#2b4a8b"/><text x="344" y="463.80000000000007" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">6</text><text x="664.0" y="450.1" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>按 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">alarm_config_json</tspan><tspan> 判越限与恢复</tspan></text><line x1="353" y1="499.80000000000007" x2="1189" y2="499.80000000000007" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d4)"/><circle cx="344" cy="499.80000000000007" r="7.5" fill="#2b4a8b"/><text x="344" y="503.4000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">7</text><text x="771.0" y="489.7" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>MQTT 主题上报平台</tspan></text><line x1="353" y1="539.4000000000001" x2="1403" y2="539.4000000000001" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d4)"/><circle cx="344" cy="539.4000000000001" r="7.5" fill="#2b4a8b"/><text x="344" y="543.0000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">8</text><text x="878.0" y="529.3" text-anchor="middle" font-size="12.5" fill="#14243a"><tspan>TagHub 进入推送窗口</tspan></text><rect x="24" y="568.4000000000001" width="1474" height="30" rx="6" fill="#eef2f8"/><rect x="24" y="568.4000000000001" width="4" height="30" rx="2" fill="#2b4a8b"/><text x="40" y="588.4000000000001" font-size="13" font-weight="700" fill="#1e3a5f">③ 结果落地</text><path d="M991,614.4000000000001 H1051 V643.0000000000001 H991" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d4)"/><circle cx="987" cy="628.7" r="7.5" fill="#2b4a8b"/><text x="987" y="632.3000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">9</text><text x="1065.0" y="632.7" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>落库 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">alarm_record</tspan><tspan>，发布 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">event_report_alarm</tspan></text><path d="M1173,661.0000000000001 H1113 V689.6000000000001 H1173" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d4)"/><circle cx="1177" cy="675.3000000000002" r="7.5" fill="#2b4a8b"/><text x="1177" y="678.9000000000002" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">10</text><text x="1099.0" y="679.3" text-anchor="end" font-size="12.5" fill="#14243a"><tspan>断网写 </tspan><tspan font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" fill="#0b3f8f">offline_data</tspan><tspan>，恢复后按序补报</tspan></text><path d="M777,707.6000000000001 H837 V736.2000000000002 H777" fill="none" stroke="#2b4a8b" stroke-width="1.5" marker-end="url(#ah-call-d4)"/><circle cx="773" cy="721.9000000000001" r="7.5" fill="#2b4a8b"/><text x="773" y="725.5000000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">11</text><text x="851.0" y="725.9" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>按保留策略滚动清理，避免磁盘打满</tspan></text><rect x="58" y="756.2000000000002" width="1406" height="34.6" rx="8" fill="#fffaf0" stroke="#ecd9a8"/><rect x="58" y="756.2000000000002" width="4" height="34.6" rx="2" fill="#d9a441"/><text x="78.0" y="778.2" text-anchor="start" font-size="12.5" fill="#14243a"><tspan>排障口径：界面有值但平台没数据 → 看平台通信与离线队列；平台有数据但历史查不到 → 看历史组件写入是否批量失败。</tspan></text></svg></div>
+      <div class="legend"><span><i class="c1"></i>指令（请求/调用）</span><span><i class="c2"></i>响应</span><span><i class="c3"></i>事件广播</span></div>
+      <div class="cap">图 4｜一采四用。历史、报警、上报、界面各自订阅，互不阻塞；断网时上报进 <code>offline_data</code> 待补。</div>
+    </div>
+
+    <h3>7.5 组件包安装</h3>
+    <p>见图 5（<a href="#package">4.5</a> 节）。三个动作三对指令：<code>upload</code>（传文件）、<code>parse</code>（要入口类与默认配置）、<code>add</code>（注册并启动）。</p>
+
+    <h3>7.6 启动与停止顺序</h3>
+    <table class="tbl compact">
+      <tr><th style="width:90px">阶段</th><th>宿主动作</th><th style="width:300px">失败表现</th></tr>
+      <tr><td>启动</td><td>读 appsettings → 起总线代理 → 按 <code>TaskComponents</code> 顺序逐个建上下文、调 <code>Start()</code> → 起各组件 Web/后台任务</td><td>某组件 <code>Start()</code> 抛异常：该组件标记失败，<b>不影响</b>其它组件</td></tr>
+      <tr><td>运行</td><td>心跳与状态采集；组件异常退出按重启策略重试</td><td><code>event_components_config_changed</code> + 日志</td></tr>
+      <tr><td>停止</td><td>先停依赖方（界面组件），再停数据组件，最后停驱动；每步 ≤ 5s 超时</td><td>超时强杀并记录“未正常退出”</td></tr>
+    </table>
+
+    <h3>7.7 组件重启为什么需要 <code>RespondBeforeRestart</code></h3>
+    <p>监控终端要重启自己：它既是响应方，又是 Web 服务器。如果先重启，HTTP/SignalR 端口关闭，那句“重启已接受”永远发不出去，前端只能看到超时。所以这类组件实现 <code>IWorkerRestartPolicy</code> 并返回 <code>true</code>：宿主<b>先把响应写回总线</b>，再执行停机—加载—启动。</p>
+  </section>
+
+  <!-- ============ 8 实践 ============ -->
+  <section id="practice">
+    <h2><span class="no">08</span>规范、排障与协作</h2>
+    <p class="lead">这一章是踩坑换来的：怎么组织代码、出了事从哪查、发布前看什么。</p>
+
+    <h3>8.1 目录结构</h3>
+    <pre><code>02-源码/Gateway/GatewayBG/
+├─ XYSJ_Task_Center/            <span class="c">// 宿主：Program + appsettings</span>
+├─ XYSJ_Worker/                 <span class="c">// 契约与容器：IWorkerAction / WorkerContainer / ComponentPackage</span>
+├─ XYSJ_Commons/                <span class="c">// 能力库：EventBus / PersistenceClient / Log / Sqlite / FrameHub</span>
+├─ XYSJ_Task_Component_*/       <span class="c">// 功能组件</span>
+├─ XYSJ_Task_Driver_Common/     <span class="c">// 驱动基类 + 能力契约</span>
+├─ XYSJ_Task_Driver_*/          <span class="c">// 46 个协议驱动</span>
+├─ Directory.Build.targets      <span class="c">// 入口类推导等全局构建规则</span>
+└─ Component.Common.targets     <span class="c">// 组件包后处理（剔依赖 / 生成 component.json）</span></code></pre>
+
+    <h3>8.2 代码规范（本仓库口径）</h3>
+    <table class="tbl compact">
+      <tr><th style="width:170px">项</th><th>要求</th></tr>
+      <tr><td>指令常量</td><td>集中放在各组件的 <code>*Commands.cs</code> 里，<code>public const string</code>；禁止在处理逻辑里直接写字面量</td></tr>
+      <tr><td>数据访问</td><td>组件不得直接 SQLite；一律 <code>cmd_read/write_persistence</code></td></tr>
+      <tr><td>异常</td><td>组件入口（<code>Start</code>/定时器/总线回调）必须 try-catch，日志含组件名 + 指令名 + <code>MessageId</code></td></tr>
+      <tr><td>日志</td><td>用 <code>NLog</code> 结构化写法；<code>Info</code> 记业务动作，<code>Debug</code> 记报文，<code>Error</code> 记异常；不打印密码/IP</td></tr>
+      <tr><td>线程</td><td>不在 <code>Start()</code> 里阻塞；长任务用后台任务并支持取消令牌</td></tr>
+      <tr><td>配置</td><td>新增配置节必须同时在 <code>Worker_Config.json</code> 给默认值，保证“零配置可启动”</td></tr>
+      <tr><td>命名</td><td>项目名即入口类名前缀（见 4.1）；PascalCase 类名、camelCase 参数；文件名与类名一致</td></tr>
+    </table>
+
+    <h3>8.3 新增一个功能组件的 checklist</h3>
+    <ol class="steps">
+      <li>建项目 <code>XYSJ_Task_Component_&lt;Name&gt;</code>，引用 <code>XYSJ_Worker</code>、<code>XYSJ_Commons</code>（<code>Private=false</code>）。</li>
+      <li>写 <code>Worker_&lt;Name&gt;</code> 实现 <code>IWorkerAction</code>，加 <code>[WorkerMeta]</code>；如有自身 Web 端口，实现 <code>IWorkerRestartPolicy</code>。</li>
+      <li>定义 <code>&lt;Name&gt;Commands.cs</code> 放指令/事件常量；在 <code>Start()</code> 里订阅、在 <code>Stop()</code> 里退订。</li>
+      <li>需要存数据就调 <code>PersistenceClient</code>；不要自建 SQLite。</li>
+      <li>加 <code>Worker_Config.json</code> 默认配置，保证首次启动可用。</li>
+      <li>在宿主 <code>appsettings.json</code> 的 <code>TaskComponents</code> 注册（Id、程序集、配置节、Status=1）。</li>
+      <li>本地跑通后再 <code>publish</code>：确认包里没有公共依赖、<code>component.json</code> 正确。</li>
+      <li>如需前端入口，在对应 Hub 加一个 <code>signalr_*_req</code> 并登记到 6.5 表。</li>
+    </ol>
+
+    <h3>8.4 排障手册</h3>
+    <table class="tbl">
+      <tr><th style="width:230px">现象</th><th style="width:250px">先查什么</th><th>常见原因</th></tr>
+      <tr><td>帮助文档页面空白 / 白屏</td><td>8092 端口是否监听；<code>curl http://127.0.0.1:8092/</code> 是否返回 HTML；浏览器控制台是否 404</td><td>组件未启动；<code>HelpDocStaticDist</code> 未随包发布（静态资源没编进 dll）；iframe 指向端口写错；反向代理拦了路径</td></tr>
+      <tr><td>组件列表里没有新组件</td><td>日志“找不到入口类型”；<code>component.json</code> 的 <code>entryType</code></td><td>项目名与入口类名不匹配；程序集未放对目录；dll 里缺 <code>Worker_Config.json</code></td></tr>
+      <tr><td>点位一直不刷新</td><td>驱动在线状态 <code>event_driver_status</code>；<code>TagHub</code> 是否订阅成功</td><td>连接失败未重连；点位地址错导致整批失败；<code>Interval</code>=0 未启轮询</td></tr>
+      <tr><td>界面有值，平台没数据</td><td>平台通信日志；MQTT 主题与离线队列</td><td>平台配置未启用；主题拼错；断网后 <code>offline_data</code> 未补报</td></tr>
+      <tr><td>写值失败，提示“点位只读”</td><td><code>tag_config.rw</code>；驱动 <code>WriteTagCore</code></td><td>点位配置为只读；驱动侧丢弃写保护判断；值域越界</td></tr>
+      <tr><td>某条指令一直超时</td><td>总线报文监视（<code>signalr_eventbus_messages_push</code>）看有没有 <code>cmd_*</code> 出、无 <code>cmd_*</code> 回</td><td>目标组件未订阅该指令；payload 缺定位字段导致无人认领；组件线程卡死</td></tr>
+      <tr><td>上传组件包被拒</td><td>返回的错误文案</td><td>包内有公共依赖；缺 <code>component.json</code>；后缀不是 dll/zip</td></tr>
+      <tr><td>CPU 偏高 / 内存持续涨</td><td>组件 CPU 排行；GC 次数；是否有组件未 <code>Unload</code></td><td>轮询过密；日志洪泛；热更新后旧上下文未释放（<code>GC.Collect</code> 未走）</td></tr>
+    </table>
+
+    <h3>8.5 发布前自检</h3>
+    <ul>
+      <li>解决方案能整编通过，且 <code>XYSJ_Task_Driver_RuleTests</code> 规则回归全绿（当前未入 .sln，需单独跑）。</li>
+      <li>新增指令/事件已同步到本文第 5、6 章表格。</li>
+      <li>网关空配置首次启动不崩：无 <code>appsettings</code> 业务节时，组件用默认值起来。</li>
+      <li>现场回归四条：加驱动 → 加点位 → 读值 → 写值。</li>
+      <li>部署包内 <code>Components\</code> 每个目录都有 <code>component.json</code>，且无公共依赖 dll。</li>
+    </ul>
+
+    <h3>8.6 协作约定</h3>
+    <ul>
+      <li>分支：<code>feature/&lt;模块&gt;-&lt;简述&gt;</code>、<code>fix/&lt;模块&gt;-&lt;简述&gt;</code>；主干保持可编译。</li>
+      <li>提交信息用中文祈使句，一句话说清“改了什么、为什么”，如“修复点位校验把 float32 判成越界”。</li>
+      <li>改动涉及总线协议（新增/重命名 <code>cmd_*</code>、<code>event_*</code>）必须在 MR 描述里列出兼容性影响，并同步本文档。</li>
+      <li>驱动改动至少附一条现场或仿真报文，证明组帧正确。</li>
+    </ul>
+  </section>
+
+  <!-- ============ 附录 ============ -->
+  <section id="appendix">
+    <h2><span class="no">A</span>附录</h2>
+
+    <h3>A.1 代码索引</h3>
+    <table class="tbl compact">
+      <tr><th style="width:330px">文件</th><th>职责</th></tr>
+      <tr><td><code>XYSJ_Worker\Worker.cs</code></td><td>单组件生命周期：加载程序集、建上下文、启停、重启、卸载</td></tr>
+      <tr><td><code>XYSJ_Worker\WorkerContainer.cs</code></td><td>组件清单管理、状态、进程内调度</td></tr>
+      <tr><td><code>XYSJ_Worker\WorkerCommandListener.cs</code></td><td>组件管理指令处理（含包上传/解析）</td></tr>
+      <tr><td><code>XYSJ_Worker\ComponentLoadContext.cs</code></td><td>依赖解析与可回收上下文</td></tr>
+      <tr><td><code>XYSJ_Worker\ComponentPackage.cs</code></td><td>包校验、解包、公共依赖判定</td></tr>
+      <tr><td><code>XYSJ_Commons\EventBus\*</code></td><td><code>EventBusHelper</code>、<code>IMessageBus</code>、<code>BusEvent</code>、代理模式初始化</td></tr>
+      <tr><td><code>XYSJ_Task_Driver_Common\DriverWorkerBase.cs</code></td><td>驱动基类：轮询、指令分派、重连、热更、发布采集事件</td></tr>
+      <tr><td><code>XYSJ_Task_Driver_Common\Capabilities\</code></td><td><code>IDriverCapabilityProvider</code>、<code>DriverDescriptor</code>、<code>FormField</code>、<code>AddressMeta</code></td></tr>
+      <tr><td><code>XYSJ_Task_Component_MonitorTerminal\Hubs\HubBase.cs</code></td><td><code>ForwardAsync</code> / <code>ReplyAsync</code> / <code>RejectAsync</code> / <code>PushAsync</code> / <code>_pending</code></td></tr>
+      <tr><td><code>XYSJ_Task_Component_MonitorTerminal\MonitorTerminalSignalRCommands.cs</code></td><td>全部 <code>signalr_*</code> 常量</td></tr>
+      <tr><td><code>XYSJ_Task_Component_Persistence\PersistenceCommandHandler.cs</code></td><td><code>cmd_read/write_persistence</code> 路由到 DAL</td></tr>
+      <tr><td><code>XYSJ_Task_Component_Persistence\DAL\DalResolver.cs</code></td><td><code>BusinessType</code> → DAL 映射</td></tr>
+      <tr><td><code>XYSJ_Task_Component_Persistence\SchemaInitializer.cs</code></td><td>建表 DDL 与结构迁移</td></tr>
+      <tr><td><code>Component.Common.targets</code> / <code>Directory.Build.targets</code></td><td>包后处理、入口类推导</td></tr>
+    </table>
+
+    <h3>A.2 本地数据表（SQLite，Persistence 组件）</h3>
+    <table class="tbl compact">
+      <tr><th style="width:230px">表名</th><th style="width:150px">BusinessType</th><th>用途</th></tr>
+      <tr><td><code>config</code></td><td>Config</td><td>键值型系统配置</td></tr>
+      <tr><td><code>driver_config</code></td><td>Driver</td><td>驱动实例配置（类型、连接参数、启用状态）</td></tr>
+      <tr><td><code>tag_config</code></td><td>Tag</td><td>点位配置（地址、数据类型、缩放、单位、读写、报警配置）</td></tr>
+      <tr><td><code>tag_realtime</code></td><td>TagRealtime</td><td>点位最新值（重启不丢，供首屏快速出数）</td></tr>
+      <tr><td><code>alarm_record</code></td><td>Alarm</td><td>报警记录（产生/恢复/确认）</td></tr>
+      <tr><td><code>ai_model</code></td><td>AIModel</td><td>模型台账</td></tr>
+      <tr><td><code>ai_capture_source</code></td><td>AiCaptureSource</td><td>图像采集源</td></tr>
+      <tr><td><code>camera_ledger</code></td><td>Camera</td><td>相机台账</td></tr>
+      <tr><td><code>vision_recipe</code></td><td>VisionRecipe</td><td>视觉检测配方（ROI、标定、模板引用）</td></tr>
+      <tr><td><code>offline_data</code></td><td>OfflineData</td><td>断网期间待补报数据</td></tr>
+      <tr><td><code>ota_upgrade_record</code></td><td>Ota</td><td>升级记录</td></tr>
+    </table>
+    <p class="tagline">表结构以 <code>SchemaInitializer.cs</code> 为准；新增表要同时加 DAL、注册 <code>DalResolver</code>、在本文 A.2 补一行。</p>
+
+    <h3>A.3 本文档维护</h3>
+    <ul>
+      <li>文档随代码走：改动涉及架构、协议、包格式、指令清单，同一 MR 内更新本页。</li>
+      <li>页面为单文件静态资源，随帮助文档组件内嵌发布（<code>HelpDocStaticDist\developer.html</code>），入口在帮助文档右上角。</li>
+      <li>时序图为内联 SVG，可直接在源码中改文字，不需要额外工具链。</li>
+    </ul>
+    <div class="ok">
+      <span class="h">版本记录</span>
+      V1.0.0（2026-12）：首版。覆盖框架架构、业务划分、驱动二开、组件包、事件总线、SignalR、五张工作流时序图、规范与排障。
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="docend">
+  信优网关 · 开发文档 V1.0.0 ｜ 与 <code>XYSJ_Task_Center.sln</code> 同步维护 ｜ 有疑问先看 <a href="#appendix">附录 A 代码索引</a>
+</footer>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav ol a'));
+  var targets = links.map(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    return document.getElementById(id);
+  });
+  function onScroll() {
+    var pos = window.scrollY + 120;
+    var idx = 0;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i] && targets[i].offsetTop <= pos) idx = i;
+    }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
