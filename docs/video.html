@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频演示 — 信优物联 · 工业物联网边缘网关</title>
+<style>
+  :root{--ink:#12233b;--ink2:#3d5273;--muted:#6b7d96;--line:#e2e9f3;--bg:#f5f8fd;
+        --brand:#1257c4;--shadow:0 2px 10px rgba(18,35,59,.06)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.7 "Microsoft YaHei","PingFang SC",Arial,sans-serif}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#fff,#eef4fd 70%,#e6f1fb);border-bottom:1px solid var(--line)}
+  .head{padding:34px 0 28px}
+  .logo{height:44px;margin-bottom:14px}
+  h1{margin:0 0 8px;font-size:28px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .nav{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
+  .nav a{padding:7px 14px;background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:var(--shadow)}
+  main{padding:36px 0 56px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:22px}
+  .item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 18px;box-shadow:var(--shadow)}
+  .item h2{font-size:16px;margin:0 0 4px}
+  .item p{margin:0 0 10px;color:var(--ink2);font-size:13.5px;min-height:44px}
+  video{width:100%;border-radius:8px;background:#0b1420;display:block}
+  .size{font-size:12px;color:var(--muted);margin-top:8px}
+  footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:13px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <img class="logo" src="promo/logo.png" alt="信优物联" onerror="this.style.display='none'">
+    <h1>视频演示</h1>
+    <p class="sub">八个模块的真实操作录屏，720p 压缩版，点击播放即在页面内观看。</p>
+    <div class="nav">
+      <a href="index.html">← 文档中心</a>
+      <a href="help/index.html">用户手册</a>
+      <a href="help/developer.html">开发文档</a>
+      <a href="promo/信优物联-模块合集.pdf">模块一页纸</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <div class="item">
+      <h2>01 基础介绍</h2>
+      <p>产品定位与八个模块一次过一遍：采集、点位、报警、历史、组态、视频、视觉、流程编排。</p>
+      <video controls preload="metadata" src="video/01-gateway-intro.mp4"></video>
+      <div class="size">docs/video/01-gateway-intro.mp4</div>
+    </div>
+
+    <div class="item">
+      <h2>02 组态 2D / 3D</h2>
+      <p>同一画布画流程图与设备模型，2D 与 3D 共用变量，保存与发布分离。</p>
+      <video controls preload="metadata" src="video/02-zutai-2d-3d.mp4"></video>
+      <div class="size">docs/video/02-zutai-2d-3d.mp4</div>
+    </div>
+
+    <div class="item">
+      <h2>03 数字孪生</h2>
+      <p>3D 模型与实时点位绑定后的效果：颜色、动效、热点弹窗跟着数据走。</p>
+      <video controls preload="metadata" src="video/03-digital-twin.mp4"></video>
+      <div class="size">docs/video/03-digital-twin.mp4</div>
+    </div>
+
+    <div class="item">
+      <h2>04 AI 助手 · 灵犀</h2>
+      <p>用一句话查驱动、点位与网关状态；写值需确认，只读为常态。</p>
+      <video controls preload="metadata" src="video/04-ai-assistant.mp4"></video>
+      <div class="size">docs/video/04-ai-assistant.mp4</div>
+    </div>
+
+    <div class="item">
+      <h2>05 AI 推理目标检测</h2>
+      <p>上传 ONNX 模型、设抽帧间隔与阈值，结果写回点位与报警。</p>
+      <video controls preload="metadata" src="video/05-ai-inference.mp4"></video>
+      <div class="size">docs/video/05-ai-inference.mp4</div>
+    </div>
+
+    <div class="item">
+      <h2>06 媒体网关</h2>
+      <p>摄像头台账录一次，RTSP 进、HLS / WebRTC 出，浏览器直接播放。</p>
+      <video controls preload="metadata" src="video/06-media-gateway.mp4"></video>
+      <div class="size">docs/video/06-media-gateway.mp4</div>
+    </div>
+
+    <div class="item">
+      <h2>07 OPC UA 接入</h2>
+      <p>OPC UA 驱动配置与点位读取，含节点浏览与质量位查看。</p>
+      <video controls preload="metadata" src="video/07-opcua.mp4"></video>
+      <div class="size">docs/video/07-opcua.mp4</div>
+    </div>
+
+    <div class="item">
+      <h2>08 驱动 · 点位 · 流程编排 · 组态</h2>
+      <p>从采集到上报到画面的一条完整链路演示。</p>
+      <video controls preload="metadata" src="video/08-driver-tag-flow.mp4"></video>
+      <div class="size">docs/video/08-driver-tag-flow.mp4</div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 信优物联（XYSJ）· 视频仅授权用于产品评估与演示</div>
+</footer>
+</body>
+</html>

@@ -6,9 +6,35 @@
 | 资产 | 内容 | 体积 |
 |---|---|---|
 | `xysj-gateway-demo-0.1.0-windows-x64.zip` | 网关本体 + 组件 + 演示点位/组态 + 示例模型 | 136 MB |
-| `xysj-gateway-demo-0.1.0-linux-x64.tar.gz` | 网关本体（Linux 二进制）+ 依赖包 | 383 MB |
+| `xysj-gateway-demo-0.1.0-linux-x64.tar.gz.part1` ~ `part3` | 网关本体（Linux 二进制）+ 依赖包，分三段上传 | 383 MB（3 × 128 MB） |
 
 Windows 包不含 EMQX / InfluxDB / Node-RED，去官网装即可；Linux 包的 `deps/` 里已放好这三个的安装包。
+
+**校验值（sha256）**
+
+```
+windows  142251111 bytes  fc2416bc5b07e50ab481bc8e449841b6c92587c7f0436fcdf6beff64ed8189da
+linux    401066344 bytes  29bc321da26ee1e55c8077b47b0b0508805e77bdcdf7838445ca9f2214ae6262
+```
+
+**Linux 包需要先合并三段**
+
+```bash
+# Linux / macOS
+cat xysj-gateway-demo-0.1.0-linux-x64.tar.gz.part1 \
+    xysj-gateway-demo-0.1.0-linux-x64.tar.gz.part2 \
+    xysj-gateway-demo-0.1.0-linux-x64.tar.gz.part3 \
+    > xysj-gateway-demo-0.1.0-linux-x64.tar.gz
+sha256sum xysj-gateway-demo-0.1.0-linux-x64.tar.gz   # 应等于上面的 sha256
+```
+
+```bat
+:: Windows（下载到同一目录）
+copy /b xysj-gateway-demo-0.1.0-linux-x64.tar.gz.part1 ^
+       + xysj-gateway-demo-0.1.0-linux-x64.tar.gz.part2 ^
+       + xysj-gateway-demo-0.1.0-linux-x64.tar.gz.part3 ^
+       xysj-gateway-demo-0.1.0-linux-x64.tar.gz
+```
 
 ---
 
@@ -45,7 +71,8 @@ cd D:\xysj-demo\gateway
 **Linux**
 
 ```bash
-tar -xzf xysj-gateway-demo-<ver>-linux-x64.tar.gz
+# 先合并三段（见上）再解包
+tar -xzf xysj-gateway-demo-0.1.0-linux-x64.tar.gz
 cd gateway
 chmod +x XYSJ_Task_Center
 ./start.sh          # 前台；需要常驻则用 systemd，见下
