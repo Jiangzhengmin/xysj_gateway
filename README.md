@@ -7,6 +7,7 @@
 - 📘 在线文档：<https://jiangzhengmin.github.io/xysj_gateway/>
 - 🎬 视频演示：<https://jiangzhengmin.github.io/xysj_gateway/video.html>
 - 📦 演示包下载：[Releases](https://github.com/Jiangzhengmin/xysj_gateway/releases)
+- 💬 联系方式：微信扫码，见文末 [联系方式](#联系方式)
 
 ---
 
@@ -393,6 +394,18 @@
 | 开发文档（组件、总线、驱动二开） | <https://jiangzhengmin.github.io/xysj_gateway/help/developer.html> · `docs/help/developer.html` |
 | 模块一页纸 PDF（9 页 + 合集） | `docs/promo/` |
 | 演示包（Windows / Linux） | [Releases](https://github.com/Jiangzhengmin/xysj_gateway/releases) · 说明见 `demo/README.md` |
+
+---
+
+## 联系方式
+
+<img src="docs/assets/contact-wechat.png" alt="微信二维码" width="200">
+
+**微信扫码，备注「网关」即可。** 说明你的点位规模与设备品牌，能回的都回。
+
+- **试用授权**：说明点位规模与节点数，给 30 天 / 50 点 / 1 节点的授权文件
+- **选型与演示**：按你的设备清单对驱动，约线上或现场演示
+- **项目合作**：集成商、设备厂可谈 OEM 与组件二次开发
 
 ---
 

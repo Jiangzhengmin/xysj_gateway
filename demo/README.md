@@ -150,4 +150,12 @@ Node-RED 需要单独装（4.1.x），装完 `1880` 端口起来后，管理终�
 
 ---
 
+## 八、遇到问题找我
+
+<img src="../docs/assets/contact-wechat.png" alt="微信二维码" width="180">
+
+微信扫码，备注「网关」。附上系统版本、日志片段与复现步骤，定位会快很多。
+
+---
+
 打包脚本见 `scripts/`：`package-demo.ps1`（Windows）、`package-demo.sh`（Linux）。

@@ -65,6 +65,18 @@
         padding:16px 20px;font-size:13.5px;color:var(--ink-2);margin-top:22px}
   .note b{color:var(--ink)}
 
+  /* 联系方式 */
+  .contact{display:flex;gap:48px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .ctxt{flex:1 1 420px;min-width:0}
+  .ctxt h2{margin-bottom:14px}
+  .ctxt p{color:var(--ink-2);font-size:14.5px;margin:0 0 14px}
+  .ctxt ul{margin:0;padding-left:20px;color:var(--ink2);font-size:14px}
+  .ctxt li{margin-bottom:6px}
+  .qrbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;
+         box-shadow:var(--shadow);text-align:center;flex:0 0 auto}
+  .qrbox img{width:190px;height:190px;display:block;border-radius:8px}
+  .qrbox .qrtip{font-size:13px;color:var(--muted);margin-top:10px}
+
   footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;color:var(--muted);font-size:13px}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
@@ -185,10 +197,30 @@
   </div>
 </section>
 
+<section id="contact" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="contact">
+      <div class="ctxt">
+        <h2>聊聊你的现场</h2>
+        <p>申请试用授权、要演示包、或者想聊聊某条产线的采集与组态需求，都可以直接找我。</p>
+        <ul>
+          <li><b>试用授权</b>：说明点位规模与节点数，当天给授权文件（30 天 / 50 点 / 1 节点）</li>
+          <li><b>选型与演示</b>：按你的设备清单对驱动，线上或现场过一遍真实操作</li>
+          <li><b>项目合作</b>：集成商、设备厂可谈 OEM 与组件二次开发</li>
+        </ul>
+      </div>
+      <div class="qrbox">
+        <img src="assets/contact-wechat.png" alt="微信二维码">
+        <div class="qrtip">微信扫码，备注「网关」</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div>© 信优物联（XYSJ）· 工业物联网边缘网关</div>
-    <div><a href="https://github.com/Jiangzhengmin/xysj_gateway">GitHub 仓库</a> · <a href="https://github.com/Jiangzhengmin/xysj_gateway/releases">版本发布</a></div>
+    <div><a href="https://github.com/Jiangzhengmin/xysj_gateway">GitHub 仓库</a> · <a href="https://github.com/Jiangzhengmin/xysj_gateway/releases">版本发布</a> · <a href="#contact">联系方式</a></div>
   </div>
 </footer>
 
