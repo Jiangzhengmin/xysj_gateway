@@ -22,11 +22,14 @@
   /* hero */
   header{background:linear-gradient(135deg,#ffffff 0%,#eef4fd 60%,#e6f1fb 100%);
          border-bottom:1px solid var(--line)}
-  .hero{display:flex;gap:40px;align-items:center;padding:52px 0 44px}
+  .hero{display:flex;gap:40px;align-items:center;padding:48px 0 42px}
   .hero .txt{flex:1 1 auto}
-  .logo{height:52px;margin-bottom:18px}
-  h1{margin:0 0 12px;font-size:34px;line-height:1.35;letter-spacing:.5px}
-  h1 small{display:block;font-size:16px;font-weight:400;color:var(--muted);margin-top:10px;letter-spacing:0}
+  .brandline{display:flex;align-items:center;gap:16px}
+  .logo{height:50px;width:auto;display:block;flex:0 0 auto}
+  .titles{min-width:0}
+  .brand{font-size:13px;letter-spacing:1px;color:var(--muted);margin-bottom:2px}
+  h1{margin:0;font-size:30px;line-height:1.35;letter-spacing:.5px}
+  .hero-sub{color:var(--muted);font-size:15px;margin:14px 0 0}
   .kpis{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
   .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;box-shadow:var(--shadow)}
   .kpi b{display:block;font-size:20px;color:var(--brand-2);line-height:1.3}
@@ -44,11 +47,11 @@
   h2{font-size:22px;margin:0 0 6px;padding-left:12px;border-left:4px solid var(--brand)}
   .sub{color:var(--muted);margin:0 0 22px;padding-left:14px;font-size:14px}
 
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 22px 20px;
-        box-shadow:var(--shadow);display:flex;flex-direction:column}
+        box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:flex-start}
   .card h3{margin:0 0 8px;font-size:17px}
-  .card p{margin:0 0 14px;color:var(--ink-2);font-size:14px;flex:1 1 auto}
+  .card p{margin:0 0 16px;color:var(--ink-2);font-size:14px;flex:1 1 auto}
   .tag{display:inline-block;font-size:12px;color:var(--accent);background:#e6f7f7;
        border-radius:4px;padding:2px 8px;margin-bottom:10px}
 
@@ -76,11 +79,14 @@
 <header>
   <div class="wrap hero">
     <div class="txt">
-      <img class="logo" src="promo/logo.png" alt="信优物联"
-           onerror="this.style.display='none'">
-      <h1>信优物联 · 工业物联网边缘网关
-        <small>采集、点位、报警、历史、组态、视频、视觉、流程编排 —— 一台网关跑完</small>
-      </h1>
+      <div class="brandline">
+        <img class="logo" src="promo/logo.png" alt="信优物联" onerror="this.style.display='none'">
+        <div class="titles">
+          <div class="brand">信优物联 · XYSJ</div>
+          <h1>工业物联网边缘网关</h1>
+        </div>
+      </div>
+      <p class="hero-sub">采集、点位、报警、历史、组态、视频、视觉、流程编排 —— 一台网关跑完</p>
       <div class="kpis">
         <div class="kpi"><b>46</b><span>种协议驱动</span></div>
         <div class="kpi"><b>2D + 3D</b><span>同一画布组态</span></div>
